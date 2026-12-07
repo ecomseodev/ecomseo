@@ -152,83 +152,39 @@ export const aboutUsT: Record<Locale, {
 
 /* ─── Results ─── */
 export const resultsT: Record<Locale, {
-  badge: string;
   heading: string;
   subtext: string;
   cta: string;
-  cards: { title: string; badges: string[] }[];
 }> = {
   en: {
-    badge: "Results",
-    heading: "Some of our recent *client wins.*",
-    subtext: "All numbers from 12 months of work with us.",
-    cta: "All Case Studies",
-    cards: [
-      { title: "$53M revenue, +118% YoY", badges: ["Home & Living Store", "Shopify Plus"] },
-      { title: "\u20ac15M revenue, +430% YoY", badges: ["Norwegian Health & Supplements", "Shopify"] },
-      { title: "\u20ac1.7M revenue, +87% YoY", badges: ["US Shapewear Brand", "Shopify"] },
-      { title: "\u20ac597K revenue, +38% YoY", badges: ["Norwegian DTC Lifestyle", "Magento 2"] },
-    ],
+    heading: "Ecommerce SEO case studies",
+    subtext: "Real revenue growth from DTC brands we work with. Every case shows the numbers and what we did to get them.",
+    cta: "See all case studies",
   },
   de: {
-    badge: "Ergebnisse",
-    heading: "E-Commerce-SEO-Ergebnisse, die für *sich sprechen.*",
-    subtext: "Alle Zahlen aus 12 Monaten Arbeit mit uns.",
-    cta: "Alle Referenzen",
-    cards: [
-      { title: "53 Mio. $ Umsatz, +118% YoY", badges: ["Home & Living Store", "Shopify Plus"] },
-      { title: "15 Mio. \u20ac Umsatz, +430% YoY", badges: ["Norwegischer Health & Supplements", "Shopify"] },
-      { title: "1,7 Mio. \u20ac Umsatz, +87% YoY", badges: ["US Shapewear-Marke", "Shopify"] },
-      { title: "597 Tsd. \u20ac Umsatz, +38% YoY", badges: ["Norwegische DTC-Lifestyle", "Magento 2"] },
-    ],
+    heading: "E-Commerce-SEO-Fallstudien",
+    subtext: "Echtes Umsatzwachstum von DTC-Marken, mit denen wir arbeiten. Jede Fallstudie zeigt die Zahlen und wie wir sie erreicht haben.",
+    cta: "Alle Fallstudien ansehen",
   },
   fr: {
-    badge: "Résultats",
-    heading: "Des résultats SEO e-commerce qui parlent *d\u2019eux-mêmes.*",
-    subtext: "Tous les chiffres proviennent de 12 mois de travail avec nous.",
-    cta: "Toutes les études de cas",
-    cards: [
-      { title: "53 M$ de revenu, +118% YoY", badges: ["Boutique Home & Living", "Shopify Plus"] },
-      { title: "15 M\u20ac de revenu, +430% YoY", badges: ["Health & Supplements Store norv\u00e9gien", "Shopify"] },
-      { title: "1,7 M\u20ac de revenu, +87% YoY", badges: ["Marque shapewear US", "Shopify"] },
-      { title: "597 K\u20ac de revenu, +38% YoY", badges: ["Marque DTC lifestyle", "Magento 2"] },
-    ],
+    heading: "Études de cas SEO e-commerce",
+    subtext: "Une vraie croissance du chiffre d\u2019affaires pour les marques DTC avec qui nous travaillons. Chaque cas montre les chiffres et ce que nous avons fait.",
+    cta: "Voir toutes les études de cas",
   },
   es: {
-    badge: "Resultados",
-    heading: "Resultados de SEO E-commerce que hablan *por sí mismos.*",
-    subtext: "Todos los numeros de 12 meses de trabajo con nosotros.",
-    cta: "Todos los casos de éxito",
-    cards: [
-      { title: "$53M de ingresos, +118% YoY", badges: ["Tienda Home & Living", "Shopify Plus"] },
-      { title: "\u20ac15M de ingresos, +430% YoY", badges: ["Tienda noruega de salud y suplementos", "Shopify"] },
-      { title: "\u20ac1,7M de ingresos, +87% YoY", badges: ["Marca shapewear US", "Shopify"] },
-      { title: "\u20ac597K de ingresos, +38% YoY", badges: ["Marca DTC lifestyle", "Magento 2"] },
-    ],
+    heading: "Casos de éxito de SEO para e-commerce",
+    subtext: "Crecimiento real de ingresos en marcas DTC con las que trabajamos. Cada caso muestra los números y lo que hicimos para lograrlos.",
+    cta: "Ver todos los casos de éxito",
   },
   it: {
-    badge: "Risultati",
-    heading: "Risultati SEO e-commerce che parlano *da soli.*",
-    subtext: "Tutti i numeri da 12 mesi di lavoro con noi.",
-    cta: "Tutti i casi studio",
-    cards: [
-      { title: "$53M di ricavi, +118% YoY", badges: ["Store Home & Living", "Shopify Plus"] },
-      { title: "\u20ac15M di ricavi, +430% YoY", badges: ["Health & Supplements Store norvegese", "Shopify"] },
-      { title: "\u20ac1,7M di ricavi, +87% YoY", badges: ["Brand shapewear US", "Shopify"] },
-      { title: "\u20ac597K di ricavi, +38% YoY", badges: ["Brand DTC lifestyle", "Magento 2"] },
-    ],
+    heading: "Casi studio SEO e-commerce",
+    subtext: "Crescita reale del fatturato per i brand DTC con cui lavoriamo. Ogni caso mostra i numeri e cosa abbiamo fatto per ottenerli.",
+    cta: "Vedi tutti i casi studio",
   },
   nl: {
-    badge: "Resultaten",
-    heading: "E-commerce SEO-resultaten die voor *zichzelf spreken.*",
-    subtext: "Alle cijfers uit 12 maanden werken met ons.",
-    cta: "Alle cases",
-    cards: [
-      { title: "$53M omzet, +118% YoY", badges: ["Home & Living winkel", "Shopify Plus"] },
-      { title: "\u20ac15M omzet, +430% YoY", badges: ["Noorse Health & Supplements Store", "Shopify"] },
-      { title: "\u20ac1,7M omzet, +87% YoY", badges: ["US Shapewear merk", "Shopify"] },
-      { title: "\u20ac597K omzet, +38% YoY", badges: ["Noors DTC-lifestyle", "Magento 2"] },
-    ],
+    heading: "E-commerce SEO cases",
+    subtext: "Echte omzetgroei bij DTC-merken waar we mee werken. Elke case laat de cijfers zien en wat we ervoor gedaan hebben.",
+    cta: "Bekijk alle cases",
   },
 };
 

@@ -19,7 +19,7 @@ const avatars = [
 function SocialProof({ text }: { text: string }) {
   return (
     <LocaleLink
-      href="/#projects"
+      href="/cases"
       className="inline-flex items-center gap-3"
     >
       {/* Overlapping avatars */}
@@ -122,16 +122,19 @@ export default function Hero() {
             {t.subtitle}
           </motion.p>
 
-          {/* "Click here for proof" — scrolls to the Results/metrics section below */}
-          <motion.a
-            href="#projects"
-            className="text-heading/85 hover:text-heading text-[13px] font-semibold tracking-[0.06em] uppercase underline underline-offset-[6px] decoration-1 decoration-heading/40 hover:decoration-heading transition-colors"
+          {/* "Click here for proof" — links to the case studies index */}
+          <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.25 }}
           >
-            {proofT[locale] ?? proofT.en}
-          </motion.a>
+            <LocaleLink
+              href="/cases"
+              className="text-heading/85 hover:text-heading text-[13px] font-semibold tracking-[0.06em] uppercase underline underline-offset-[6px] decoration-1 decoration-heading/40 hover:decoration-heading transition-colors"
+            >
+              {proofT[locale] ?? proofT.en}
+            </LocaleLink>
+          </motion.div>
 
           {/* ─── Centered Fabian intro video — Vidalytics embed ─── */}
           <motion.div

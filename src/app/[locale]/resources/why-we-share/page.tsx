@@ -50,7 +50,7 @@ export default async function WhyWeSharePage({ params }: { params: Promise<{ loc
               >
                 {t.hero.cta}
               </Button>
-              <Button href="/#projects" variant="secondary">
+              <Button href="/cases" variant="secondary">
                 {t.hero.learnMore}
               </Button>
             </div>
