@@ -58,10 +58,9 @@
 
 html {
   scroll-behavior: smooth;
-  /* Prevent horizontal scroll on iOS Safari (transforms/decorative elements
-     can escape `overflow-x: hidden` on body alone). `clip` is more reliable. */
-  overflow-x: clip;
-  max-width: 100%;
+  /* No overflow on <html>: on iOS Safari, overflow on the root element can
+     detach position:fixed elements (the header) from the viewport while the
+     toolbar collapses. Horizontal-scroll protection lives on <body> only. */
 }
 
 body {

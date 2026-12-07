@@ -524,7 +524,7 @@ export default function Navigation() {
   }, []);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50">
+    <nav className="fixed top-0 left-0 right-0 z-50 [transform:translateZ(0)] [-webkit-backface-visibility:hidden]">
       {/* ─── Top announcement bar ─── */}
       <div className="w-full bg-gradient-to-r from-[rgb(10,10,10)] via-[#1a1025] to-[rgb(10,10,10)] border-b border-purple-500/[0.08]">
         <div className="mx-auto max-w-[1400px] flex items-center justify-center gap-2 px-4 py-1.5">
