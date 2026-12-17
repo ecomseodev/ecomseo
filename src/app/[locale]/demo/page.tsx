@@ -46,7 +46,7 @@ const demoServiceJsonLd = {
   },
   audience: {
     "@type": "BusinessAudience",
-    audienceType: "Ecommerce brands generating €100,000+ monthly revenue",
+    audienceType: "Ecommerce brands generating €300,000+ monthly revenue",
   },
 };
 

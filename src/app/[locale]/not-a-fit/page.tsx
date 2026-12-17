@@ -17,9 +17,8 @@ export async function generateMetadata({
 
 /**
  * Disqualification landing for prospects below the audit revenue floor
- * (currently €30K/mo). Reached when iClosed redirects on form fail OR
- * when a prospect explicitly self-selects out. Captures email into the
- * nurture list instead of dropping them entirely.
+ * (currently €300K/mo). Reached when a prospect picks "Under €300K/mo"
+ * in the booking revenue step (CalBooking).
  *
  * Design intent: respectful, honest, useful. No upsell pressure. The
  * "what to do instead" path keeps the brand reputation high and brings
@@ -39,14 +38,14 @@ export default function NotAFitPage() {
               </span>
 
               <h1 className="text-[36px] md:text-[48px] lg:text-[56px] font-medium leading-[1.05] tracking-[-0.03em] text-heading max-w-[680px]">
-                We&apos;re not the right fit for you right now
+                We&apos;re not the right fit for you just yet
               </h1>
 
               <p className="text-body text-base md:text-lg max-w-[620px] leading-relaxed">
-                Our retainer engagements are designed for ecom brands doing
-                €30,000+/month in revenue. Below that floor, our work simply
-                can&apos;t pay for itself fast enough — and we&apos;d rather
-                tell you that now than waste your time on a sales call.
+                Thanks for being straight with us. Our retainers are built
+                for ecom brands doing €300K+ a month. Below that, the work
+                can&apos;t pay for itself fast enough, and we&apos;d rather
+                say so now than take up your time on a call.
               </p>
 
               <div className="w-full max-w-[640px] rounded-2xl border border-border bg-bg-card p-6 md:p-8 mt-4 flex flex-col gap-5 text-left">
@@ -79,7 +78,7 @@ export default function NotAFitPage() {
                       </p>
                       <p className="text-[13px] text-body leading-relaxed mt-0.5">
                         Same tooling we use on paying clients. Audit your store
-                        in 30 minutes — totally free, no email required.
+                        in 30 minutes - totally free, no email required.
                       </p>
                       <LocaleLink
                         href="/tools"
@@ -116,11 +115,11 @@ export default function NotAFitPage() {
                     </span>
                     <div className="flex-1">
                       <p className="text-[14.5px] text-heading font-medium leading-snug">
-                        Come back when you&apos;re past €30K/month
+                        Come back when you&apos;re past €300K/month
                       </p>
                       <p className="text-[13px] text-body leading-relaxed mt-0.5">
-                        Bookmark this page. The audit will still be free. We
-                        cap to 4 per month — first-come gets the slot.
+                        Bookmark this page. The call will still be free, and
+                        we&apos;d love to hear from you when you get there.
                       </p>
                     </div>
                   </li>
@@ -136,7 +135,7 @@ export default function NotAFitPage() {
                 >
                   fabian@ecomseo.co
                 </a>{" "}
-                with your store URL and a one-line case for why — Fabian reads
+                with your store URL and a one-line case for why - Fabian reads
                 every one personally.
               </p>
             </div>

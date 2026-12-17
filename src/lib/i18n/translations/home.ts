@@ -11,7 +11,7 @@ export const heroT: Record<Locale, {
   stats: { value: string; label: string }[];
 }> = {
   en: {
-    eyebrow: "For fast-growing DTC brands doing €100K+/month",
+    eyebrow: "For fast-growing DTC brands doing €300K+/month",
     socialProof: "Backed by 19+ brand owners",
     heading: "Make organic growth your most profitable channel.",
     subtitle: "More than an SEO agency. We run end-to-end organic growth for DTC brands: technical SEO, content, authority, and PDP work that compounds traffic into revenue.",

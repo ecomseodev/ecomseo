@@ -68,15 +68,6 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
       </head>
       <body>
-        {/* iClosed Lift Widget — must be in <head> per iClosed verifier.
-            next/script with beforeInteractive in app router root layout
-            is hoisted into <head> automatically. */}
-        <Script
-          id="iclosed-lift"
-          src="https://app.iclosed.io/assets/widget.js"
-          data-cta-widget="Wgq8ElQfWCnS"
-          strategy="beforeInteractive"
-        />
         <noscript>
           {/* Force all Framer Motion animated content visible when JS is off (Googlebot initial pass) */}
           <style dangerouslySetInnerHTML={{ __html: `

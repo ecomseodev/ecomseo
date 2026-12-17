@@ -80,7 +80,7 @@ export default function PartnerVoices() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              aria-label={`Slack message from ${s.name}`}
+              aria-label={s.alt}
             >
               {/* Premium card: gradient outer ring (top-light → bottom-dark)
                   + multi-layer shadow + inner top highlight + accent-tinted

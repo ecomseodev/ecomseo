@@ -18,8 +18,8 @@ export type DemoPageT = {
   deliverables: Array<{ label: string; desc: string; outcome: string }>;
   feedbackHeading: string;
   feedbackSubtitle: string;
-  feedbackVerifiedLabel: string;
-  testimonials: Array<{
+  feedbackVerifiedLabel?: string;
+  testimonials?: Array<{
     brand: string;
     role: string;
     headline: string;
@@ -39,7 +39,7 @@ export type DemoPageT = {
 
 export const demoPageT: Record<Locale, DemoPageT> = {
   en: {
-    eyebrow: "For fast-growing DTC brands doing €100K+ a month:",
+    eyebrow: "For fast-growing DTC brands doing €300K+ a month:",
     headingLead: "Book a 30-minute call with",
     headingAccent: "Fabian.",
     noteLabel: "Note:",
@@ -141,7 +141,7 @@ export const demoPageT: Record<Locale, DemoPageT> = {
       },
       {
         q: "Who is this for, and who is it not for?",
-        a: "It's for ecom brands doing €100K a month or more on Shopify, Shopify Plus, WooCommerce, BigCommerce, or Magento, where you're ready to treat SEO as a profit channel. It's not for pre-revenue stores, dropshippers, anyone chasing a 30-day magic fix, or anyone who wants AI-spam content pumped out at scale. If you're below that line I'll tell you on the call and point you at the two or three things worth fixing first.",
+        a: "It's for ecom brands doing €300K a month or more on Shopify, Shopify Plus, WooCommerce, BigCommerce, or Magento, where you're ready to treat SEO as a profit channel. It's not for pre-revenue stores, dropshippers, anyone chasing a 30-day magic fix, or anyone who wants AI-spam content pumped out at scale. If you're below that line I'll tell you on the call and point you at the two or three things worth fixing first.",
       },
       {
         q: "What actually happens on the call?",
@@ -166,7 +166,7 @@ export const demoPageT: Record<Locale, DemoPageT> = {
   },
 
   de: {
-    eyebrow: "Für schnell wachsende DTC-Marken mit €100K+ Monatsumsatz:",
+    eyebrow: "Für schnell wachsende DTC-Marken mit €300K+ Monatsumsatz:",
     headingLead: "Buche einen 30-Minuten-Call mit",
     headingAccent: "Fabian.",
     noteLabel: "Hinweis:",
@@ -268,7 +268,7 @@ export const demoPageT: Record<Locale, DemoPageT> = {
       },
       {
         q: "Für wen ist das, und für wen nicht?",
-        a: "Für E-Commerce-Marken mit €100K+ Monatsumsatz auf Shopify, Shopify Plus, WooCommerce, BigCommerce oder Magento, die bereit sind, SEO als Profit-Channel zu behandeln. Nicht für Pre-Revenue-Shops, Dropshipper, Leute auf der Suche nach dem 30-Tage-Wunder oder für KI-Spam-Content in Massenproduktion. Wenn du darunter liegst, sage ich es dir im Call und verweise dich auf die zwei bis drei Dinge, die jetzt wichtig sind.",
+        a: "Für E-Commerce-Marken mit €300K+ Monatsumsatz auf Shopify, Shopify Plus, WooCommerce, BigCommerce oder Magento, die bereit sind, SEO als Profit-Channel zu behandeln. Nicht für Pre-Revenue-Shops, Dropshipper, Leute auf der Suche nach dem 30-Tage-Wunder oder für KI-Spam-Content in Massenproduktion. Wenn du darunter liegst, sage ich es dir im Call und verweise dich auf die zwei bis drei Dinge, die jetzt wichtig sind.",
       },
       {
         q: "Was passiert tatsächlich im Call?",
@@ -293,7 +293,7 @@ export const demoPageT: Record<Locale, DemoPageT> = {
   },
 
   fr: {
-    eyebrow: "Pour les marques DTC en forte croissance dépassant 100K€/mois :",
+    eyebrow: "Pour les marques DTC en forte croissance dépassant 300K€/mois :",
     headingLead: "Réservez un appel de 30 minutes avec",
     headingAccent: "Fabian.",
     noteLabel: "Note :",
@@ -395,7 +395,7 @@ export const demoPageT: Record<Locale, DemoPageT> = {
       },
       {
         q: "Pour qui c'est, et pour qui ce n'est pas ?",
-        a: "Pour les marques ecom à 100K€+/mois sur Shopify, Shopify Plus, WooCommerce, BigCommerce ou Magento, qui sont prêtes à traiter le SEO comme un canal de profit. Pas pour les boutiques pré-revenue, les dropshippers, ceux qui cherchent un remède miracle sur 30 jours, ou ceux qui veulent du contenu IA-spam à volume. Si vous êtes en dessous, je vous le dirai pendant l'appel et vous orienterai sur les deux ou trois choses à corriger en priorité.",
+        a: "Pour les marques ecom à 300K€+/mois sur Shopify, Shopify Plus, WooCommerce, BigCommerce ou Magento, qui sont prêtes à traiter le SEO comme un canal de profit. Pas pour les boutiques pré-revenue, les dropshippers, ceux qui cherchent un remède miracle sur 30 jours, ou ceux qui veulent du contenu IA-spam à volume. Si vous êtes en dessous, je vous le dirai pendant l'appel et vous orienterai sur les deux ou trois choses à corriger en priorité.",
       },
       {
         q: "Qu'est-ce qui se passe concrètement pendant l'appel ?",
@@ -420,7 +420,7 @@ export const demoPageT: Record<Locale, DemoPageT> = {
   },
 
   es: {
-    eyebrow: "Para marcas DTC en rápido crecimiento que facturan 100K€+/mes:",
+    eyebrow: "Para marcas DTC en rápido crecimiento que facturan 300K€+/mes:",
     headingLead: "Reserva una llamada de 30 minutos con",
     headingAccent: "Fabian.",
     noteLabel: "Nota:",
@@ -471,7 +471,7 @@ export const demoPageT: Record<Locale, DemoPageT> = {
       },
       {
         q: "¿Para quién es, y para quién no?",
-        a: "Para marcas ecom con más de 100K€/mes en Shopify, Shopify Plus, WooCommerce, BigCommerce o Magento, que están listas para tratar el SEO como canal de beneficio. No es para tiendas pre-ingresos, dropshippers, quien busca un arreglo milagroso en 30 días, o quien quiere contenido IA-spam en volumen. Si estás por debajo de esa línea, te lo diré en la llamada y te orientaré hacia las dos o tres cosas que vale la pena arreglar primero.",
+        a: "Para marcas ecom con más de 300K€/mes en Shopify, Shopify Plus, WooCommerce, BigCommerce o Magento, que están listas para tratar el SEO como canal de beneficio. No es para tiendas pre-ingresos, dropshippers, quien busca un arreglo milagroso en 30 días, o quien quiere contenido IA-spam en volumen. Si estás por debajo de esa línea, te lo diré en la llamada y te orientaré hacia las dos o tres cosas que vale la pena arreglar primero.",
       },
       {
         q: "¿Qué pasa realmente en la llamada?",
@@ -496,7 +496,7 @@ export const demoPageT: Record<Locale, DemoPageT> = {
   },
 
   it: {
-    eyebrow: "Per brand DTC in rapida crescita con 100K€+ al mese:",
+    eyebrow: "Per brand DTC in rapida crescita con 300K€+ al mese:",
     headingLead: "Prenota una chiamata di 30 minuti con",
     headingAccent: "Fabian.",
     noteLabel: "Nota:",
@@ -547,7 +547,7 @@ export const demoPageT: Record<Locale, DemoPageT> = {
       },
       {
         q: "Per chi è, e per chi non è?",
-        a: "Per brand e-commerce a 100K€+/mese su Shopify, Shopify Plus, WooCommerce, BigCommerce o Magento, pronti a trattare la SEO come canale di profitto. Non è per store pre-fatturato, dropshipper, chi cerca la soluzione miracolosa a 30 giorni, o chi vuole contenuti AI-spam in massa. Se sei sotto quella soglia te lo dico in call e ti indico le due o tre cose da sistemare prima.",
+        a: "Per brand e-commerce a 300K€+/mese su Shopify, Shopify Plus, WooCommerce, BigCommerce o Magento, pronti a trattare la SEO come canale di profitto. Non è per store pre-fatturato, dropshipper, chi cerca la soluzione miracolosa a 30 giorni, o chi vuole contenuti AI-spam in massa. Se sei sotto quella soglia te lo dico in call e ti indico le due o tre cose da sistemare prima.",
       },
       {
         q: "Cosa succede davvero durante la call?",
@@ -572,7 +572,7 @@ export const demoPageT: Record<Locale, DemoPageT> = {
   },
 
   nl: {
-    eyebrow: "Voor snelgroeiende DTC-merken met €100K+ per maand:",
+    eyebrow: "Voor snelgroeiende DTC-merken met €300K+ per maand:",
     headingLead: "Boek een gesprek van 30 minuten met",
     headingAccent: "Fabian.",
     noteLabel: "Let op:",
@@ -623,7 +623,7 @@ export const demoPageT: Record<Locale, DemoPageT> = {
       },
       {
         q: "Voor wie is dit, en voor wie niet?",
-        a: "Voor e-commerce merken die €100K+/maand draaien op Shopify, Shopify Plus, WooCommerce, BigCommerce of Magento, die klaar zijn om SEO te behandelen als winst-kanaal. Niet voor pre-revenue shops, dropshippers, mensen die op zoek zijn naar een 30-daagse wonderoplossing, of wie AI-spamcontent in bulk wil. Zit je daar onder, dan zeg ik dat in het gesprek en wijs ik je op de twee of drie dingen die nu het meest waard zijn om te fixen.",
+        a: "Voor e-commerce merken die €300K+/maand draaien op Shopify, Shopify Plus, WooCommerce, BigCommerce of Magento, die klaar zijn om SEO te behandelen als winst-kanaal. Niet voor pre-revenue shops, dropshippers, mensen die op zoek zijn naar een 30-daagse wonderoplossing, of wie AI-spamcontent in bulk wil. Zit je daar onder, dan zeg ik dat in het gesprek en wijs ik je op de twee of drie dingen die nu het meest waard zijn om te fixen.",
       },
       {
         q: "Wat gebeurt er echt tijdens het gesprek?",
