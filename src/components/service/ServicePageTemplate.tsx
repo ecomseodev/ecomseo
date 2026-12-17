@@ -11,7 +11,7 @@ import LocaleLink from "@/components/ui/LocaleLink";
 import { serviceTemplateStrings } from "@/lib/i18n/translations/services";
 import { parseInlineLinks } from "@/lib/parseInlineLinks";
 import VidalyticsEmbed from "@/components/ui/VidalyticsEmbed";
-import IClosedEmbed from "@/components/ui/IClosedEmbed";
+import CalBooking from "@/components/booking/CalBooking";
 import type { Locale } from "@/lib/i18n/config";
 
 /* ─── Types ─── */
@@ -1702,7 +1702,7 @@ function BookingWidgetSection({
           {...sectionAnim}
         >
           <div className="rounded-[20px] overflow-hidden bg-white">
-            <IClosedEmbed minHeight={680} />
+            <CalBooking minHeight={680} />
           </div>
         </motion.div>
       </div>

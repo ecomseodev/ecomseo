@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import IClosedEmbed from "@/components/ui/IClosedEmbed";
+import CalBooking from "@/components/booking/CalBooking";
 import VidalyticsEmbed from "@/components/ui/VidalyticsEmbed";
 import { useLocale } from "@/lib/i18n/useTranslations";
 import { demoPageT } from "@/lib/i18n/translations/demoPage";
@@ -11,7 +11,7 @@ import { demoPageT } from "@/lib/i18n/translations/demoPage";
 /**
  * Free SEO Audit landing page — balanced pass.
  *
- *   1. Hero  — eyebrow, H1, subhead, proof badge, iClosed widget
+ *   1. Hero  — eyebrow, H1, subhead, proof badge, Cal.com booking
  *   2. What you walk away with — 3 deliverables
  *   3. Recent client wins — 4 named-brand metric cards
  *   4. Testimonials — 6 written quotes, 3×2 grid
@@ -311,7 +311,7 @@ export default function AuditClient() {
             </p>
             <div className="w-full mt-4">
               <div className="rounded-2xl bg-white p-2 md:p-3 shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_40px_100px_-20px_rgba(123,45,233,0.35)]">
-                <IClosedEmbed minHeight={620} />
+                <CalBooking minHeight={620} />
               </div>
             </div>
           </div>
