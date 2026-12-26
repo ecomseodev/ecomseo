@@ -678,11 +678,13 @@ function ProcessSection({
   heading,
   subtitle,
   items,
+  locale = "en",
 }: {
   badge?: string;
   heading: string;
   subtitle?: string;
   items: ProcessItem[];
+  locale?: Locale;
 }) {
   return (
     <section className="w-full px-5 md:px-10 py-20">
@@ -699,7 +701,7 @@ function ProcessSection({
                 {processIcons[i % processIcons.length]}
               </div>
               <span className="text-xs font-medium text-accent/70 uppercase tracking-wider">
-                Phase {item.number}
+                {serviceTemplateStrings[locale].phase} {item.number}
               </span>
               <h3 className="text-lg md:text-xl font-medium text-heading">{item.title}</h3>
               <p className="text-sm text-body leading-relaxed max-w-[280px]">
@@ -1387,7 +1389,7 @@ function CaseStudiesSection({
   items,
   ctaText,
   ctaHref,
-  locale,
+  locale = "en",
 }: {
   badge?: string;
   heading: string;
@@ -1395,7 +1397,7 @@ function CaseStudiesSection({
   items: CaseStudyItem[];
   ctaText?: string;
   ctaHref?: string;
-  locale: Locale;
+  locale?: Locale;
 }) {
   return (
     <section className="w-full px-5 md:px-10 py-20">
@@ -1848,6 +1850,7 @@ export default function ServicePageTemplate({
                   heading={section.heading}
                   subtitle={section.subtitle}
                   items={section.process!}
+                  locale={locale}
                 />
               );
             case "deliverables":

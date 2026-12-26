@@ -43,7 +43,7 @@ import { pressReleaseDistributionData } from "./press-release-distribution";
  */
 export const serviceTemplateStrings: Record<
   Locale,
-  { faqBadge: string; faqHeading: string; getInTouch: string; teamCta: string; caseStudyCta: string }
+  { faqBadge: string; faqHeading: string; getInTouch: string; teamCta: string; caseStudyCta: string; phase: string }
 > = {
   en: {
     faqBadge: "FAQs",
@@ -51,6 +51,7 @@ export const serviceTemplateStrings: Record<
     getInTouch: "Get a Free Audit",
     teamCta: "Meet the Full Team",
     caseStudyCta: "View case study",
+    phase: "Phase",
   },
   de: {
     faqBadge: "FAQ",
@@ -58,6 +59,7 @@ export const serviceTemplateStrings: Record<
     getInTouch: "Kontakt aufnehmen",
     teamCta: "Das gesamte Team kennenlernen",
     caseStudyCta: "Fallstudie ansehen",
+    phase: "Phase",
   },
   fr: {
     faqBadge: "FAQ",
@@ -65,6 +67,7 @@ export const serviceTemplateStrings: Record<
     getInTouch: "Nous contacter",
     teamCta: "D\u00e9couvrir toute l\u2019\u00e9quipe",
     caseStudyCta: "Voir l\u2019\u00e9tude de cas",
+    phase: "Phase",
   },
   es: {
     faqBadge: "FAQ",
@@ -72,6 +75,7 @@ export const serviceTemplateStrings: Record<
     getInTouch: "Cont\u00e1ctanos",
     teamCta: "Conoce al equipo completo",
     caseStudyCta: "Ver caso de \u00e9xito",
+    phase: "Fase",
   },
   it: {
     faqBadge: "FAQ",
@@ -79,6 +83,7 @@ export const serviceTemplateStrings: Record<
     getInTouch: "Contattaci",
     teamCta: "Scopri tutto il team",
     caseStudyCta: "Vedi il caso studio",
+    phase: "Fase",
   },
   nl: {
     faqBadge: "FAQ",
@@ -86,6 +91,7 @@ export const serviceTemplateStrings: Record<
     getInTouch: "Neem contact op",
     teamCta: "Ontmoet het volledige team",
     caseStudyCta: "Bekijk de case",
+    phase: "Fase",
   },
 };
 

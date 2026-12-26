@@ -556,14 +556,14 @@ export const ecommerceSeoData: Record<Locale, ServicePageProps> = {
         ],
       },
       {
-        type: "process",
+        type: "benefits",
         badge: "Herkenbaar?",
         heading: "Waarom webshops blijven steken in Google",
-        process: [
-          { number: "01", title: "Je categorieën zijn alleen een productraster", description: "Zonder eigen tekst, duidelijke titel en interne links weet Google niet waarvoor de pagina moet ranken. Terwijl kopers juist op categorieën zoeken: “hanglamp woonkamer”, niet een artikelnummer." },
-          { number: "02", title: "Je filters maken duizenden pagina’s", description: "Elke combinatie van kleur, maat en prijs kan een eigen URL worden. Google besteedt zijn tijd dan aan pagina’s waar niemand op zoekt." },
-          { number: "03", title: "Je gebruikt de tekst van de leverancier", description: "Tientallen andere webshops hebben dezelfde productomschrijving. Google heeft dan geen reden om juist jouw pagina te tonen." },
-          { number: "04", title: "Je bent afhankelijk van advertenties", description: "Stop je met betalen, dan stopt het verkeer. Zonder organische posities betaal je voor elke bezoeker opnieuw." },
+        benefits: [
+          { title: "Je categorieën zijn alleen een productraster", description: "Zonder eigen tekst, duidelijke titel en interne links weet Google niet waarvoor de pagina moet ranken. Terwijl kopers juist op categorieën zoeken: “hanglamp woonkamer”, niet een artikelnummer." },
+          { title: "Je filters maken duizenden pagina’s", description: "Elke combinatie van kleur, maat en prijs kan een eigen URL worden. Google besteedt zijn tijd dan aan pagina’s waar niemand op zoekt." },
+          { title: "Je gebruikt de tekst van de leverancier", description: "Tientallen andere webshops hebben dezelfde productomschrijving. Google heeft dan geen reden om juist jouw pagina te tonen." },
+          { title: "Je bent afhankelijk van advertenties", description: "Stop je met betalen, dan stopt het verkeer. Zonder organische posities betaal je voor elke bezoeker opnieuw." },
         ],
       },
       {
