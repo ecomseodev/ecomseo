@@ -43,43 +43,49 @@ import { pressReleaseDistributionData } from "./press-release-distribution";
  */
 export const serviceTemplateStrings: Record<
   Locale,
-  { faqBadge: string; faqHeading: string; getInTouch: string; teamCta: string }
+  { faqBadge: string; faqHeading: string; getInTouch: string; teamCta: string; caseStudyCta: string }
 > = {
   en: {
     faqBadge: "FAQs",
     faqHeading: "Frequently Asked Questions",
     getInTouch: "Get a Free Audit",
     teamCta: "Meet the Full Team",
+    caseStudyCta: "View case study",
   },
   de: {
     faqBadge: "FAQ",
     faqHeading: "H\u00e4ufig gestellte Fragen",
     getInTouch: "Kontakt aufnehmen",
     teamCta: "Das gesamte Team kennenlernen",
+    caseStudyCta: "Fallstudie ansehen",
   },
   fr: {
     faqBadge: "FAQ",
     faqHeading: "Questions fr\u00e9quemment pos\u00e9es",
     getInTouch: "Nous contacter",
     teamCta: "D\u00e9couvrir toute l\u2019\u00e9quipe",
+    caseStudyCta: "Voir l\u2019\u00e9tude de cas",
   },
   es: {
     faqBadge: "FAQ",
     faqHeading: "Preguntas frecuentes",
     getInTouch: "Cont\u00e1ctanos",
     teamCta: "Conoce al equipo completo",
+    caseStudyCta: "Ver caso de \u00e9xito",
   },
   it: {
     faqBadge: "FAQ",
     faqHeading: "Domande frequenti",
     getInTouch: "Contattaci",
     teamCta: "Scopri tutto il team",
+    caseStudyCta: "Vedi il caso studio",
   },
   nl: {
     faqBadge: "FAQ",
     faqHeading: "Veelgestelde vragen",
     getInTouch: "Neem contact op",
     teamCta: "Ontmoet het volledige team",
+    caseStudyCta: "Bekijk de case",
   },
 };
 

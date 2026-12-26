@@ -575,7 +575,6 @@ export const ecommerceSeoData: Record<Locale, ServicePageProps> = {
           {
             badge: "Gezondheid & supplementen",
             title: "Van 159 naar 1.729 zoekwoorden in 12 maanden",
-            image: "/images/framer/fYBmJFqXMuLPgEQrC9RMXS2bEQ.webp",
             metrics: [
               { value: "+987%", label: "zoekwoorden in Google" },
               { value: "+715%", label: "posities 4 t/m 10" },
@@ -585,7 +584,6 @@ export const ecommerceSeoData: Record<Locale, ServicePageProps> = {
           {
             badge: "Beauty & nagelverzorging",
             title: "Eén landingspagina, van 0 naar 2.710 klikken",
-            image: "/images/framer/DkD9z15pJoS3dlSyXfBDIu1yg0.webp",
             metrics: [
               { value: "2.710", label: "klikken in zes maanden" },
               { value: "84", label: "klikken per dag op de piek" },
@@ -595,7 +593,6 @@ export const ecommerceSeoData: Record<Locale, ServicePageProps> = {
           {
             badge: "Verlichting",
             title: "Een nieuwe categoriestructuur voor een lampenwinkel",
-            image: "/images/framer/pOqYpuGRc2T3mmxrOH6jk7dLGk.webp",
             metrics: [
               { value: "250+", label: "nieuwe, geoptimaliseerde categorieën" },
             ],

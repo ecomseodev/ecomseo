@@ -1387,6 +1387,7 @@ function CaseStudiesSection({
   items,
   ctaText,
   ctaHref,
+  locale,
 }: {
   badge?: string;
   heading: string;
@@ -1394,6 +1395,7 @@ function CaseStudiesSection({
   items: CaseStudyItem[];
   ctaText?: string;
   ctaHref?: string;
+  locale: Locale;
 }) {
   return (
     <section className="w-full px-5 md:px-10 py-20">
@@ -1465,7 +1467,7 @@ function CaseStudiesSection({
 
                     {study.href && (
                       <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent group-hover:underline mt-auto pt-2">
-                        View case study
+                        {serviceTemplateStrings[locale].caseStudyCta}
                         <ArrowIcon className="w-3 h-3" />
                       </span>
                     )}
@@ -1910,6 +1912,7 @@ export default function ServicePageTemplate({
                   heading={section.heading}
                   subtitle={section.subtitle}
                   items={section.caseStudies!}
+                  locale={locale}
                   ctaText={section.ctaText}
                   ctaHref={section.ctaHref}
                 />
