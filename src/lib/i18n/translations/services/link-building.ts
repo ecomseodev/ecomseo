@@ -222,7 +222,7 @@ export const linkBuildingData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan handles outreach and placement. He has personally secured 9,000+ links for ecommerce clients across European and US markets. He also runs our digital PR campaigns.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -512,7 +512,7 @@ export const linkBuildingData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Linkaufbau",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan verantwortet Linkakquise und digitale PR im großen Stil. Er baut Backlink-Profile auf, die bei wettbewerbsintensiven E-Commerce-Keywords in europäischen und US-Märkten den Unterschied machen. Über 9.000 gesicherte Links.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -802,7 +802,7 @@ export const linkBuildingData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Netlinking",
+            role: "Co-Founder & Head of Strategy",
             bio: "Maîtrise l\u2019acquisition de liens et les RP digitales à grande échelle. Construit des profils de backlinks qui font la différence pour les mots-clés e-commerce compétitifs. Plus de 9 000 liens obtenus.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1092,7 +1092,7 @@ export const linkBuildingData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page y Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan lidera la adquisici\u00f3n de enlaces y las RP digitales a escala. Construye perfiles de backlinks que marcan la diferencia para keywords competitivas de ecommerce. M\u00e1s de 9.000 enlaces conseguidos.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1382,7 +1382,7 @@ export const linkBuildingData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan gestisce l\u2019acquisizione di link e le digital PR su larga scala. Costruisce profili di backlink che fanno la differenza per keyword e-commerce competitive. Oltre 9.000 link ottenuti.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1454,208 +1454,106 @@ export const linkBuildingData: Record<Locale, ServicePageProps> = {
   },
   nl: {
     hero: {
-      badge: "Linkbuilding",
-      heading: "Winstgerichte linkbuilding voor ecommerce-merken",
-      subtitle:
-        "Je hebt geen willekeurige backlinks nodig. Je hebt linkbuilding nodig die omzet vermenigvuldigt, waardering verhoogt en SEO omzet in een voorspelbare winsthefboom.",
-      ctaText: "Boek een linkbuilding-strategiegesprek",
+      badge: "Linkbuilding bureau voor webshops",
+      heading: "Linkbuilding uitbesteden voor je webshop",
+      subtitle: "EcomSEO is een linkbuilding bureau dat uitsluitend voor webshops werkt. We zorgen voor links van relevante websites, zodat je categoriepagina’s hoger komen in Google op zoekwoorden waarop mensen kopen.",
+      ctaText: "Boek een gratis strategiegesprek",
     },
-    trustBar: "Meer dan 20 bedrijven vertrouwen op ons",
+    trustBar: "Voor webshops op Shopify, WooCommerce, Magento, BigCommerce en Lightspeed",
     sections: [
       {
-        type: "stats",
-        badge: "Resultaten",
-        heading: "Resultaten die voor zich spreken",
-        subtitle: "Echte omzetverhogingen, niet alleen ijdelheidsmetrieken.",
-        stats: [
-          { value: "9.000", label: "Links verkregen" },
-          { value: "900+", label: "Partnersites" },
-          { value: "500+", label: "Tevreden klanten" },
-          { value: "8+", label: "Jaar ervaring" },
+        type: "richText",
+        badge: "Wat we doen",
+        heading: "Wat doet een linkbuilding bureau?",
+        richTextBlocks: [
+          { heading: "Kort antwoord", body: "Een linkbuilding bureau zorgt dat andere websites naar jouw webshop linken. Google ziet zo’n link als een aanbeveling. Het bureau onderzoekt welke links je concurrenten hebben, kiest geschikte websites, maakt de content, regelt de plaatsing en controleert het resultaat." },
+          { heading: "Waarom linkbuilding voor webshops anders is", body: "Bijna niemand linkt uit zichzelf naar een categorie- of productpagina. Toch zijn dat de pagina’s waar je aan verdient. Daarom bouwen we links op twee manieren: direct naar je categorieën waar dat natuurlijk past, en naar koopgidsen die de waarde via interne links doorgeven aan je categorieën." },
+          { heading: "Zelf doen of uitbesteden?", body: "Links van je leveranciers, merken en brancheverenigingen kun je prima zelf regelen. Onze [uitleg over backlinks voor webshops](/academy/backlink-fundamentals-for-ecommerce) helpt je op weg. Uitbesteden wordt logisch als je concurrenten elke maand links opbouwen en jij geen tijd of netwerk hebt om dat bij te houden." },
         ],
       },
       {
         type: "benefits",
-        badge: "De methodiek",
-        heading: "Ecommerce-linkbuilding: van collecties naar omzet",
-        subtitle:
-          "We beginnen niet met DR - we beginnen met je winst- en verliesrekening.",
+        badge: "Eerst dit",
+        heading: "Wanneer linkbuilding zin heeft, en wanneer nog niet",
+        subtitle: "Links versterken wat er al staat. Daarom kijken we eerst of je webshop er klaar voor is.",
         benefits: [
+          { title: "Wel: je staat net buiten de top 10", description: "Je categorieën zijn goed opgebouwd en staan op pagina 2, maar concurrenten met meer links blijven boven je staan. Hier maken goede links het verschil." },
+          { title: "Wel: je markt is competitief", description: "Op pagina 1 staan ketens en grote webshops met een sterk linkprofiel. Alleen betere teksten zijn dan niet genoeg." },
+          { title: "Nog niet: je techniek zit in de weg", description: "Als Google je belangrijkste pagina’s niet goed kan lezen of indexeren, gaat de waarde van nieuwe links verloren. Dan lossen we dat eerst op." },
+          { title: "Nog niet: je categorieën zijn leeg", description: "Een categorie met alleen een productraster geeft een andere website weinig reden om te linken. Dan beginnen we met de pagina zelf." },
+        ],
+      },
+      {
+        type: "benefits",
+        badge: "Soorten links",
+        heading: "Welke links we voor webshops opbouwen",
+        benefits: [
+          { title: "Redactionele artikelen", description: "Artikelen op websites en blogs die jouw klanten lezen, met een link die in de tekst past." },
+          { title: "Links van leveranciers en merken", description: "Verkoop je merken van anderen? Dan hoort je webshop vaak op hun lijst met verkooppunten te staan. Dit zijn meestal de snelste relevante links." },
+          { title: "Koopgidsen en lijstjes", description: "We zorgen dat je producten worden meegenomen in bestaande vergelijkingen en ‘beste van’-artikelen in jouw branche." },
+          { title: "Digitale PR", description: "Een onderzoek, cijfers of een nieuwswaardig verhaal waar journalisten over willen schrijven.", href: "/press-release-distribution" },
+          { title: "Kapotte links herstellen", description: "We zoeken links die nu naar een verdwenen pagina wijzen, bij jou of bij een concurrent, en stellen jouw pagina voor als vervanging." },
+          { title: "Vermeldingen voor AI-antwoorden", description: "ChatGPT en AI Overviews halen hun antwoorden uit bestaande bronnen. We letten daarom ook op vermeldingen op websites die zij aanhalen." },
+        ],
+      },
+      {
+        type: "tips",
+        badge: "Kwaliteit",
+        heading: "Zo beoordelen we een website voordat we een link plaatsen",
+        subtitle: "Elke website wordt met de hand gecontroleerd. Deze vijf punten kun je ook gebruiken om een ander bureau te beoordelen.",
+        tips: [
+          { number: "01", title: "Past de website bij je branche?", body: "Een kleinere website over wonen is voor een lampenwinkel meer waard dan een grote website die over alles schrijft." },
+          { number: "02", title: "Heeft de website echte bezoekers?", body: "We kijken of de website zelf verkeer uit Google krijgt. Een hoge score zonder bezoekers is een waarschuwing." },
+          { number: "03", title: "Naar wie linkt de website nog meer?", body: "Staat een website vol met links naar casino’s en leningen, dan slaan we hem over." },
+          { number: "04", title: "Klopt de linktekst?", body: "We wisselen je merknaam, je webadres en gewone omschrijvingen af. Steeds hetzelfde zoekwoord als linktekst ziet er onnatuurlijk uit en is een risico." },
+          { number: "05", title: "Naar welke pagina gaat de link?", body: "We kiezen de doelpagina vooraf, op basis van omzetkans en huidige positie.", href: "/academy/competitor-backlink-analysis", hrefLabel: "Zo bekijk je de links van concurrenten" },
+        ],
+      },
+      {
+        type: "caseStudies",
+        badge: "Resultaten",
+        heading: "Nederlandse webshops waar links onderdeel van het plan waren",
+        subtitle: "In beide projecten combineerden we links met techniek, categorieën en content. Het resultaat komt van het geheel, niet van links alleen.",
+        caseStudies: [
           {
-            title: "Contentgedreven linkbuilding",
-            description:
-              "We cre\u00EBren linkwaardige assets - datastudies, gidsen en tools - die natuurlijke plaatsingen verdienen van publishers in jouw niche.",
+            badge: "Verlichting",
+            title: "Nieuwe categorieën, met links van Nederlandse woonwebsites",
+            metrics: [
+              { value: "15+", label: "links van Nederlandse woon- en designwebsites" },
+              { value: "100+", label: "commerciële zoekwoorden op pagina 1" },
+            ],
+            href: "/cases/dutch-lighting-store",
           },
           {
-            title: "Digitale PR-outreach",
-            description:
-              "Strategisch contact met journalisten en redacteuren bij publicaties die jouw klanten daadwerkelijk lezen. Echte berichtgeving, echte autoriteit.",
-            href: "/press-release-distribution",
-          },
-          {
-            title: "Resource- en listicle-plaatsingen",
-            description:
-              "We zorgen dat jouw producten en merk verschijnen in bestaande \u2018beste van\u2019-lijsten, resourcepagina\u2019s en roundups die verwijzingsverkeer en linkwaarde genereren.",
-          },
-          {
-            title: "Broken link-reclamatie",
-            description:
-              "We identificeren kapotte links die naar concurrenten wijzen en leiden die autoriteit om naar jouw pagina\u2019s. Gratis linkwaarde uit andermans fouten.",
-          },
-          {
-            title: "Partner- en leverancierslinks",
-            description:
-              "We benutten je bestaande zakelijke relaties - leveranciers, distributeurs, partners - om contextuele links te verdienen die Google vertrouwt.",
-          },
-          {
-            title: "LLM-klare linkbuilding",
-            description:
-              "AI Overviews en answer boxes winnen terrein in de SERP\u2019s. We bouwen links van bronnen die LLM\u2019s citeren, zodat jouw merk verschijnt in AI-aangedreven zoekresultaten.",
+            badge: "Gezondheid & supplementen",
+            title: "Van 159 naar 1.729 zoekwoorden in 12 maanden",
+            metrics: [
+              { value: "+987%", label: "zoekwoorden in Google" },
+              { value: "+715%", label: "posities 4 t/m 10" },
+            ],
+            href: "/cases/dutch-health-brand",
           },
         ],
       },
       {
         type: "process",
-        badge: "Het proces",
-        heading: "Een transparant proces dat je kunt vertrouwen",
-        subtitle:
-          "Stop met gissen waar je budget naartoe gaat. We combineren datagedreven strategie met handmatige outreach om links te leveren die echt het verschil maken.",
+        badge: "Werkwijze",
+        heading: "Zo werkt linkbuilding uitbesteden bij EcomSEO",
         process: [
-          {
-            number: "01",
-            title: "Concurrerende link gap-analyse",
-            description:
-              "We brengen de backlinkprofielen van je concurrenten in kaart, identificeren waar ze autoriteit verdienen en vinden kansen die ze missen.",
-          },
-          {
-            number: "02",
-            title: "Strategie & asset-creatie",
-            description:
-              "We bouwen linkwaardige content-assets en outreach-campagnes op maat van jouw niche, producten en doelpublicaties.",
-          },
-          {
-            number: "03",
-            title: "Handmatige outreach & plaatsing",
-            description:
-              "Echte e-mails aan echte redacteuren. Geen geautomatiseerde spam. Elke plaatsing wordt gecontroleerd op relevantie, autoriteit en verkeerspotentieel.",
-          },
-          {
-            number: "04",
-            title: "Rapportage & iteratie",
-            description:
-              "Maandelijkse rapporten met elke verdiende link, domeinmetrieken en ranking-impact. We itereren op basis van wat echt werkt.",
-          },
-        ],
-      },
-      {
-        type: "caseStudies",
-        badge: "Casestudies",
-        heading: "Klantresultaten van ons linkbuilding-werk",
-        subtitle: "Concrete resultaten van onze linkbuilding-projecten.",
-        caseStudies: [
-          {
-            badge: "Mode · Linkbuilding",
-            title: "150 verwijzende domeinen in 6 maanden",
-            image: "/images/framer/fyAPXyjHaJjly5rybkvJY6xZQkQ.png",
-            metrics: [
-              { value: "150+", label: "Nieuwe verwijzende domeinen" },
-              { value: "+89 %", label: "Organisch verkeer" },
-              { value: "6 mnd", label: "Tijdsbestek" },
-            ],
-            quote: "Het linkbuilding-programma van EcomSEO heeft onze domeinautoriteit getransformeerd en een meetbare omzetstijging opgeleverd binnen twee kwartalen.",
-            quoteAuthor: "Hoofd marketing, mode-ecommerce-merk",
-            href: "/cases",
-          },
-          {
-            badge: "B2B SaaS · Autoriteitsopbouw",
-            title: "Domain Rating van 25 naar 58",
-            image: "/images/framer/dsId62uNnnWBWAr5Vi1Z5UqiQ.png",
-            metrics: [
-              { value: "DR 58", label: "Domain Rating" },
-              { value: "+214 %", label: "Organische omzet" },
-              { value: "9 mnd", label: "Tijdsbestek" },
-            ],
-            quote: "We gingen van onzichtbaar naar pagina één voor onze meest competitieve termen. De ROI is ongelooflijk geweest.",
-            quoteAuthor: "CEO, B2B-ecommerce-platform",
-            href: "/cases",
-          },
-        ],
-        ctaText: "Bekijk alle casestudy\u2019s",
-        ctaHref: "/cases",
-      },
-      {
-        type: "tips",
-        badge: "Expert-inzichten",
-        heading: "7 linkbuilding-tips van ons team",
-        subtitle: "Na het verkrijgen van meer dan 9.000 links voor ecommerce-merken zijn dit de meest impactvolle tactieken die we aanbevelen.",
-        tips: [
-          {
-            number: "01",
-            title: "Prioriteer relevantie boven Domain Rating",
-            body: "Een DR 35-link van een niche-relevante publicatie in jouw branche zal altijd beter presteren dan een DR 80-link van een generieke site. Google waardeert topicale relevantie meer dan pure autoriteit. Richt je outreach op sites die jouw klanten daadwerkelijk lezen.",
-            href: "/academy/backlink-fundamentals-for-ecommerce",
-            hrefLabel: "Backlink-fundamenten gids",
-          },
-          {
-            number: "02",
-            title: "Bouw links naar categoriepagina\u2019s, niet alleen de homepage",
-            body: "De meeste linkbuilding-campagnes richten zich op de homepage. Maar je categoriepagina\u2019s zijn waar de omzet zit. Creëer linkwaardige assets die natuurlijk naar je collectiepagina\u2019s wijzen, vergelijkingsgidsen, datastudies en branche-roundups.",
-          },
-          {
-            number: "03",
-            title: "Creëer datagedreven linkwaardige assets",
-            body: "Origineel onderzoek, enquêtes en datastudies verdienen 5-10x meer links dan generieke gastbijdragen. Enquêteer je klanten, analyseer branchetrends of compileer eigen data in visuele rapporten die journalisten en bloggers willen citeren.",
-          },
-          {
-            number: "04",
-            title: "Benut je bestaande zakelijke relaties",
-            body: "Leveranciers, distributeurs, partners en brancheverenigingen waarmee je al samenwerkt zijn laaghangende vruchten voor contextuele links. Vraag om een retailer-vermelding, co-creëer content of bied een testimonial aan in ruil voor een link.",
-          },
-          {
-            number: "05",
-            title: "Monitor wekelijks de nieuwe backlinks van concurrenten",
-            body: "Stel alerts in voor nieuwe backlinks van je concurrenten in Ahrefs of SEMrush. Als een concurrent een link verdient van een relevante publicatie, is dat een signaal dat de site open staat voor links naar webshops zoals de jouwe.",
-            href: "/blog/off-page-seo-for-ecommerce",
-            hrefLabel: "Off-page SEO-gids",
-          },
-          {
-            number: "06",
-            title: "Claim kapotte links die naar concurrenten wijzen",
-            body: "Gebruik het broken backlink-rapport van Ahrefs om links te vinden die naar 404-pagina\u2019s van concurrenten wijzen. Benader die sites met jouw equivalente pagina als vervanging. Gratis linkwaarde uit andermans nalatigheid.",
-          },
-          {
-            number: "07",
-            title: "Bouw links van bronnen die LLM\u2019s citeren",
-            body: "AI Overviews en ChatGPT putten uit gezaghebbende bronnen. Zorg dat jouw merk wordt vermeld op Wikipedia-geciteerde bronnen, .edu-sites, branchedirectories en grote publicaties. Deze links vermenigvuldigen zich in zowel traditionele als AI-aangedreven zoekresultaten.",
-          },
+          { number: "01", title: "Analyse", description: "We vergelijken jouw links met die van de webshops die nu boven je staan. Zo zie je hoeveel links je mist en van welk soort websites." },
+          { number: "02", title: "Doelpagina’s kiezen", description: "We bepalen welke categorieën als eerste links krijgen en controleren of die pagina’s er klaar voor zijn." },
+          { number: "03", title: "Outreach en plaatsing", description: "We benaderen websites, maken de content en controleren elke plaatsing. Je ziet de kosten voordat er iets online gaat." },
+          { number: "04", title: "Rapportage", description: "Elke maand krijg je een overzicht van de geplaatste links, de pagina’s waar ze naartoe gaan en wat er met je posities gebeurt." },
         ],
       },
       {
         type: "richText",
-        badge: "Linkbuilding-inzichten",
-        heading: "Linkbuilding vs digitale PR voor ecommerce",
-        subtitle: "Beide verdienen links. Maar strategie, uitvoering en resultaten verschillen op manieren die er toe doen voor ecommerce-merken.",
+        badge: "Kosten",
+        heading: "Wat kost linkbuilding uitbesteden?",
         richTextBlocks: [
-          {
-            heading: "Wanneer linkbuilding de juiste keuze is",
-            body: "Traditionele linkbuilding richt zich op het verwerven van contextuele backlinks van relevante websites door outreach, contentcreatie en relatieopbouw. Het is ideaal voor het opbouwen van topicale autoriteit rond specifieke productcategorieën, het verbeteren van rankings voor commerciële zoekwoorden en het creëren van een gestage pipeline van verwijzende domeinen. Voor ecommerce-merken heeft linkbuilding naar categorie- en productpagina\u2019s direct impact op omzetgenererende rankings.",
-          },
-          {
-            heading: "Wanneer digitale PR de leiding neemt",
-            body: "Digitale PR richt zich op het verdienen van mediaberichtgeving en links van publicaties met hoge autoriteit door nieuwswaardige verhalen, datastudies en expertcommentaar. Het is het beste voor merkbekendheid, het verdienen van high-DR links op schaal en het opbouwen van vertrouwenssignalen. De beste ecommerce linkbuilding-strategieën combineren beide benaderingen, gerichte outreach voor commerciële pagina\u2019s en digitale PR voor merkautoriteit.",
-          },
-        ],
-      },
-      {
-        type: "richText",
-        badge: "Waarom gespecialiseerde linkbuilding",
-        heading: "Waarom ecommerce-webshops gespecialiseerde linkbuilding nodig hebben",
-        subtitle: "Generieke linkbuilding-bureaus behandelen elke site hetzelfde. Ecommerce-webshops hebben unieke uitdagingen die een andere aanpak vereisen.",
-        richTextBlocks: [
-          {
-            heading: "Wat ecommerce-linkbuilding anders maakt",
-            body: "Ecommerce-webshops hebben links nodig naar categoriepagina\u2019s en productpagina\u2019s, niet alleen blogposts. De uitdaging is dat deze commerciële pagina\u2019s inherent moeilijker zijn om links naar te verdienen omdat ze transactioneel zijn, niet informationeel. Je hebt een team nodig dat begrijpt hoe je ondersteunende content creëert die links verdient en autoriteit doorgeeft aan je geldpagina\u2019s via strategische interne linking. Daarnaast moet ecommerce-linkbuilding rekening houden met seizoenstrends, productlanceringen en competitieve landschappen die constant verschuiven.",
-          },
+          { heading: "Hoe onze prijs is opgebouwd", body: "Je betaalt een maandelijks bedrag voor ons werk, plus de werkelijke kosten van de plaatsingen. Die kosten zie je vooraf. Linkbuilding is bij ons onderdeel van een breder SEO-traject. Onze trajecten beginnen vanaf €2.500 per maand, en linkbuilding zit in de uitgebreidere trajecten. Bekijk [wat er per traject in zit](/pricing)." },
+          { heading: "Wat het bedrag bepaalt", body: "Drie dingen maken het verschil: hoeveel links je concurrenten hebben, hoe duur plaatsingen in jouw branche zijn en in hoeveel landen je verkoopt." },
+          { heading: "Waarom goedkope linkpakketten duur kunnen uitpakken", body: "Een pakket met tientallen links voor een vast laag bedrag bestaat vaak uit websites zonder bezoekers. Google kan zulke links negeren, en bij duidelijke linkspam kan je webshop posities verliezen. Een paar relevante links zijn dan meer waard." },
         ],
       },
       {
@@ -1665,15 +1563,15 @@ export const linkBuildingData: Record<Locale, ServicePageProps> = {
         teamLead: {
           name: "Fabian van Til",
           role: "Strategie & Innovatie",
-          bio: "Fabian leidt de strategische richting van alle klantprojecten. Met 8+ jaar e-commerce SEO-ervaring ontwerpt hij linkbuilding-strategieën die aansluiten bij omzetdoelen.",
+          bio: "Fabian leidt de strategische richting van alle klantprojecten en zorgt dat linkbuilding aansluit op je omzetdoelen.",
           image: "/images/framer/fabian-van-til-new.jpeg",
           linkedin: "https://www.linkedin.com/in/fabianvantil/",
         },
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Linkbuilding",
-            bio: "Martinijan beheerst linkacquisitie en digitale PR op schaal. Hij bouwt backlinkprofielen die het verschil maken voor competitieve e-commerce zoekwoorden. Meer dan 9.000 links verkregen.",
+            role: "Co-Founder & Head of Strategy",
+            bio: "Martinijan is gespecialiseerd in linkbuilding en digitale PR. Hij bouwt linkprofielen voor webshops in competitieve markten.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
           },
@@ -1687,58 +1585,28 @@ export const linkBuildingData: Record<Locale, ServicePageProps> = {
         ],
       },
       {
-        type: "deliverables",
-        badge: "Wat je krijgt",
-        heading: "Wat je krijgt in de eerste 90 dagen",
-        deliverables: [
-          { title: "Link gap-analyse", description: "Volledige concurrerende backlink-audit met kansenmapping" },
-          { title: "Outreach-campagnes", description: "Gerichte plaatsingen in jouw niche-publicaties" },
-          { title: "Content-assets", description: "Linkwaardige gidsen, datastudies en tools" },
-          { title: "Maandelijkse rapporten", description: "Elke verdiende link, elke metriek gevolgd, elke maand" },
-          { title: "Digitale PR-strategie", description: "Nieuwswaardige invalshoeken en media-outreach-plan" },
-          { title: "Broken link-reclamatie", description: "Concurrerende broken link-audit en outreach" },
-          { title: "Partner-link-outreach", description: "Benutten van je bestaande zakelijke relaties" },
-          { title: "Interne linking-audit", description: "Maximaliseren van autoriteitsstroom naar omzetpagina\u2019s" },
+        type: "links",
+        badge: "Verder lezen",
+        heading: "Meer over SEO voor webshops",
+        links: [
+          { title: "E-commerce SEO bureau", description: "Techniek, categorieën, content en links in één traject.", href: "/ecommerce-seo" },
+          { title: "Off-page SEO voor e-commerce", description: "Hoe links en vermeldingen je webshop helpen.", href: "/blog/off-page-seo-for-ecommerce" },
+          { title: "Kosten van e-commerce SEO", description: "Welke prijsmodellen er zijn en waar je op let.", href: "/blog/ecommerce-seo-pricing" },
         ],
       },
     ],
     faqs: {
       items: [
-        {
-          question: "Wat is SEO-linkbuilding precies?",
-          answer:
-            "SEO-linkbuilding is het verkrijgen van links van relevante, hoogwaardige websites naar jouw pagina\u2019s, zodat je hoger rankt voor doelzoekwoorden, meer organisch verkeer genereert en vertrouwen opbouwt - zonder je domein in gevaar te brengen. Het is gericht, doelbewust en afgestemd op je totale SEO-strategie. Onze [off-page SEO-gids voor e-commerce](/blog/off-page-seo-for-ecommerce) behandelt de fundamenten in detail.",
-        },
-        {
-          question: "Wat zijn de belangrijkste methoden van linkbuilding die jullie gebruiken?",
-          answer:
-            "We gebruiken een mix van contentgedreven linkbuilding en digitale PR, resource-/listicle-outreach, broken link building, partner-/leverancierssamenwerkingen en veilige redactionele gastbijdragen. De exacte mix hangt af van jouw niche.",
-        },
-        {
-          question: "Hoe snel zien we resultaten?",
-          answer:
-            "Dat hangt af van je huidige autoriteit, concurrentie en [technische SEO](/ecommerce-seo-services). Doorgaans zien klanten binnen een paar maanden betekenisvolle beweging op prioriteitstermen, met groeiende winst naarmate links en content zich opstapelen. We stellen realistische verwachtingen v\u00F3\u00F3r we beginnen.",
-        },
-        {
-          question: "Garanderen jullie specifieke DR- of DA-scores?",
-          answer:
-            "Nee. Domeinmetrieken zijn indicatoren, geen doelen. We richten ons op links die rankings en omzet stimuleren. Een DR 40-link van een relevante branchepublicatie presteert vaak beter dan een DR 80-link van een generieke site.",
-        },
-        {
-          question: "Hoe controleren jullie linkplaatsingen?",
-          answer:
-            "Elke plaatsing wordt handmatig beoordeeld op relevantie, organisch verkeer, domeinautoriteit en redactionele kwaliteit. We gebruiken nooit PBN\u2019s, linkfarms of geautomatiseerde outreach. Jouw merkreputatie is voor ons net zo belangrijk als je rankings.",
-        },
-        {
-          question: "Werkt linkbuilding specifiek voor ecommerce?",
-          answer:
-            "Absoluut. Ecommerce-linkbuilding vereist een andere aanpak dan SaaS of lokale bedrijven. We bouwen links naar categoriepagina\u2019s, productpagina\u2019s en ondersteunende content die directe impact heeft op commerci\u00EBle rankings en omzet. Ontdek onze [backlink-fundamenten voor e-commerce](/academy/backlink-fundamentals-for-ecommerce).",
-        },
+        { question: "Wat is linkbuilding?", answer: "Linkbuilding is het verkrijgen van links van andere websites naar jouw website. Zoekmachines gebruiken die links om te bepalen hoe betrouwbaar en belangrijk een pagina is. Een link van een relevante website met echte bezoekers telt zwaarder dan veel links van willekeurige websites." },
+        { question: "Hoeveel links heeft mijn webshop nodig?", answer: "Dat hangt af van je concurrenten. We kijken naar de pagina’s die nu op pagina 1 staan en vergelijken hun links met die van jou. Voor een niche kunnen enkele goede links genoeg zijn. In een markt met grote ketens is het een doorlopend traject." },
+        { question: "Hoe snel zie ik resultaat van linkbuilding?", answer: "Reken op enkele maanden voordat je duidelijke beweging ziet. Google moet de links eerst vinden en verwerken. Pagina’s die al op pagina 2 staan reageren meestal sneller dan nieuwe pagina’s." },
+        { question: "Is linkbuilding veilig volgens de richtlijnen van Google?", answer: "Google treedt op tegen links die alleen bedoeld zijn om posities te manipuleren. We gebruiken daarom geen linkfarms, privénetwerken of geautomatiseerde outreach, en kiezen websites op relevantie en echte bezoekers. Een garantie dat er nooit risico is, kan geen enkel bureau geven." },
+        { question: "Garanderen jullie een bepaalde DR of DA?", answer: "Nee. DR en DA zijn scores van SEO-tools, niet van Google. We gebruiken ze als hulpmiddel, maar kijken eerst naar relevantie en bezoekers." },
+        { question: "Kunnen jullie links naar mijn categoriepagina’s bouwen?", answer: "Ja, als de link past in de tekst en de lezer er iets aan heeft. Waar dat niet natuurlijk is, linken we naar een koopgids die je lezers doorstuurt naar de categorie." },
       ],
       miniCta: {
-        heading: "Klaar om autoriteit op te bouwen die omzet genereert?",
-        subtitle:
-          "Als je serieus bent over het omzetten van linkbuilding in een winsthefboom voor je ecommerce-merk, laten we praten.",
+        heading: "Benieuwd hoeveel links je concurrenten hebben?",
+        subtitle: "Boek een gratis strategiegesprek. We vergelijken je linkprofiel met de webshops die nu boven je staan.",
       },
     },
   },
