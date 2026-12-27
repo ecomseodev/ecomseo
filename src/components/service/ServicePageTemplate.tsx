@@ -194,6 +194,8 @@ export interface ServicePageProps {
 }
 
 /* ─── Shared animation config ─── */
+const ACCORDION_OPEN = { height: "auto", opacity: 1 };
+const ACCORDION_CLOSED = { height: 0, opacity: 0 };
 const sectionAnim = {
   initial: { opacity: 0, y: 30 },
   whileInView: { opacity: 1, y: 0 },
@@ -1049,6 +1051,7 @@ function TipsSection({
             >
               <button
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                aria-expanded={openIndex === i}
                 className="w-full flex items-center gap-5 py-6 text-left group"
               >
                 <span className="font-[family-name:var(--font-figtree)] text-[22px] md:text-[28px] font-medium text-accent/80 flex-shrink-0 w-10 text-center">
@@ -1074,32 +1077,28 @@ function TipsSection({
                   </svg>
                 </span>
               </button>
-              <AnimatePresence>
-                {openIndex === i && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="pl-[60px] pb-6 flex flex-col gap-3">
-                      <p className="text-body text-sm md:text-base leading-relaxed">
-                        {parseInlineLinks(tip.body)}
-                      </p>
-                      {tip.href && (
-                        <LocaleLink
-                          href={tip.href}
-                          className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
-                        >
-                          {tip.hrefLabel || "Read the guide"}
-                          <ArrowIcon className="w-3 h-3" />
-                        </LocaleLink>
-                      )}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* Always rendered so collapsed text is in the server HTML */}
+              <motion.div
+                initial={false}
+                animate={openIndex === i ? ACCORDION_OPEN : ACCORDION_CLOSED}
+                transition={{ duration: 0.3 }}
+                className={`overflow-hidden transition-[visibility] duration-300 ${openIndex === i ? "visible" : "invisible"}`}
+              >
+                <div className="pl-[60px] pb-6 flex flex-col gap-3">
+                  <p className="text-body text-sm md:text-base leading-relaxed">
+                    {parseInlineLinks(tip.body)}
+                  </p>
+                  {tip.href && (
+                    <LocaleLink
+                      href={tip.href}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+                    >
+                      {tip.hrefLabel || "Read the guide"}
+                      <ArrowIcon className="w-3 h-3" />
+                    </LocaleLink>
+                  )}
+                </div>
+              </motion.div>
             </motion.div>
           ))}
         </div>
@@ -1527,6 +1526,7 @@ function FAQSection({
             >
               <button
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                aria-expanded={openIndex === i}
                 className="w-full flex items-center justify-between py-6 text-left group"
               >
                 <span className="text-base md:text-lg font-medium text-heading group-hover:text-accent transition-colors pr-8">
@@ -1549,21 +1549,17 @@ function FAQSection({
                   </svg>
                 </span>
               </button>
-              <AnimatePresence>
-                {openIndex === i && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="overflow-hidden"
-                  >
-                    <p className="text-body text-sm md:text-base leading-relaxed pb-6">
-                      {parseInlineLinks(faq.answer)}
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* Always rendered so collapsed text is in the server HTML */}
+              <motion.div
+                initial={false}
+                animate={openIndex === i ? ACCORDION_OPEN : ACCORDION_CLOSED}
+                transition={{ duration: 0.3 }}
+                className={`overflow-hidden transition-[visibility] duration-300 ${openIndex === i ? "visible" : "invisible"}`}
+              >
+                <p className="text-body text-sm md:text-base leading-relaxed pb-6">
+                  {parseInlineLinks(faq.answer)}
+                </p>
+              </motion.div>
             </motion.div>
           ))}
         </div>

@@ -1458,6 +1458,7 @@ export const linkBuildingData: Record<Locale, ServicePageProps> = {
       heading: "Linkbuilding uitbesteden voor je webshop",
       subtitle: "EcomSEO is een linkbuilding bureau dat uitsluitend voor webshops werkt. We zorgen voor links van relevante websites, zodat je categoriepagina’s hoger komen in Google op zoekwoorden waarop mensen kopen.",
       ctaText: "Boek een gratis strategiegesprek",
+      ctaHref: "/demo",
     },
     trustBar: "Voor webshops op Shopify, WooCommerce, Magento, BigCommerce en Lightspeed",
     sections: [
@@ -1607,6 +1608,8 @@ export const linkBuildingData: Record<Locale, ServicePageProps> = {
       miniCta: {
         heading: "Benieuwd hoeveel links je concurrenten hebben?",
         subtitle: "Boek een gratis strategiegesprek. We vergelijken je linkprofiel met de webshops die nu boven je staan.",
+        ctaHref: "/demo",
+        ctaText: "Boek een gratis strategiegesprek",
       },
     },
   },
