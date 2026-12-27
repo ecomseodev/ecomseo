@@ -202,7 +202,7 @@ export const consumablesSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan earns links for supplement and health brands. He runs outreach and digital PR campaigns focused on health publications and wellness editors across European and US markets.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -498,7 +498,7 @@ export const consumablesSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Linkaufbau",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan verantwortet Linkakquise und digitale PR für Verbrauchsgüter- und Gesundheitsmarken. Baut Backlink-Profile auf, die bei wettbewerbsintensiven Supplement- und Lebensmittel-Keywords in europäischen und US-Märkten den Unterschied machen.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -800,7 +800,7 @@ export const consumablesSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Netlinking",
+            role: "Co-Founder & Head of Strategy",
             bio: "Maîtrise l\u2019acquisition de liens et les RP digitales pour les marques de consommables et de santé. Construit des profils de backlinks qui font la différence pour les mots-clés compétitifs de compléments et d\u2019alimentation sur les marchés européens et américains.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1102,7 +1102,7 @@ export const consumablesSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page y Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan lidera la adquisici\u00f3n de enlaces y las RP digitales para marcas de consumibles y salud. Construye perfiles de backlinks que marcan la diferencia para keywords competitivas de suplementos y alimentaci\u00f3n en mercados europeos y estadounidenses.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1404,7 +1404,7 @@ export const consumablesSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan gestisce l\u2019acquisizione di link e le digital PR per brand di consumabili e salute. Costruisce profili di backlink che fanno la differenza per keyword competitive di integratori e alimentari nei mercati europei e statunitensi.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1706,7 +1706,7 @@ export const consumablesSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Linkbuilding",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan beheerst linkacquisitie en digitale PR voor consumable- en gezondheidsmerken. Hij bouwt backlinkprofielen die het verschil maken voor competitieve supplement- en voedingszoekwoorden op Europese en Amerikaanse markten.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",

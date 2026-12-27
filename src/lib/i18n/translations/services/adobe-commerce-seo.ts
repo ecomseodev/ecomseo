@@ -202,7 +202,7 @@ export const adobeCommerceSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan runs outreach and digital PR. He builds the backlink authority that helps enterprise ecommerce stores rank for competitive keywords.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -499,7 +499,7 @@ export const adobeCommerceSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Linkaufbau",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan \u00fcbernimmt Linkakquise und digitale PR im gro\u00dfen Stil. Er baut Backlink-Profile auf, die bei wettbewerbsintensiven E-Commerce-Keywords in europ\u00e4ischen und US-M\u00e4rkten den Unterschied machen.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -800,7 +800,7 @@ export const adobeCommerceSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Ma\u00eetrise l\u2019acquisition de liens et les RP digitales \u00e0 grande \u00e9chelle. Construit des profils de backlinks qui font la diff\u00e9rence sur des mots-cl\u00e9s e-commerce comp\u00e9titifs sur les march\u00e9s europ\u00e9ens et am\u00e9ricains.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1099,7 +1099,7 @@ export const adobeCommerceSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan lidera la adquisici\u00f3n de enlaces y las RP digitales a gran escala. Construye perfiles de backlinks que marcan la diferencia en keywords e-commerce competitivos en mercados europeos y estadounidenses.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1400,7 +1400,7 @@ export const adobeCommerceSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan gestisce l\u2019acquisizione di link e le PR digitali su larga scala. Costruisce profili di backlink che fanno la differenza per keyword e-commerce competitive nei mercati europei e statunitensi.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1698,7 +1698,7 @@ export const adobeCommerceSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Linkbuilding",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan beheerst linkacquisitie en digitale PR op grote schaal. Hij bouwt backlinkprofielen die het verschil maken voor competitieve e-commerce zoekwoorden in Europese en Amerikaanse markten.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",

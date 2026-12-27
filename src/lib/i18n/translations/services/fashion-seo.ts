@@ -272,7 +272,7 @@ export const fashionSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan earns links for fashion brands through fashion publication outreach, style blog partnerships, and targeted placements. He focuses on publications that actually carry weight in fashion.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -597,7 +597,7 @@ export const fashionSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Linkaufbau",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan verantwortet Linkakquise und digitale PR f\u00fcr Modemarken. Baut Backlink-Profile durch Outreach zu Mode-Publikationen, Style-Blog-Partnerschaften und strategische Platzierungen, die die Domain-Autorit\u00e4t in wettbewerbsintensiven Modem\u00e4rkten steigern.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -818,7 +818,7 @@ export const fashionSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Ma\u00eetrise l\u2019acquisition de liens et les RP digitales pour les marques de mode. Construit des profils de backlinks gr\u00e2ce \u00e0 l\u2019outreach vers les publications mode, les partenariats avec des blogs de style et des placements strat\u00e9giques qui renforcent l\u2019autorit\u00e9 de domaine sur les march\u00e9s mode comp\u00e9titifs.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1012,7 +1012,7 @@ export const fashionSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page y Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan lidera la adquisici\u00f3n de enlaces y las RP digitales para marcas de moda. Construye perfiles de backlinks a trav\u00e9s de outreach a publicaciones de moda, alianzas con blogs de estilo y colocaciones estrat\u00e9gicas que elevan la autoridad de dominio en mercados de moda competitivos.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1206,7 +1206,7 @@ export const fashionSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page e Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan gestisce l\u2019acquisizione di link e le PR digitali per i brand di moda. Costruisce profili di backlink attraverso outreach verso pubblicazioni di moda, partnership con blog di stile e posizionamenti strategici che elevano l\u2019autorit\u00e0 di dominio nei mercati moda competitivi.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1400,7 +1400,7 @@ export const fashionSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Linkbuilding",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan beheerst linkacquisitie en digitale PR voor modemerken. Hij bouwt backlinkprofielen op via outreach naar modepublicaties, samenwerkingen met stijlblogs en strategische plaatsingen die de domeinautoriteit versterken in competitieve modemarkten.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",

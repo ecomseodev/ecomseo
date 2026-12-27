@@ -195,7 +195,7 @@ export const beautySeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan earns links for beauty brands through ingredient research coverage, beauty editor outreach, and influencer collaborations.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -434,7 +434,7 @@ export const beautySeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Linkaufbau",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan übernimmt Linkakquise und digitale PR für Beauty-Marken. Baut Backlink-Profile durch Inhaltsstoff-Recherche-Coverage, Beauty-Redakteur-Outreach und Influencer-Kooperationen auf.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -673,7 +673,7 @@ export const beautySeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Expert en acquisition de liens et RP digitales pour les marques beauté. Construit des profils de backlinks grâce à la couverture de recherche sur les ingrédients, le démarchage de rédacteurs beauté et les collaborations avec des influenceurs.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -912,7 +912,7 @@ export const beautySeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page y Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Experto en adquisición de enlaces y RP digital para marcas de belleza. Construye perfiles de backlinks mediante cobertura de investigación de ingredientes, contacto con editores de belleza y colaboraciones con influencers.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1151,7 +1151,7 @@ export const beautySeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan si occupa di acquisizione link e PR digitali per brand beauty. Costruisce profili di backlink attraverso copertura di ricerca sugli ingredienti, outreach verso editor beauty e collaborazioni con influencer.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1390,7 +1390,7 @@ export const beautySeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Linkbuilding",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan is expert in linkacquisitie en digitale PR voor beautymerken. Hij bouwt backlinkprofielen op via ingrediëntenonderzoek-coverage, outreach naar beauty-editors en influencer-samenwerkingen.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",

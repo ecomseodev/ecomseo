@@ -283,7 +283,7 @@ export const amazonSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan runs external traffic strategies and digital PR to boost Amazon listing authority. He builds the external signals that complement organic Amazon rankings.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -629,7 +629,7 @@ export const amazonSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Linkaufbau",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan entwickelt externe Traffic-Strategien und digitale PR, die die Autorit\u00e4t von Amazon-Listings st\u00e4rken. Er baut externe Signale auf, die organische Amazon-Rankings erg\u00e4nzen.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -975,7 +975,7 @@ export const amazonSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Netlinking",
+            role: "Co-Founder & Head of Strategy",
             bio: "Ma\u00eetrise les strat\u00e9gies de trafic externe et les RP digitales qui renforcent l\u2019autorit\u00e9 des fiches Amazon. Construit des signaux externes qui compl\u00e8tent les classements organiques Amazon.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1321,7 +1321,7 @@ export const amazonSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page y Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan lidera estrategias de tr\u00e1fico externo y RP digitales que potencian la autoridad de listings de Amazon. Construye se\u00f1ales externas que complementan los rankings org\u00e1nicos de Amazon.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1667,7 +1667,7 @@ export const amazonSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan gestisce strategie di traffico esterno e digital PR che potenziano l\u2019autorit\u00e0 delle inserzioni Amazon. Costruisce segnali esterni che completano i posizionamenti organici Amazon.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -2013,7 +2013,7 @@ export const amazonSeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Linkbuilding",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan beheerst externe verkeersstrategieën en digitale PR die de autoriteit van Amazon-listings versterken. Hij bouwt externe signalen die organische Amazon-rankings aanvullen.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",

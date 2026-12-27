@@ -290,7 +290,7 @@ export const shopifySeoData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan runs outreach and digital PR. He builds the backlink profiles that help Shopify stores rank for competitive ecommerce keywords across European and US markets.",
             image: "/images/framer/7GK5DLrtqk7QeLTPR3zbV0jHZOw.webp",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",

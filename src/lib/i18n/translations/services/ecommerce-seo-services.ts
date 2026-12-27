@@ -239,7 +239,7 @@ export const ecommerceSeoServicesData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan runs link acquisition and digital PR. He earns authority through product review placements, industry publication outreach, and partnerships. 9,000+ links secured across all clients.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -533,7 +533,7 @@ export const ecommerceSeoServicesData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Linkaufbau",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan verantwortet Linkakquise und digitale PR für E-Commerce-Marken. Er baut Autorität durch Produktbewertungen, Branchenpublikationen und strategische Partnerschaften auf. Über 9.000 gesicherte Links.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -827,7 +827,7 @@ export const ecommerceSeoServicesData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Netlinking",
+            role: "Co-Founder & Head of Strategy",
             bio: "Maîtrise l'acquisition de liens et les RP digitales pour les marques e-commerce. Construit l'autorité par les placements de critiques produits et les partenariats stratégiques. Plus de 9 000 liens obtenus.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1121,7 +1121,7 @@ export const ecommerceSeoServicesData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page y Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan lidera la adquisici\u00f3n de enlaces y las RP digitales para marcas ecommerce. Construye autoridad a trav\u00e9s de rese\u00f1as de productos y asociaciones estrat\u00e9gicas. M\u00e1s de 9.000 enlaces conseguidos.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1415,7 +1415,7 @@ export const ecommerceSeoServicesData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan gestisce l'acquisizione di link e le digital PR per brand e-commerce. Costruisce autorit\u00e0 attraverso recensioni prodotto e partnership strategiche. Oltre 9.000 link ottenuti.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1709,7 +1709,7 @@ export const ecommerceSeoServicesData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Linkbuilding",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan beheerst linkacquisitie en digitale PR voor e-commerce merken. Hij bouwt autoriteit op via productrecensies en strategische partnerschappen. Meer dan 9.000 links verkregen.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",

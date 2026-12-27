@@ -174,7 +174,7 @@ export const keywordResearchData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan builds the backlink authority needed to rank for competitive keywords. He aligns link building campaigns with keyword priorities so the pages that matter most get the authority they need.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -391,7 +391,7 @@ export const keywordResearchData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Linkaufbau",
+            role: "Co-Founder & Head of Strategy",
             bio: "Baut die Off-Page-Autorität auf, die für das Ranking wettbewerbsintensiver Keywords nötig ist. Richtet Linkaufbau-Kampagnen an Keyword-Prioritäten aus, um das Ranking-Potenzial für hochwertige kommerzielle Begriffe zu maximieren.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -608,7 +608,7 @@ export const keywordResearchData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Netlinking",
+            role: "Co-Founder & Head of Strategy",
             bio: "Construit l\u2019autorité off-page nécessaire pour se positionner sur les mots-clés compétitifs. Aligne les campagnes de netlinking avec les priorités de mots-clés pour maximiser le potentiel de classement.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -825,7 +825,7 @@ export const keywordResearchData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page y Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Construye la autoridad off-page necesaria para posicionar keywords competitivas. Alinea las campañas de link building con las prioridades de keywords para maximizar el potencial de posicionamiento.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1042,7 +1042,7 @@ export const keywordResearchData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Link Building",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan costruisce l\u2019autorit\u00e0 off-page necessaria per posizionarsi su keyword competitive. Allinea le campagne di link building alle priorit\u00e0 di keyword per massimizzare il potenziale di ranking.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
@@ -1259,7 +1259,7 @@ export const keywordResearchData: Record<Locale, ServicePageProps> = {
         teamMembers: [
           {
             name: "Martinijan Trajkovski",
-            role: "Off-Page & Linkbuilding",
+            role: "Co-Founder & Head of Strategy",
             bio: "Martinijan bouwt de off-page autoriteit die nodig is om te ranken voor competitieve zoekwoorden. Hij stemt linkbuilding-campagnes af op zoekwoordprioriteiten om het rankingpotentieel te maximaliseren.",
             image: "/images/framer/CBAq5E76Hb1mj6ehAOixPYBjN1w.png",
             linkedin: "https://mk.linkedin.com/in/martinijan-trajkovski-7678b6bb",
