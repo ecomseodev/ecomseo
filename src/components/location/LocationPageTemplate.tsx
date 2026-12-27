@@ -1,3 +1,4 @@
+import { getCityPage } from "@/data/cityPages";
 import type { Location } from "@/data/locations";
 import type { Locale } from "@/lib/i18n/config";
 import type {
@@ -1031,7 +1032,30 @@ export function buildLocationPageData(
     ? headingVariants[pickVariantIndex(location.slug.split("").reverse().join("") + "h1", headingVariants.length)](city)
     : s.heroHeading(city);
 
-return {
+// Hand-written city page: replaces the template copy, keeps the video,
+  // logo wall and booking calendar.
+  const cityPage = getCityPage(locale, location.slug);
+  if (cityPage) {
+    return {
+      hero: {
+        ...cityPage.hero,
+        videoEmbedId: "wrphd1mXJaLobXJK",
+        ctaHref: "/demo",
+        ctaSubtext: ctaSubtextMap[locale] || ctaSubtextMap.en,
+      },
+      trustBar: TRUST_BAR_EYEBROW[locale] || TRUST_BAR_EYEBROW.en,
+      trustBarLogos: CLIENT_LOGOS,
+      trustBarMoreBrands: TRUST_BAR_MORE_BRANDS[locale] || TRUST_BAR_MORE_BRANDS.en,
+      sections: cityPage.sections.map((x) => (x === "booking" ? bookingWidgetSection : x)),
+      faqs: {
+        items: cityPage.faqs,
+        miniCta: { ...cityPage.finalCta, ctaHref: "/demo" },
+      },
+      locale,
+    };
+  }
+
+  return {
     hero: {
       badge: primaryKeyword.toUpperCase(),
       heading: heroHeading,

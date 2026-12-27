@@ -7,6 +7,7 @@ import { breadcrumbJsonLd, serviceJsonLd, faqJsonLd } from "@/lib/jsonLd";
 import JsonLd from "@/components/JsonLd";
 import ServicePageTemplate from "@/components/service/ServicePageTemplate";
 import { buildLocationPageData } from "@/components/location/LocationPageTemplate";
+import { getCityPage } from "@/data/cityPages";
 import { notFound } from "next/navigation";
 
 export const revalidate = 3600;
@@ -101,8 +102,9 @@ export async function generateMetadata({
     l === "en"
       ? `${BASE_URL}/seo-agency-${slug}`
       : publicLocalizedUrl(l, `/location/${slug}`);
-  const title = m.title(loc.city);
-  const description = m.description(loc.city);
+  const cityPage = getCityPage(l, slug);
+  const title = cityPage?.title ?? m.title(loc.city);
+  const description = cityPage?.description ?? m.description(loc.city);
   const live = isLive(loc);
 
   return {
@@ -171,7 +173,7 @@ export default async function LocationPage({
   const service = serviceJsonLd({
     locale: l,
     name: m.breadcrumbLabel(loc.city),
-    description: m.serviceDesc(loc.city),
+    description: getCityPage(l, slug)?.serviceDescription ?? m.serviceDesc(loc.city),
     path: `/location/${slug}`,
   });
 
