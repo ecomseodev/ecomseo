@@ -26,17 +26,21 @@ export default async function LinkBuildingPage({
     answer: item.answer.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
   }));
   const isEn = locale === "en";
+  const isInformational = locale === "nl";
   const pageUrl = isEn ? `${BASE_URL}/link-building` : publicLocalizedUrl(locale as Locale, "/link-building");
   return (
     <>
-      <JsonLd
-        data={serviceJsonLd({
-          locale: locale as Locale,
-          name: t.hero.heading,
-          description: t.hero.subtitle,
-          path: "/link-building",
-        })}
-      />
+      {/* The Dutch page is informational, so it carries no Service schema */}
+      {!isInformational && (
+        <JsonLd
+          data={serviceJsonLd({
+            locale: locale as Locale,
+            name: t.hero.heading,
+            description: t.hero.subtitle,
+            path: "/link-building",
+          })}
+        />
+      )}
       <JsonLd
         data={breadcrumbJsonLd(locale as Locale, [
           { name: homeBreadcrumb[locale as Locale], path: "/" },
@@ -55,7 +59,7 @@ export default async function LinkBuildingPage({
             ? "Profit-focused link building for ecommerce stores. 900+ partner sites, 500+ happy clients."
             : t.hero.subtitle,
           isPartOf: { "@id": `${BASE_URL}/#website` },
-          about: { "@id": `${pageUrl}#service` },
+          ...(isInformational ? {} : { about: { "@id": `${pageUrl}#service` } }),
           provider: { "@id": `${BASE_URL}/#organization` },
           datePublished: "2024-03-01",
           dateModified: "2026-03-17",
