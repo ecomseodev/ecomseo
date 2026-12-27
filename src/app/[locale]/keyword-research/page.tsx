@@ -3,7 +3,7 @@ import { buildPageMetadata } from "@/lib/i18n/metadata";
 import type { Locale } from "@/lib/i18n/config";
 import JsonLd from "@/components/JsonLd";
 import { serviceJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonLd";
-import { BASE_URL } from "@/lib/i18n/config";
+import { BASE_URL, htmlLangMap, publicLocalizedUrl } from "@/lib/i18n/config";
 import { servicePageData, homeBreadcrumb } from "@/lib/i18n/translations/services";
 
 export const revalidate = 3600;
@@ -25,6 +25,8 @@ export default async function KeywordResearchPage({
     question: item.question,
     answer: item.answer.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
   }));
+  const isEn = locale === "en";
+  const pageUrl = isEn ? `${BASE_URL}/keyword-research` : publicLocalizedUrl(locale as Locale, "/keyword-research");
   return (
     <>
       <JsonLd
@@ -46,16 +48,18 @@ export default async function KeywordResearchPage({
         data={{
           "@context": "https://schema.org",
           "@type": "WebPage",
-          "@id": `${BASE_URL}/keyword-research#webpage`,
-          url: `${BASE_URL}/keyword-research`,
-          name: "Keyword Research Services for Ecommerce — Revenue-First | EcomSEO",
-          description: "We map 12,000+ keywords to buyer intent and your product catalog. 340% avg. traffic growth.",
+          "@id": `${pageUrl}#webpage`,
+          url: pageUrl,
+          name: isEn ? "Keyword Research Services for Ecommerce — Revenue-First | EcomSEO" : t.hero.heading,
+          description: isEn
+            ? "We map 12,000+ keywords to buyer intent and your product catalog. 340% avg. traffic growth."
+            : t.hero.subtitle,
           isPartOf: { "@id": `${BASE_URL}/#website` },
-          about: { "@id": `${BASE_URL}/keyword-research#service` },
+          about: { "@id": `${pageUrl}#service` },
           provider: { "@id": `${BASE_URL}/#organization` },
           datePublished: "2024-03-01",
           dateModified: "2026-03-17",
-          inLanguage: "en",
+          inLanguage: htmlLangMap[locale as Locale],
         }}
       />
       <ServicePageTemplate locale={locale as Locale} {...t} />

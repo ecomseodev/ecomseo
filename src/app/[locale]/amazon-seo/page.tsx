@@ -4,7 +4,7 @@ import type { Locale } from "@/lib/i18n/config";
 import JsonLd from "@/components/JsonLd";
 import { serviceJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonLd";
 import { servicePageData, homeBreadcrumb } from "@/lib/i18n/translations/services";
-import { BASE_URL } from "@/lib/i18n/config";
+import { BASE_URL, htmlLangMap, publicLocalizedUrl } from "@/lib/i18n/config";
 
 export const revalidate = 3600;
 
@@ -28,6 +28,8 @@ export default async function AmazonSeoPage({
     answer: item.answer.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
   }));
 
+  const isEn = locale === "en";
+  const pageUrl = isEn ? `${BASE_URL}/amazon-seo` : publicLocalizedUrl(locale as Locale, "/amazon-seo");
   return (
     <>
       <JsonLd
@@ -49,17 +51,18 @@ export default async function AmazonSeoPage({
         data={{
           "@context": "https://schema.org",
           "@type": "WebPage",
-          "@id": `${BASE_URL}/amazon-seo#webpage`,
-          url: `${BASE_URL}/amazon-seo`,
-          name: "Amazon SEO Services Built to Sell | EcomSEO",
-          description:
-            "Amazon SEO agency that builds the campaign around your ASINs: relevant search visibility, listings that convert and external traffic tracked to orders and contribution.",
+          "@id": `${pageUrl}#webpage`,
+          url: pageUrl,
+          name: isEn ? "Amazon SEO Services Built to Sell | EcomSEO" : t.hero.heading,
+          description: isEn
+            ? "Amazon SEO agency that builds the campaign around your ASINs: relevant search visibility, listings that convert and external traffic tracked to orders and contribution."
+            : t.hero.subtitle,
           isPartOf: { "@id": `${BASE_URL}/#website` },
-          about: { "@id": `${BASE_URL}/amazon-seo#service` },
+          about: { "@id": `${pageUrl}#service` },
           provider: { "@id": `${BASE_URL}/#organization` },
           datePublished: "2024-06-01",
           dateModified: "2026-11-03",
-          inLanguage: "en",
+          inLanguage: htmlLangMap[locale as Locale],
         }}
       />
       <ServicePageTemplate locale={locale as Locale} {...t} />

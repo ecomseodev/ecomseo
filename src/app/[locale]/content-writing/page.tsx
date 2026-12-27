@@ -4,7 +4,7 @@ import type { Locale } from "@/lib/i18n/config";
 import JsonLd from "@/components/JsonLd";
 import { serviceJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonLd";
 import { servicePageData, homeBreadcrumb } from "@/lib/i18n/translations/services";
-import { BASE_URL } from "@/lib/i18n/config";
+import { BASE_URL, htmlLangMap, publicLocalizedUrl } from "@/lib/i18n/config";
 
 export const revalidate = 3600;
 
@@ -28,6 +28,8 @@ export default async function ContentWritingPage({
     answer: item.answer.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
   }));
 
+  const isEn = locale === "en";
+  const pageUrl = isEn ? `${BASE_URL}/content-writing` : publicLocalizedUrl(locale as Locale, "/content-writing");
   return (
     <>
       <JsonLd
@@ -49,17 +51,18 @@ export default async function ContentWritingPage({
         data={{
           "@context": "https://schema.org",
           "@type": "WebPage",
-          "@id": `${BASE_URL}/content-writing#webpage`,
-          url: `${BASE_URL}/content-writing`,
-          name: "SEO Content Writing Services for Ecommerce Stores | EcomSEO",
-          description:
-            "SEO content that ranks and converts. Product descriptions, category pages, blog posts, and buying guides in 6 languages.",
+          "@id": `${pageUrl}#webpage`,
+          url: pageUrl,
+          name: isEn ? "SEO Content Writing Services for Ecommerce Stores | EcomSEO" : t.hero.heading,
+          description: isEn
+            ? "SEO content that ranks and converts. Product descriptions, category pages, blog posts, and buying guides in 6 languages."
+            : t.hero.subtitle,
           isPartOf: { "@id": `${BASE_URL}/#website` },
-          about: { "@id": `${BASE_URL}/content-writing#service` },
+          about: { "@id": `${pageUrl}#service` },
           provider: { "@id": `${BASE_URL}/#organization` },
           datePublished: "2024-06-01",
           dateModified: "2026-03-17",
-          inLanguage: "en",
+          inLanguage: htmlLangMap[locale as Locale],
         }}
       />
       <ServicePageTemplate locale={locale as Locale} {...t} />
