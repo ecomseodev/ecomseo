@@ -16,15 +16,35 @@ interface ResourceBreakdown {
 
 interface SpeedResult {
   url: string;
-  score: number;
-  fcp: number;
-  lcp: number;
-  tbt: number;
-  cls: number;
-  ttfb: number;
-  speedIndex: number;
-  resources: ResourceBreakdown;
-  error?: boolean;
+  score: number | null;
+  fcp: number | null;
+  lcp: number | null;
+  tbt: number | null;
+  cls: number | null;
+  ttfb: number | null;
+  speedIndex: number | null;
+  resources: ResourceBreakdown | null;
+  error?: keyof SiteSpeedComparisonTranslation["siteErrors"];
+  pending?: boolean;
+}
+
+const emptyResult = (url: string): SpeedResult => ({
+  url, score: null, fcp: null, lcp: null, tbt: null, cls: null, ttfb: null, speedIndex: null, resources: null,
+});
+
+/* One request per site, so a slow site never holds up the others. */
+async function testSite(url: string): Promise<SpeedResult> {
+  try {
+    const res = await fetch("/api/speed-compare", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ urls: [url] }),
+    });
+    if (!res.ok) return { ...emptyResult(url), error: res.status === 504 ? "timeout" : "service" };
+    return (await res.json()).results[0];
+  } catch {
+    return { ...emptyResult(url), error: "service" };
+  }
 }
 
 function getDomain(url: string): string {
@@ -64,11 +84,12 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function isBest(value: number, allValues: number[], lowerIsBetter: boolean): boolean {
-  const validValues = allValues.filter((v) => v > 0 || !lowerIsBetter);
-  if (validValues.length === 0) return false;
-  if (lowerIsBetter) return value === Math.min(...validValues) && value > 0;
-  return value === Math.max(...validValues);
+/* A best value needs something to beat: at least two sites with a value, and not all equal. */
+function isBest(value: number | null, allValues: (number | null)[], lowerIsBetter: boolean): boolean {
+  const values = allValues.filter((v): v is number => v !== null);
+  if (value === null || values.length < 2) return false;
+  const best = lowerIsBetter ? Math.min(...values) : Math.max(...values);
+  return value === best && values.some((v) => v !== best);
 }
 
 function ScoreCircle({ score }: { score: number }) {
@@ -111,30 +132,30 @@ export default function SiteSpeedComparisonClient({ t }: { t: SiteSpeedCompariso
 
     setError("");
     setLoading(true);
-    setResults(null);
+    setResults(normalized.map((url) => ({ ...emptyResult(url), pending: true })));
 
-    try {
-      const res = await fetch("/api/speed-compare", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ urls: normalized }),
-      });
-      if (!res.ok) throw new Error();
-      const data = await res.json();
-      setResults(data.results);
-    } catch {
-      setError(t.errorFetch);
-    } finally {
-      setLoading(false);
-    }
+    const finished = await Promise.all(
+      normalized.map(async (url, i) => {
+        const result = await testSite(url);
+        setResults((prev) => prev && prev.map((r, j) => (j === i ? result : r)));
+        return result;
+      })
+    );
+
+    if (finished.every((r) => r.error)) setError(t.errorFetch);
+    setLoading(false);
   };
 
-  const winner = useMemo(() => {
-    if (!results) return null;
-    const valid = results.filter((r) => !r.error);
-    if (valid.length === 0) return null;
-    return valid.sort((a, b) => b.score - a.score)[0];
-  }, [results]);
+  const done = results ? results.filter((r) => !r.pending).length : 0;
+  const tested = results ? results.filter((r) => !r.pending && !r.error) : [];
+  const withResources = tested.filter((r) => r.resources);
+
+  const winnerIndex = useMemo(() => {
+    if (!results || loading) return -1;
+    const scores = results.map((r) => r.score);
+    const best = results.flatMap((r, i) => (isBest(r.score, scores, false) ? [i] : []));
+    return best.length === 1 ? best[0] : -1;
+  }, [results, loading]);
 
   const metrics: {
     key: keyof Pick<SpeedResult, "fcp" | "lcp" | "tbt" | "cls" | "ttfb" | "speedIndex">;
@@ -168,8 +189,9 @@ export default function SiteSpeedComparisonClient({ t }: { t: SiteSpeedCompariso
           disabled={loading}
           className="w-full sm:w-auto px-8 py-3 rounded-xl bg-accent text-white text-sm font-medium hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
-          {loading ? t.checkingButton : t.checkButton}
+          {loading && results ? `${t.checkingButton} (${done}/${results.length})` : t.checkButton}
         </button>
+        {loading && <p className="text-sm text-body">{t.waitHint}</p>}
       </div>
 
       {/* Results */}
@@ -186,9 +208,11 @@ export default function SiteSpeedComparisonClient({ t }: { t: SiteSpeedCompariso
               <div className="flex flex-wrap justify-center gap-6">
                 {results.map((r, i) => (
                   <div key={i} className="flex flex-col items-center gap-2 relative">
-                    {r.error ? (
+                    {r.pending ? (
+                      <div className="w-20 h-20 rounded-full border-4 border-white/10 border-t-accent animate-spin" />
+                    ) : r.score === null ? (
                       <div className="w-20 h-20 rounded-full border-4 border-red-500/20 flex items-center justify-center">
-                        <span className="text-xs text-red-400">Error</span>
+                        <span className="text-lg text-red-400" aria-hidden="true">!</span>
                       </div>
                     ) : (
                       <ScoreCircle score={r.score} />
@@ -196,12 +220,15 @@ export default function SiteSpeedComparisonClient({ t }: { t: SiteSpeedCompariso
                     <span className="text-xs font-mono text-body max-w-[120px] truncate text-center">
                       {getDomain(r.url)}
                     </span>
-                    {!r.error && (
+                    {r.error && (
+                      <span className="text-xs text-red-400 max-w-[140px] text-center">{t.siteErrors[r.error]}</span>
+                    )}
+                    {r.score !== null && (
                       <span className={`text-xs font-medium ${scoreColor(r.score)}`}>
                         {scoreLabel(r.score, t)}
                       </span>
                     )}
-                    {winner && winner.url === r.url && (
+                    {winnerIndex === i && (
                       <span className="absolute -top-2 -right-2 px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-500/15 text-green-400 border border-green-500/20">
                         Winner
                       </span>
@@ -211,21 +238,22 @@ export default function SiteSpeedComparisonClient({ t }: { t: SiteSpeedCompariso
               </div>
             </div>
 
+            {tested.length > 0 && (<>
             {/* Race visualization */}
             <div className="rounded-2xl border border-border bg-bg-card p-6 space-y-4">
               <h3 className="text-sm font-medium text-heading">Speed Race</h3>
               {(["lcp", "fcp", "ttfb"] as const).map((metric) => {
-                const validResults = results.filter((r) => !r.error);
-                const maxValue = Math.max(...validResults.map((r) => r[metric]), 1);
+                const allVals = tested.map((r) => r[metric]);
+                const maxValue = Math.max(...allVals.map((v) => v ?? 0), 1);
                 return (
                   <div key={metric} className="space-y-2">
                     <span className="text-xs text-body uppercase tracking-wider">{metric.toUpperCase()}</span>
                     <div className="space-y-1.5">
                       {results.map((r, i) => {
-                        if (r.error) return null;
-                        const pct = (r[metric] / maxValue) * 100;
-                        const allVals = validResults.map((vr) => vr[metric]);
-                        const best = isBest(r[metric], allVals, true);
+                        const value = r[metric];
+                        if (value === null) return null;
+                        const pct = (value / maxValue) * 100;
+                        const best = !loading && isBest(value, allVals, true);
                         return (
                           <div key={i} className="flex items-center gap-3">
                             <span className="text-[10px] font-mono text-body w-[100px] truncate shrink-0">
@@ -236,15 +264,11 @@ export default function SiteSpeedComparisonClient({ t }: { t: SiteSpeedCompariso
                                 initial={{ width: 0 }}
                                 animate={{ width: `${Math.max(pct, 2)}%` }}
                                 transition={{ duration: 1, delay: i * 0.15, ease: "easeOut" }}
-                                className={`h-full rounded-lg ${RACE_COLORS[i % RACE_COLORS.length]} flex items-center justify-end pr-2`}
-                              >
-                                {best && (
-                                  <span className="text-[9px] text-white font-medium">FASTEST</span>
-                                )}
-                              </motion.div>
+                                className={`h-full rounded-lg ${RACE_COLORS[i % RACE_COLORS.length]}`}
+                               />
                             </div>
-                            <span className="text-xs font-mono text-heading w-[70px] text-right shrink-0">
-                              {formatMs(r[metric])}
+                            <span className={`text-xs font-mono w-[70px] text-right shrink-0 ${best ? "text-green-400 font-medium" : "text-heading"}`}>
+                              {formatMs(value)}
                             </span>
                           </div>
                         );
@@ -276,12 +300,12 @@ export default function SiteSpeedComparisonClient({ t }: { t: SiteSpeedCompariso
                     <tr>
                       <td className="px-4 py-3 text-xs font-medium text-body">{t.performanceScore}</td>
                       {results.map((r, i) => {
-                        const allScores = results.filter((x) => !x.error).map((x) => x.score);
-                        const best = isBest(r.score, allScores, false);
+                        const allScores = tested.map((x) => x.score);
+                        const best = !loading && isBest(r.score, allScores, false);
                         return (
                           <td key={i} className="px-4 py-3 text-center">
-                            {r.error ? (
-                              <span className="text-xs text-red-400">--</span>
+                            {r.score === null ? (
+                              <span className="text-xs text-body">{r.pending ? "..." : t.notAvailable}</span>
                             ) : (
                               <span className={`text-sm font-medium font-mono ${scoreColor(r.score)} ${best ? "bg-green-500/10 px-2 py-0.5 rounded-lg" : ""}`}>
                                 {r.score}
@@ -293,17 +317,17 @@ export default function SiteSpeedComparisonClient({ t }: { t: SiteSpeedCompariso
                       })}
                     </tr>
                     {metrics.map((metric) => {
-                      const allValues = results.filter((r) => !r.error).map((r) => r[metric.key]);
+                      const allValues = tested.map((r) => r[metric.key]);
                       return (
                         <tr key={metric.key}>
                           <td className="px-4 py-3 text-xs font-medium text-body whitespace-nowrap">{metric.label}</td>
                           {results.map((r, i) => {
                             const value = r[metric.key];
-                            const best = !r.error && isBest(value, allValues, metric.lowerIsBetter);
+                            const best = !loading && isBest(value, allValues, metric.lowerIsBetter);
                             return (
                               <td key={i} className="px-4 py-3 text-center">
-                                {r.error ? (
-                                  <span className="text-xs text-red-400">--</span>
+                                {value === null ? (
+                                  <span className="text-xs text-body">{r.pending ? "..." : t.notAvailable}</span>
                                 ) : (
                                   <span className={`text-sm font-mono ${best ? "text-green-400 bg-green-500/10 px-2 py-0.5 rounded-lg font-medium" : "text-body-strong"}`}>
                                     {metric.format(value)}
@@ -321,14 +345,14 @@ export default function SiteSpeedComparisonClient({ t }: { t: SiteSpeedCompariso
             </div>
 
             {/* Resource breakdown */}
-            <div className="rounded-2xl border border-border bg-bg-card p-6 space-y-4">
+            {withResources.length > 0 && <div className="rounded-2xl border border-border bg-bg-card p-6 space-y-4">
               <h3 className="text-sm font-medium text-heading">Resource Breakdown</h3>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-border">
                       <th className="px-4 py-2 text-left text-xs font-medium text-body">Resource</th>
-                      {results.filter((r) => !r.error).map((r, i) => (
+                      {withResources.map((r, i) => (
                         <th key={i} className="px-4 py-2 text-center text-xs font-mono font-medium text-heading">
                           {getDomain(r.url)}
                         </th>
@@ -339,33 +363,33 @@ export default function SiteSpeedComparisonClient({ t }: { t: SiteSpeedCompariso
                     {(["scripts", "stylesheets", "images", "fonts", "other"] as const).map((resType) => (
                       <tr key={resType}>
                         <td className="px-4 py-2 text-xs text-body capitalize">{resType}</td>
-                        {results.filter((r) => !r.error).map((r, i) => (
+                        {withResources.map((r, i) => (
                           <td key={i} className="px-4 py-2 text-center text-xs font-mono text-heading">
-                            {r.resources[resType]}
+                            {r.resources?.[resType]}
                           </td>
                         ))}
                       </tr>
                     ))}
                     <tr className="border-t-2 border-border">
                       <td className="px-4 py-2 text-xs font-medium text-heading">Total Requests</td>
-                      {results.filter((r) => !r.error).map((r, i) => (
+                      {withResources.map((r, i) => (
                         <td key={i} className="px-4 py-2 text-center text-xs font-mono font-medium text-heading">
-                          {r.resources.totalRequests}
+                          {r.resources?.totalRequests}
                         </td>
                       ))}
                     </tr>
                     <tr>
                       <td className="px-4 py-2 text-xs font-medium text-heading">Total Size</td>
-                      {results.filter((r) => !r.error).map((r, i) => (
+                      {withResources.map((r, i) => (
                         <td key={i} className="px-4 py-2 text-center text-xs font-mono font-medium text-heading">
-                          {formatBytes(r.resources.totalSize)}
+                          {formatBytes(r.resources?.totalSize ?? 0)}
                         </td>
                       ))}
                     </tr>
                   </tbody>
                 </table>
               </div>
-            </div>
+            </div>}
 
             {/* Legend */}
             <div className="flex items-center gap-4 justify-center flex-wrap">
@@ -380,6 +404,7 @@ export default function SiteSpeedComparisonClient({ t }: { t: SiteSpeedCompariso
                 </div>
               ))}
             </div>
+            </>)}
           </motion.div>
         )}
       </AnimatePresence>

@@ -1,4 +1,7 @@
 import { NextResponse } from "next/server";
+import { runPageSpeed } from "@/lib/pagespeed";
+
+export const maxDuration = 120;
 
 type CWVRating = "good" | "needs-improvement" | "poor" | "n/a";
 
@@ -535,57 +538,7 @@ function parseResult(data: any, url: string, strategy: "mobile" | "desktop"): CW
   };
 }
 
-/* ── Fetch PSI with retry + backoff for 429 errors ── */
-
 const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-async function fetchPSI(url: string, strategy: "mobile" | "desktop"): Promise<Record<string, unknown>> {
-  const apiKey = process.env.GOOGLE_PSI_API_KEY || "";
-  const keyParam = apiKey ? `&key=${apiKey}` : "";
-  const categories = "&category=performance&category=accessibility&category=seo";
-  const apiUrl = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${encodeURIComponent(url)}&strategy=${strategy}${categories}${keyParam}`;
-
-  const maxRetries = 3;
-  const baseDelay = 3000;
-
-  for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 60000);
-
-    try {
-      const res = await fetch(apiUrl, { signal: controller.signal });
-      clearTimeout(timeout);
-
-      if (res.status === 429) {
-        if (attempt < maxRetries) {
-          const waitMs = baseDelay * Math.pow(2, attempt);
-          await delay(waitMs);
-          continue;
-        }
-        throw new Error("Rate limited by Google PageSpeed API. Please wait a moment and try again.");
-      }
-
-      if (!res.ok) {
-        const errorText = await res.text().catch(() => "");
-        throw new Error(`PSI API returned ${res.status}${errorText ? `: ${errorText.substring(0, 100)}` : ""}`);
-      }
-
-      return await res.json();
-    } catch (e) {
-      clearTimeout(timeout);
-      if (e instanceof Error && e.name === "AbortError") {
-        throw new Error("PageSpeed analysis timed out. The target site may be slow or unreachable.");
-      }
-      if (attempt < maxRetries && e instanceof Error && e.message.includes("429")) {
-        await delay(baseDelay * Math.pow(2, attempt));
-        continue;
-      }
-      throw e;
-    }
-  }
-
-  throw new Error("Failed after retries");
-}
 
 const emptyMetric = (unit: string): MetricResult => ({
   value: null,
@@ -612,7 +565,7 @@ export async function POST(req: Request) {
     for (let i = 0; i < urls.length; i++) {
       const url = urls[i] as string;
       try {
-        const data = await fetchPSI(url, strat);
+        const data = await runPageSpeed(url, strat, ["performance", "accessibility", "seo"]);
         results.push(parseResult(data, url, strat));
       } catch (e) {
         results.push({

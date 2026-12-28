@@ -7599,6 +7599,9 @@ export interface SiteSpeedComparisonTranslation {
   errorTooMany: string;
   errorInvalid: string;
   errorFetch: string;
+  waitHint: string;
+  notAvailable: string;
+  siteErrors: { timeout: string; limit: string; page: string; service: string };
   features: string[];
   howItWorksTitle: string;
   howItWorksSteps: { title: string; desc: string }[];
@@ -7633,6 +7636,9 @@ export const siteSpeedComparisonT: Record<Locale, SiteSpeedComparisonTranslation
     errorTooMany: "Maximum 5 URLs at a time.",
     errorInvalid: "One or more URLs are invalid.",
     errorFetch: "Could not fetch speed data. Please try again.",
+    waitHint: "Google tests each site live. This often takes 30-60 seconds, and heavy sites take longer.",
+    notAvailable: "N/A",
+    siteErrors: { timeout: "Took too long", limit: "Google is busy, try again", page: "Google could not load this page", service: "Test failed, try again" },
     features: [
       "Side-by-side mobile performance comparison",
       "Google PageSpeed Insights data (Lighthouse)",
@@ -7651,7 +7657,7 @@ export const siteSpeedComparisonT: Record<Locale, SiteSpeedComparisonTranslation
     faqs: [
       { q: "What metrics are compared?", a: "Performance Score, First Contentful Paint (FCP), Largest Contentful Paint (LCP), Total Blocking Time (TBT), Cumulative Layout Shift (CLS), and Speed Index." },
       { q: "Why only mobile?", a: "Google uses mobile-first indexing for most sites. Mobile performance is the most impactful metric for SEO rankings." },
-      { q: "How long does the analysis take?", a: "Each URL takes 10-30 seconds. All URLs are tested in parallel, so 5 URLs typically finish within 30 seconds." },
+      { q: "How long does the analysis take?", a: "Often 30-60 seconds per site, because Google loads each page live. All sites are tested at the same time and results appear as they come in. Very heavy sites can take up to two minutes." },
       { q: "Do I need an API key?", a: "No. This tool uses the public Google PageSpeed Insights API. No registration or API key needed." },
       { q: "What is a good Performance Score?", a: "Scores 90-100 are good (green), 50-89 need improvement (yellow), and below 50 are poor (red)." },
     ],
@@ -7682,6 +7688,9 @@ export const siteSpeedComparisonT: Record<Locale, SiteSpeedComparisonTranslation
     errorTooMany: "Maximal 5 URLs gleichzeitig.",
     errorInvalid: "Eine oder mehrere URLs sind ungultig.",
     errorFetch: "Geschwindigkeitsdaten konnten nicht abgerufen werden. Bitte versuchen Sie es erneut.",
+    waitHint: "Google testet jede Website live. Das dauert oft 30-60 Sekunden, bei großen Seiten länger.",
+    notAvailable: "k. A.",
+    siteErrors: { timeout: "Hat zu lange gedauert", limit: "Google ist ausgelastet, bitte erneut versuchen", page: "Google konnte diese Seite nicht laden", service: "Test fehlgeschlagen, bitte erneut versuchen" },
     features: [
       "Nebeneinander-Vergleich der mobilen Performance",
       "Google PageSpeed Insights Daten (Lighthouse)",
@@ -7700,7 +7709,7 @@ export const siteSpeedComparisonT: Record<Locale, SiteSpeedComparisonTranslation
     faqs: [
       { q: "Welche Metriken werden verglichen?", a: "Performance-Score, First Contentful Paint (FCP), Largest Contentful Paint (LCP), Total Blocking Time (TBT), Cumulative Layout Shift (CLS) und Speed Index." },
       { q: "Warum nur mobil?", a: "Google nutzt Mobile-First-Indexierung fur die meisten Websites. Die mobile Performance ist die wichtigste Metrik fur SEO-Rankings." },
-      { q: "Wie lange dauert die Analyse?", a: "Jede URL dauert 10-30 Sekunden. Alle URLs werden parallel getestet, sodass 5 URLs normalerweise innerhalb von 30 Sekunden fertig sind." },
+      { q: "Wie lange dauert die Analyse?", a: "Oft 30-60 Sekunden pro Website, weil Google jede Seite live lädt. Alle Websites werden gleichzeitig getestet und die Ergebnisse erscheinen nach und nach. Sehr große Seiten können bis zu zwei Minuten dauern." },
       { q: "Brauche ich einen API-Schlussel?", a: "Nein. Dieses Tool nutzt die offentliche Google PageSpeed Insights API. Keine Registrierung oder API-Schlussel erforderlich." },
       { q: "Was ist ein guter Performance-Score?", a: "Scores von 90-100 sind gut (grun), 50-89 brauchen Verbesserung (gelb), und unter 50 sind schlecht (rot)." },
     ],
@@ -7731,6 +7740,9 @@ export const siteSpeedComparisonT: Record<Locale, SiteSpeedComparisonTranslation
     errorTooMany: "Maximum 5 URLs a la fois.",
     errorInvalid: "Une ou plusieurs URLs sont invalides.",
     errorFetch: "Impossible de recuperer les donnees de vitesse. Veuillez reessayer.",
+    waitHint: "Google teste chaque site en direct. Cela prend souvent 30 à 60 secondes, plus pour les sites lourds.",
+    notAvailable: "N/D",
+    siteErrors: { timeout: "Test trop long", limit: "Google est occupé, réessayez", page: "Google n'a pas pu charger cette page", service: "Échec du test, réessayez" },
     features: [
       "Comparaison mobile cote a cote des performances",
       "Donnees Google PageSpeed Insights (Lighthouse)",
@@ -7749,7 +7761,7 @@ export const siteSpeedComparisonT: Record<Locale, SiteSpeedComparisonTranslation
     faqs: [
       { q: "Quelles metriques sont comparees ?", a: "Score de Performance, First Contentful Paint (FCP), Largest Contentful Paint (LCP), Total Blocking Time (TBT), Cumulative Layout Shift (CLS) et Speed Index." },
       { q: "Pourquoi uniquement le mobile ?", a: "Google utilise l'indexation mobile-first pour la plupart des sites. La performance mobile est la metrique la plus impactante pour le classement SEO." },
-      { q: "Combien de temps dure l'analyse ?", a: "Chaque URL prend 10 a 30 secondes. Toutes les URLs sont testees en parallele, donc 5 URLs finissent generalement en 30 secondes." },
+      { q: "Combien de temps dure l'analyse ?", a: "Souvent 30 à 60 secondes par site, car Google charge chaque page en direct. Tous les sites sont testés en même temps et les résultats s'affichent au fur et à mesure. Les sites très lourds peuvent prendre jusqu'à deux minutes." },
       { q: "Ai-je besoin d'une cle API ?", a: "Non. Cet outil utilise l'API publique Google PageSpeed Insights. Aucune inscription ou cle API necessaire." },
       { q: "Qu'est-ce qu'un bon Score de Performance ?", a: "Les scores de 90-100 sont bons (vert), 50-89 necessitent une amelioration (jaune), et en dessous de 50 sont mediocres (rouge)." },
     ],
@@ -7780,6 +7792,9 @@ export const siteSpeedComparisonT: Record<Locale, SiteSpeedComparisonTranslation
     errorTooMany: "Maximo 5 URLs a la vez.",
     errorInvalid: "Una o mas URLs no son validas.",
     errorFetch: "No se pudieron obtener los datos de velocidad. Intentalo de nuevo.",
+    waitHint: "Google prueba cada sitio en directo. Suele tardar 30-60 segundos, y más en sitios pesados.",
+    notAvailable: "N/D",
+    siteErrors: { timeout: "Tardó demasiado", limit: "Google está ocupado, inténtalo de nuevo", page: "Google no pudo cargar esta página", service: "La prueba falló, inténtalo de nuevo" },
     features: [
       "Comparacion movil lado a lado del rendimiento",
       "Datos de Google PageSpeed Insights (Lighthouse)",
@@ -7798,7 +7813,7 @@ export const siteSpeedComparisonT: Record<Locale, SiteSpeedComparisonTranslation
     faqs: [
       { q: "Que metricas se comparan?", a: "Puntuacion de Rendimiento, First Contentful Paint (FCP), Largest Contentful Paint (LCP), Total Blocking Time (TBT), Cumulative Layout Shift (CLS) y Speed Index." },
       { q: "Por que solo movil?", a: "Google usa indexacion mobile-first para la mayoria de sitios. El rendimiento movil es la metrica mas impactante para el posicionamiento SEO." },
-      { q: "Cuanto tarda el analisis?", a: "Cada URL tarda 10-30 segundos. Todas las URLs se prueban en paralelo, asi que 5 URLs normalmente terminan en 30 segundos." },
+      { q: "Cuanto tarda el analisis?", a: "A menudo 30-60 segundos por sitio, porque Google carga cada página en directo. Todos los sitios se prueban a la vez y los resultados aparecen a medida que llegan. Los sitios muy pesados pueden tardar hasta dos minutos." },
       { q: "Necesito una clave API?", a: "No. Esta herramienta usa la API publica de Google PageSpeed Insights. No se necesita registro ni clave API." },
       { q: "Que es una buena Puntuacion de Rendimiento?", a: "Puntuaciones de 90-100 son buenas (verde), 50-89 necesitan mejora (amarillo), y por debajo de 50 son deficientes (rojo)." },
     ],
@@ -7829,6 +7844,9 @@ export const siteSpeedComparisonT: Record<Locale, SiteSpeedComparisonTranslation
     errorTooMany: "Massimo 5 URL alla volta.",
     errorInvalid: "Uno o piu URL non sono validi.",
     errorFetch: "Impossibile recuperare i dati di velocita. Riprova.",
+    waitHint: "Google testa ogni sito dal vivo. Spesso servono 30-60 secondi, di più per i siti pesanti.",
+    notAvailable: "N/D",
+    siteErrors: { timeout: "Ha richiesto troppo tempo", limit: "Google è occupato, riprova", page: "Google non è riuscito a caricare la pagina", service: "Test non riuscito, riprova" },
     features: [
       "Confronto mobile affiancato delle prestazioni",
       "Dati Google PageSpeed Insights (Lighthouse)",
@@ -7847,7 +7865,7 @@ export const siteSpeedComparisonT: Record<Locale, SiteSpeedComparisonTranslation
     faqs: [
       { q: "Quali metriche vengono confrontate?", a: "Punteggio Performance, First Contentful Paint (FCP), Largest Contentful Paint (LCP), Total Blocking Time (TBT), Cumulative Layout Shift (CLS) e Speed Index." },
       { q: "Perche solo mobile?", a: "Google utilizza l'indicizzazione mobile-first per la maggior parte dei siti. Le prestazioni mobile sono la metrica piu impattante per il posizionamento SEO." },
-      { q: "Quanto tempo richiede l'analisi?", a: "Ogni URL richiede 10-30 secondi. Tutti gli URL vengono testati in parallelo, quindi 5 URL finiscono tipicamente entro 30 secondi." },
+      { q: "Quanto tempo richiede l'analisi?", a: "Spesso 30-60 secondi per sito, perché Google carica ogni pagina dal vivo. Tutti i siti vengono testati insieme e i risultati compaiono man mano. I siti molto pesanti possono richiedere fino a due minuti." },
       { q: "Ho bisogno di una chiave API?", a: "No. Questo strumento utilizza l'API pubblica di Google PageSpeed Insights. Nessuna registrazione o chiave API necessaria." },
       { q: "Cos'e un buon Punteggio Performance?", a: "Punteggi di 90-100 sono buoni (verde), 50-89 necessitano miglioramento (giallo), e sotto 50 sono scarsi (rosso)." },
     ],
@@ -7878,6 +7896,9 @@ export const siteSpeedComparisonT: Record<Locale, SiteSpeedComparisonTranslation
     errorTooMany: "Maximaal 5 URL's tegelijk.",
     errorInvalid: "Een of meer URL's zijn ongeldig.",
     errorFetch: "Kon snelheidsgegevens niet ophalen. Probeer het opnieuw.",
+    waitHint: "Google test elke site live. Dat duurt vaak 30-60 seconden, bij zware sites langer.",
+    notAvailable: "n.v.t.",
+    siteErrors: { timeout: "Duurde te lang", limit: "Google is druk, probeer het opnieuw", page: "Google kon deze pagina niet laden", service: "Test mislukt, probeer het opnieuw" },
     features: [
       "Mobiele prestatievergelijking naast elkaar",
       "Google PageSpeed Insights data (Lighthouse)",
@@ -7896,7 +7917,7 @@ export const siteSpeedComparisonT: Record<Locale, SiteSpeedComparisonTranslation
     faqs: [
       { q: "Welke statistieken worden vergeleken?", a: "Prestatiescore, First Contentful Paint (FCP), Largest Contentful Paint (LCP), Total Blocking Time (TBT), Cumulative Layout Shift (CLS) en Speed Index." },
       { q: "Waarom alleen mobiel?", a: "Google gebruikt mobile-first indexering voor de meeste websites. Mobiele prestaties zijn de belangrijkste maatstaf voor SEO-rankings." },
-      { q: "Hoe lang duurt de analyse?", a: "Elke URL duurt 10-30 seconden. Alle URL's worden parallel getest, dus 5 URL's zijn meestal binnen 30 seconden klaar." },
+      { q: "Hoe lang duurt de analyse?", a: "Vaak 30-60 seconden per site, omdat Google elke pagina live laadt. Alle sites worden tegelijk getest en de resultaten verschijnen zodra ze binnen zijn. Heel zware sites kunnen tot twee minuten duren." },
       { q: "Heb ik een API-sleutel nodig?", a: "Nee. Deze tool gebruikt de publieke Google PageSpeed Insights API. Geen registratie of API-sleutel nodig." },
       { q: "Wat is een goede Prestatiescore?", a: "Scores van 90-100 zijn goed (groen), 50-89 hebben verbetering nodig (geel), en onder 50 zijn slecht (rood)." },
     ],
