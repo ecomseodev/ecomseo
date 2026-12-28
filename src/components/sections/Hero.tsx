@@ -90,7 +90,7 @@ export default function Hero() {
           {t.eyebrow && (
             <motion.div
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-accent/30 bg-accent/5 text-accent text-[12px] font-medium tracking-[0.02em]"
-              initial={{ opacity: 0, y: 10 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
             >
@@ -105,7 +105,7 @@ export default function Hero() {
           {/* Main heading — centered, big */}
           <motion.h1
             className="text-[40px] md:text-[60px] lg:text-[68px] font-medium leading-[1.05] tracking-[-0.03em] text-heading max-w-[920px]"
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
@@ -115,7 +115,7 @@ export default function Hero() {
           {/* Subtitle */}
           <motion.p
             className="text-body text-base md:text-lg font-medium max-w-[680px]"
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
@@ -124,7 +124,7 @@ export default function Hero() {
 
           {/* "Click here for proof" — links to the case studies index */}
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.25 }}
           >
@@ -139,7 +139,7 @@ export default function Hero() {
           {/* ─── Centered Fabian intro video — Vidalytics embed ─── */}
           <motion.div
             className="relative w-full max-w-[920px] rounded-3xl overflow-hidden border border-border/60 bg-black shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)] mt-4"
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
@@ -162,7 +162,7 @@ export default function Hero() {
           {/* Primary CTA + trust row below video */}
           <motion.div
             className="flex flex-col items-center gap-5 mt-4"
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
           >

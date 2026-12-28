@@ -73,7 +73,7 @@ export default function AuditClient() {
           <div className="relative z-[1] mx-auto max-w-[820px] w-full flex flex-col items-center text-center gap-6">
             <motion.p
               className="text-[13px] tracking-[0.04em] text-body/80 italic"
-              initial={{ opacity: 0, y: 10 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
             >
@@ -82,7 +82,7 @@ export default function AuditClient() {
 
             <motion.h1
               className="text-[34px] md:text-[52px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.03em] text-heading max-w-[780px]"
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
@@ -97,7 +97,7 @@ export default function AuditClient() {
 
             <motion.div
               className="flex flex-col gap-4 text-body text-base md:text-[17px] max-w-[680px] leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
@@ -110,7 +110,7 @@ export default function AuditClient() {
 
             <motion.div
               className="inline-flex items-center gap-3 mt-1"
-              initial={{ opacity: 0, y: 10 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.3 }}
             >
@@ -137,7 +137,7 @@ export default function AuditClient() {
             <motion.a
               href="#book"
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-accent text-white text-sm font-semibold hover:bg-accent/90 transition-colors mt-4"
-              initial={{ opacity: 0, y: 10 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.4 }}
             >

@@ -13,7 +13,7 @@ export default function LegalPageClient({ page }: { page: "privacy" | "terms" })
     <SectionWrapper className="py-24 md:py-32">
       <motion.div
         className="max-w-[800px] mx-auto"
-        initial={{ opacity: 0, y: 20 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >

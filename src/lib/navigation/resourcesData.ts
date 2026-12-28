@@ -3,32 +3,12 @@ import { allTopics } from "@/lib/academy";
 import { blogTranslations } from "@/lib/i18n/translations/blog";
 import { seoToolsHubT } from "@/lib/i18n/translations/seoTools";
 import type { Locale } from "@/lib/i18n/config";
+import type { ResourceGroup, ResourceGroups, ResourceLink } from "./resourceSections";
 
-export type ResourceLink = {
-  label: string;
-  href: string;
-};
-
-export type ResourceGroup = {
-  label: string; // e.g. "Site Audits"
-  items: ResourceLink[];
-  /** How many items exist in total — if > items.length, the UI shows a "+N more" footer. */
-  totalCount: number;
-  /** Where "+N more" should link to (usually the section hub). */
-  seeMoreHref: string;
-};
+/* Loads every blog article and lesson. Import this on the server only, never in a client component. */
 
 /** Max items shown per group in the mega-menu. Anything beyond is hidden behind a "+N more" link. */
 const MAX_ITEMS_PER_GROUP = 4;
-
-export type ResourceSection = {
-  id: "tools" | "academy" | "blog";
-  label: string; // e.g. "Tools"
-  countLabel: string; // e.g. "23 free tools"
-  seeAllLabel: string;
-  seeAllHref: string;
-  groups: ResourceGroup[];
-};
 
 /* ───────── Tool categorization (matches /tools page) ───────── */
 
@@ -174,83 +154,11 @@ const clusterNamesByLocale: Record<Locale, Record<number, string>> = {
   },
 };
 
-/* ───────── Section label translations ───────── */
-
-const sectionLabels: Record<Locale, { tools: string; academy: string; blog: string; toolsCount: string; academyCount: string; blogCount: string; seeAllTools: string; seeAllLessons: string; seeAllArticles: string }> = {
-  en: {
-    tools: "Tools",
-    academy: "Academy",
-    blog: "Blog",
-    toolsCount: "23 free SEO tools",
-    academyCount: "66 in-depth lessons",
-    blogCount: "30 practical articles",
-    seeAllTools: "Browse all tools",
-    seeAllLessons: "Browse all lessons",
-    seeAllArticles: "Browse all articles",
-  },
-  de: {
-    tools: "Tools",
-    academy: "Akademie",
-    blog: "Ratgeber",
-    toolsCount: "23 kostenlose SEO-Tools",
-    academyCount: "66 ausfuehrliche Lektionen",
-    blogCount: "30 praktische Artikel",
-    seeAllTools: "Alle Tools ansehen",
-    seeAllLessons: "Alle Lektionen ansehen",
-    seeAllArticles: "Alle Artikel ansehen",
-  },
-  fr: {
-    tools: "Outils",
-    academy: "Academie",
-    blog: "Articles",
-    toolsCount: "23 outils SEO gratuits",
-    academyCount: "66 lecons approfondies",
-    blogCount: "30 articles pratiques",
-    seeAllTools: "Voir tous les outils",
-    seeAllLessons: "Voir toutes les lecons",
-    seeAllArticles: "Voir tous les articles",
-  },
-  es: {
-    tools: "Herramientas",
-    academy: "Academia",
-    blog: "Articulos",
-    toolsCount: "23 herramientas SEO gratis",
-    academyCount: "66 lecciones detalladas",
-    blogCount: "30 articulos practicos",
-    seeAllTools: "Ver todas las herramientas",
-    seeAllLessons: "Ver todas las lecciones",
-    seeAllArticles: "Ver todos los articulos",
-  },
-  it: {
-    tools: "Strumenti",
-    academy: "Accademia",
-    blog: "Articoli",
-    toolsCount: "23 strumenti SEO gratuiti",
-    academyCount: "66 lezioni approfondite",
-    blogCount: "30 articoli pratici",
-    seeAllTools: "Vedi tutti gli strumenti",
-    seeAllLessons: "Vedi tutte le lezioni",
-    seeAllArticles: "Vedi tutti gli articoli",
-  },
-  nl: {
-    tools: "Tools",
-    academy: "Academie",
-    blog: "Kennisbank",
-    toolsCount: "23 gratis SEO-tools",
-    academyCount: "66 diepgaande lessen",
-    blogCount: "30 praktische artikelen",
-    seeAllTools: "Bekijk alle tools",
-    seeAllLessons: "Bekijk alle lessen",
-    seeAllArticles: "Bekijk alle artikelen",
-  },
-};
-
 /* ───────── Build Tools section ───────── */
 
-function buildToolsSection(locale: Locale): ResourceSection {
+function buildToolsGroups(locale: Locale): ResourceGroup[] {
   const t = getToolsTitles(locale) as Record<string, { title: string } | { categories: Record<string, string> }>;
   const cats = t.categories as Record<string, string>;
-  const s = sectionLabels[locale];
 
   const buildGroup = (groupLabel: string, slugs: string[]): ResourceGroup => {
     // Skip tools whose translation is missing for this locale so a single
@@ -280,20 +188,12 @@ function buildToolsSection(locale: Locale): ResourceSection {
     buildGroup(cats.ecommerceInternational, toolCategoryMap.ecommerceInternational),
   ];
 
-  return {
-    id: "tools",
-    label: s.tools,
-    countLabel: s.toolsCount,
-    seeAllLabel: s.seeAllTools,
-    seeAllHref: "/tools",
-    groups,
-  };
+  return groups;
 }
 
 /* ───────── Build Academy section ───────── */
 
-function buildAcademySection(locale: Locale): ResourceSection {
-  const s = sectionLabels[locale];
+function buildAcademyGroups(locale: Locale): ResourceGroup[] {
   const clusterNames = clusterNamesByLocale[locale];
 
   // Group topics by cluster
@@ -320,20 +220,12 @@ function buildAcademySection(locale: Locale): ResourceSection {
     });
   }
 
-  return {
-    id: "academy",
-    label: s.academy,
-    countLabel: s.academyCount,
-    seeAllLabel: s.seeAllLessons,
-    seeAllHref: "/academy",
-    groups,
-  };
+  return groups;
 }
 
 /* ───────── Build Blog section ───────── */
 
-function buildBlogSection(locale: Locale): ResourceSection {
-  const s = sectionLabels[locale];
+function buildBlogGroups(locale: Locale): ResourceGroup[] {
   const blogT = blogTranslations[locale];
 
   // Build category label map
@@ -369,22 +261,15 @@ function buildBlogSection(locale: Locale): ResourceSection {
     });
   }
 
-  return {
-    id: "blog",
-    label: s.blog,
-    countLabel: s.blogCount,
-    seeAllLabel: s.seeAllArticles,
-    seeAllHref: "/blog",
-    groups,
-  };
+  return groups;
 }
 
 /* ───────── Public API ───────── */
 
-export function buildResourceSections(locale: Locale): ResourceSection[] {
-  return [
-    buildToolsSection(locale),
-    buildAcademySection(locale),
-    buildBlogSection(locale),
-  ];
+export function buildResourceGroups(locale: Locale): ResourceGroups {
+  return {
+    tools: buildToolsGroups(locale),
+    academy: buildAcademyGroups(locale),
+    blog: buildBlogGroups(locale),
+  };
 }

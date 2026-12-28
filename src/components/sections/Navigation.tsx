@@ -10,7 +10,7 @@ import { useLocale } from "@/lib/i18n/useTranslations";
 import { navigationTranslations } from "@/lib/i18n/translations/navigation";
 import { locales, defaultLocale, type Locale } from "@/lib/i18n/config";
 import { getEnglishSlug, getLocalizedSlug } from "@/lib/i18n/slugs";
-import { buildResourceSections } from "@/lib/navigation/resourcesData";
+import { getResourceSections, type ResourceGroups } from "@/lib/navigation/resourceSections";
 
 const mobileLocaleConfig: Record<Locale, { code: string; label: string }> = {
   en: { code: "EN", label: "English" },
@@ -471,6 +471,33 @@ function MobileLanguagePicker() {
   );
 }
 
+/* ─── Resources menu titles, loaded once per language when the menu is first used ─── */
+
+const resourceGroupsCache: Partial<Record<Locale, ResourceGroups>> = {};
+
+function useResourceGroups(locale: Locale, needed: boolean): ResourceGroups | null {
+  const [, setLoadedLocale] = useState<Locale | null>(null);
+
+  useEffect(() => {
+    if (!needed || resourceGroupsCache[locale]) return;
+    let current = true;
+    fetch(`/api/resources-menu/${locale}`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+      .then((data: ResourceGroups) => {
+        resourceGroupsCache[locale] = data;
+        if (current) setLoadedLocale(locale);
+      })
+      .catch(() => {
+        // The section links and "see all" links still work. The next opening tries again.
+      });
+    return () => {
+      current = false;
+    };
+  }, [locale, needed]);
+
+  return resourceGroupsCache[locale] ?? null;
+}
+
 /* ─── Navigation ─── */
 
 export default function Navigation() {
@@ -485,7 +512,8 @@ export default function Navigation() {
 
   const locale = useLocale();
   const t = navigationTranslations[locale];
-  const resourceSections = buildResourceSections(locale);
+  const resourceSections = getResourceSections(locale);
+  const resourceGroups = useResourceGroups(locale, mobileOpen || openDropdown !== null);
   const currentResourceSection = resourceSections.find((s) => s.id === activeResourceSection) || null;
 
   const allServices = t.services.map((s) => ({
@@ -857,7 +885,7 @@ export default function Navigation() {
                             key={section.id}
                             className="grid grid-cols-3 gap-x-8 gap-y-7 animate-[fadeIn_150ms_ease-out]"
                           >
-                            {section.groups.map((group) => {
+                            {(resourceGroups?.[section.id] ?? []).map((group) => {
                               const hiddenCount = Math.max(group.totalCount - group.items.length, 0);
                               return (
                                 <div key={group.label} className="min-w-0">
@@ -1036,7 +1064,7 @@ export default function Navigation() {
                         </div>
                         {isOpen && (
                           <div className="pb-2 pl-6 space-y-3">
-                            {section.groups.map((group) => (
+                            {(resourceGroups?.[section.id] ?? []).map((group) => (
                               <div key={group.label}>
                                 <p className="text-white/40 text-[10px] uppercase tracking-widest py-1.5">
                                   {group.label}

@@ -307,7 +307,7 @@ function ServiceHero({
       <div className="relative z-[1] px-5 md:px-10 pt-[107px] pb-16">
         <div className="mx-auto max-w-[1120px] flex flex-col items-center text-center gap-6">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
@@ -315,7 +315,7 @@ function ServiceHero({
           </motion.div>
           <motion.h1
             className="text-[36px] md:text-[56px] lg:text-[68px] font-medium leading-[1.05] tracking-[-0.03em] text-heading max-w-[823px] break-words"
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
@@ -323,7 +323,7 @@ function ServiceHero({
           </motion.h1>
           <motion.p
             className="text-body text-base md:text-lg font-medium max-w-[680px]"
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
@@ -335,7 +335,7 @@ function ServiceHero({
           {videoEmbedId && (
             <motion.div
               className="relative w-full max-w-[860px] rounded-3xl overflow-hidden border border-border/60 bg-black shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)] mt-2"
-              initial={{ opacity: 0, y: 30 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.25 }}
             >
@@ -356,7 +356,7 @@ function ServiceHero({
             </motion.div>
           )}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
             className={`flex flex-col items-center gap-2 ${videoEmbedId ? "pt-3" : "pt-2"}`}
@@ -376,7 +376,7 @@ function ServiceHero({
           {heroImage && (
             <motion.div
               className="mt-4 w-full max-w-[500px]"
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={false}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.4 }}
             >

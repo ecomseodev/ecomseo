@@ -69,7 +69,7 @@ export default function ContactPage() {
             <div className="relative z-[1] mx-auto max-w-[1200px] w-full flex flex-col items-center text-center gap-4">
               <div className="flex flex-col items-center gap-[7px]">
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5 }}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-bg-nav backdrop-blur-sm"
@@ -81,7 +81,7 @@ export default function ContactPage() {
 
                 <motion.h1
                   className="text-[40px] md:text-[64px] lg:text-[80px] font-medium leading-[1.05] tracking-[-0.03em] text-heading max-w-[796px]"
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.1 }}
                 >
@@ -90,7 +90,7 @@ export default function ContactPage() {
 
                 <motion.p
                   className="text-body text-base md:text-lg font-medium max-w-[619px]"
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
                 >
@@ -99,7 +99,7 @@ export default function ContactPage() {
 
                 <motion.div
                   className="flex items-center gap-6 py-4"
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.3 }}
                 >
