@@ -3,6 +3,7 @@ import Footer from "@/components/sections/Footer";
 import Badge from "@/components/ui/Badge";
 import GlowEffect from "@/components/ui/GlowEffect";
 import SeoAuditClient from "@/components/tools/SeoAuditClient";
+import EcommerceAuditGuide from "@/components/tools/EcommerceAuditGuide";
 import ToolPreviewSection from "@/components/tools/ToolPreviewSection";
 import { buildPageMetadata } from "@/lib/i18n/metadata";
 import type { Locale } from "@/lib/i18n/config";
@@ -16,12 +17,12 @@ const previewStrings: Record<Locale, { badge: string; title: string; subtitle: s
   en: {
     badge: "WHAT YOU'LL SEE",
     title: "A full SEO report in under 30 seconds",
-    subtitle: "We analyse 39+ checks across 7 categories and surface exactly what's hurting your rankings, with an overall score, grade, and a clear prioritised fix list.",
+    subtitle: "We analyse 39+ checks across 7 categories and surface the SEO problems on the page, with an overall score, a grade and an explanation for each check.",
     alt: "Ecommerce SEO Audit results: overall score, grade, passed/warning/critical counters and category-by-category checks",
     bullets: [
       "Overall score + letter grade (A–F)",
       "Passed, warning, and critical counts at a glance",
-      "39+ checks across Meta, Content, Technical, Speed, Schema, Mobile",
+      "39+ checks across meta tags, content, technical, page weight, schema, mobile and ecommerce",
       "Exportable as CSV, PDF, or copy/paste to share with your dev team",
     ],
   },
@@ -180,6 +181,8 @@ export default async function EcommerceSeoAuditPage({
           url="ecomseo.co/tools/ecommerce-seo-audit"
           strings={p}
         />
+
+        {locale === "en" && <EcommerceAuditGuide />}
 
         {/* FAQ */}
         <section className="px-5 md:px-16 py-20 border-t border-border">
