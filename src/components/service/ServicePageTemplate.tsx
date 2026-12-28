@@ -151,6 +151,7 @@ export interface ContentSection {
 }
 
 export interface ServicePageProps {
+  example?: React.ReactNode;
   hero: {
     badge: string;
     heading: string;
@@ -1796,6 +1797,7 @@ function ReachSection({
 /* ─── Main Template ─── */
 
 export default function ServicePageTemplate({
+  example,
   hero,
   trustBar,
   trustBarIcon,
@@ -1816,6 +1818,7 @@ export default function ServicePageTemplate({
           logos={trustBarLogos}
           moreBrands={trustBarMoreBrands}
         />
+        {example}
         {sections.map((section, i) => {
           switch (section.type) {
             case "stats":

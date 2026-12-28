@@ -5,9 +5,9 @@ export const keywordResearchData: Record<Locale, ServicePageProps> = {
   en: {
     hero: {
       badge: "Keyword Research",
-      heading: "Revenue-First Keyword Research for Ecommerce Brands",
+      heading: "Ecommerce Keyword Research That Maps Searches to Pages",
       subtitle:
-        "Stop chasing vanity rankings. We find the exact search terms your buyers use - and build a keyword strategy that turns organic traffic into predictable, compounding revenue.",
+        "We match the words shoppers use to your catalog. You get a page-by-page plan showing which collections to improve, which product questions to answer and where a new guide would help buyers choose.",
       ctaText: "Book a Keyword Strategy Call",
     },
     trustBar: "Over 20+ businesses trust us",
