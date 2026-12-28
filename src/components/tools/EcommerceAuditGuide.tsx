@@ -6,7 +6,7 @@ const p = "text-body leading-relaxed mb-4";
 const th = "text-left text-xs font-medium text-heading p-4 border-b border-border align-bottom";
 const td = "text-sm text-body p-4 border-b border-border align-top";
 
-function Table({ head, rows }: { head: string[]; rows: string[][] }) {
+export function Table({ head, rows }: { head: string[]; rows: string[][] }) {
   return (
     <div className="overflow-x-auto rounded-xl border border-border bg-bg-card my-6">
       <table className="w-full min-w-[560px] border-collapse">

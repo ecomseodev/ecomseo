@@ -67,7 +67,7 @@ function gradeColor(s: number) {
   return "text-red-400";
 }
 
-function priorityBadge(p?: string) {
+function priorityBadge(p?: string, label?: string) {
   if (!p) return null;
   const cls: Record<string, string> = {
     critical: "bg-red-400/15 text-red-400 border-red-400/30",
@@ -77,7 +77,7 @@ function priorityBadge(p?: string) {
   };
   return (
     <span className={`text-[9px] font-bold uppercase px-1.5 py-0.5 rounded border ${cls[p] || ""}`}>
-      {p}
+      {label || p}
     </span>
   );
 }
@@ -93,6 +93,8 @@ const CATEGORY_LABELS: Record<string, string> = {
   links: "Links & Navigation",
   social: "Social & Sharing",
   accessibility: "Accessibility",
+  international: "International",
+  images: "Images",
 };
 
 const CATEGORY_ICONS: Record<string, string> = {
@@ -106,6 +108,8 @@ const CATEGORY_ICONS: Record<string, string> = {
   links: "M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71",
   social: "M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z",
   accessibility: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM9 12l2 2 4-4",
+  international: "M12 22a10 10 0 100-20 10 10 0 000 20zM2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20",
+  images: "M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zM21 15l-5-5L5 21M8.5 10a1.5 1.5 0 100-3 1.5 1.5 0 000 3z",
 };
 
 /* ── Score Ring SVG ────────────────────────────────────────── */
@@ -146,11 +150,11 @@ function LoadingSkeleton() {
   return (
     <div className="w-full max-w-[1000px] mx-auto space-y-6 animate-pulse">
       <div className="rounded-2xl border border-border bg-bg-card p-8">
-        <div className="flex items-center gap-8">
+        <div className="flex flex-col sm:flex-row items-center gap-8">
           <div className="w-[120px] h-[120px] rounded-full bg-white/5" />
-          <div className="flex-1 space-y-3">
+          <div className="flex-1 w-full space-y-3">
             <div className="h-5 w-48 bg-white/10 rounded" />
-            <div className="grid grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[...Array(4)].map((_, i) => <div key={i} className="h-16 rounded-xl bg-white/5" />)}
             </div>
           </div>
@@ -239,9 +243,75 @@ ${priorityFixes.length > 0 ? `<h2>Priority Fixes (${priorityFixes.length})</h2><
   if (w) { w.document.write(html); w.document.close(); }
 }
 
+/* ── Interface labels ──────────────────────────────────────── */
+
+const uiEn = {
+  categories: CATEGORY_LABELS,
+  priority: { critical: "critical", high: "high", medium: "medium", low: "low" } as Record<string, string>,
+  notShopify: "This doesn't look like a Shopify store. Check the URL, or use our ecommerce SEO audit for other platforms.",
+  compareFailed: "We could not audit the competitor. The page did not load or is not a Shopify store.",
+  compare: "Compare with a competitor",
+  comparePlaceholder: "e.g. www.competitor-store.com",
+  detected: "Shopify detected",
+  theme: "Theme",
+  yourStore: "Your store",
+  competitor: "Competitor",
+  grade: "Grade",
+  copy: "Copy",
+  copied: "Copied",
+  pdf: "PDF Report",
+  summary: (checks: number, categories: number) => `${checks} checks across ${categories} categories`,
+  analyzedIn: (seconds: string) => ` (analyzed in ${seconds}s)`,
+  priorityFixes: "Priority Fixes",
+  onlyIssues: "Show issues only",
+  allPassed: "All passed",
+  passCount: "passed",
+  warnCount: (n: number) => `${n} ${n === 1 ? "warning" : "warnings"}`,
+  failCount: (n: number) => `${n} ${n === 1 ? "fail" : "fails"}`,
+};
+
+const uiNl: typeof uiEn = {
+  categories: {
+    meta: "Metatags en koppen",
+    "shopify-technical": "Shopify-techniek",
+    performance: "Paginagewicht en scripts",
+    "structured-data": "Structured data",
+    content: "Content",
+    security: "Beveiliging",
+    mobile: "Mobiel",
+    links: "Links en navigatie",
+    social: "Social media",
+    accessibility: "Toegankelijkheid",
+    international: "Internationaal",
+    images: "Afbeeldingen",
+  },
+  priority: { critical: "kritiek", high: "hoog", medium: "middel", low: "laag" },
+  notShopify: "Dit lijkt geen Shopify-shop te zijn. Controleer de URL, of gebruik onze SEO audit voor andere platforms.",
+  compareFailed: "We konden de concurrent niet controleren. De pagina laadt niet of is geen Shopify-shop.",
+  compare: "Vergelijk met een concurrent",
+  comparePlaceholder: "bijv. www.concurrent.nl",
+  detected: "Shopify herkend",
+  theme: "Thema",
+  yourStore: "Jouw shop",
+  competitor: "Concurrent",
+  grade: "Cijfer",
+  copy: "Kopiëren",
+  copied: "Gekopieerd",
+  pdf: "PDF-rapport",
+  summary: (checks, categories) => `${checks} checks in ${categories} onderdelen`,
+  analyzedIn: (seconds) => ` (klaar in ${seconds.replace(".", ",")} s)`,
+  priorityFixes: "Eerst oplossen",
+  onlyIssues: "Toon alleen problemen",
+  allPassed: "Alles geslaagd",
+  passCount: "geslaagd",
+  warnCount: (n) => `${n} ${n === 1 ? "waarschuwing" : "waarschuwingen"}`,
+  failCount: (n) => `${n} ${n === 1 ? "fout" : "fouten"}`,
+};
+
 /* ── Main Component ────────────────────────────────────────── */
 
-export default function ShopifySeoAuditClient({ t }: { t: SeoToolTranslation }) {
+export default function ShopifySeoAuditClient({ t, locale = "en" }: { t: SeoToolTranslation; locale?: string }) {
+  const ui = locale === "nl" ? uiNl : uiEn;
   const [url, setUrl] = useState("");
   const [compareUrl, setCompareUrl] = useState("");
   const [showCompare, setShowCompare] = useState(false);
@@ -301,12 +371,18 @@ export default function ShopifySeoAuditClient({ t }: { t: SeoToolTranslation }) 
       const res = await fetch("/api/shopify-audit", {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
       });
-      if (!res.ok) { const d = await res.json().catch(() => ({})); setError(d.error || t.errorFetch); return; }
+      if (!res.ok) { setError(t.errorFetch); return; }
       const data: AuditResult = await res.json();
 
       if (!data.isShopify) {
-        setError("This doesn't appear to be a Shopify store. Please enter a valid Shopify store URL.");
+        setError(ui.notShopify);
         return;
+      }
+
+      // Leave out a competitor we could not read, so it never shows a score of 0
+      if (body.compareUrl && !data.comparisonResult?.isShopify) {
+        data.comparisonResult = undefined;
+        setError(ui.compareFailed);
       }
 
       setResult(data);
@@ -320,21 +396,21 @@ export default function ShopifySeoAuditClient({ t }: { t: SeoToolTranslation }) 
 
   const priorityFixes = dr
     ? dr.categories
-        .flatMap(cat => cat.checks.map(ch => ({ ...ch, category: CATEGORY_LABELS[cat.name] || cat.name })))
+        .flatMap(cat => cat.checks.map(ch => ({ ...ch, category: ui.categories[cat.name] || cat.name })))
         .filter(ch => ch.status !== "pass" && (ch.priority === "critical" || ch.priority === "high"))
         .sort((a, b) => (a.priority === "critical" ? 0 : 1) - (b.priority === "critical" ? 0 : 1))
     : [];
 
   return (
-    <div className="space-y-12">
+    <div className="w-full space-y-12">
       {/* ─── Input Form ──────────────────────────────────── */}
-      <div className="w-full max-w-[800px] mx-auto rounded-2xl border border-border bg-bg-card p-8 md:p-12">
+      <div className="w-full max-w-[800px] mx-auto rounded-2xl border border-border bg-bg-card p-6 md:p-12">
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <label className="block text-body text-sm mb-2">{t.label}</label>
-            <div className="flex gap-3">
+            <div className="flex flex-col sm:flex-row gap-3">
               <input type="text" value={url} onChange={e => setUrl(e.target.value)} placeholder={t.placeholder}
-                className="flex-1 px-4 py-3 rounded-xl bg-bg border border-border text-heading text-sm placeholder:text-body/50 focus:outline-none focus:border-accent transition-colors" />
+                className="flex-1 min-w-0 px-4 py-3 rounded-xl bg-bg border border-border text-heading text-sm placeholder:text-body/50 focus:outline-none focus:border-accent transition-colors" />
               <button type="submit" disabled={loading}
                 className="px-6 py-3 rounded-xl bg-accent hover:bg-accent/90 text-white font-medium text-sm transition-colors shrink-0 disabled:opacity-60 disabled:cursor-not-allowed">
                 {loading ? (
@@ -350,12 +426,12 @@ export default function ShopifySeoAuditClient({ t }: { t: SeoToolTranslation }) 
           <button type="button" onClick={() => setShowCompare(!showCompare)}
             className={`flex items-center gap-2 text-xs font-medium transition-colors ${showCompare ? "text-accent" : "text-body hover:text-heading"}`}>
             <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M8 1v14M1 8h14" strokeLinecap="round" /></svg>
-            Compare with a competitor
+            {ui.compare}
           </button>
           <AnimatePresence>
             {showCompare && (
               <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                <input type="text" value={compareUrl} onChange={e => setCompareUrl(e.target.value)} placeholder="e.g. competitor-store.com"
+                <input type="text" value={compareUrl} onChange={e => setCompareUrl(e.target.value)} placeholder={ui.comparePlaceholder}
                   className="w-full px-4 py-3 rounded-xl bg-bg border border-border text-heading text-sm placeholder:text-body/50 focus:outline-none focus:border-accent transition-colors" />
               </motion.div>
             )}
@@ -363,7 +439,7 @@ export default function ShopifySeoAuditClient({ t }: { t: SeoToolTranslation }) 
 
           {error && <p className="text-red-400 text-sm">{error}</p>}
 
-          <div className="flex items-center gap-6 pt-2">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2">
             <span className="text-xs text-white/30 flex items-center gap-1.5">
               <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2"><circle cx="8" cy="8" r="6" /><path d="M8 5v3l2 2" strokeLinecap="round" /></svg>
               {t.statsTime}
@@ -385,17 +461,17 @@ export default function ShopifySeoAuditClient({ t }: { t: SeoToolTranslation }) 
       <AnimatePresence>
         {result && dr && !loading && (
           <motion.div ref={resultsRef} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}
-            className="w-full max-w-[1000px] mx-auto space-y-6">
+            className="w-full max-w-[1000px] mx-auto space-y-6 text-left">
 
             {/* Shopify badge */}
             <div className="flex flex-wrap items-center justify-center gap-3">
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-medium text-emerald-400 bg-emerald-400/10 border-emerald-400/20">
                 <svg className="w-4 h-4" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5 6.5-8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                Shopify Detected
+                {ui.detected}
               </span>
               {dr.shopifyTheme && (
                 <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-medium text-purple-400 bg-purple-400/10 border-purple-400/20">
-                  Theme: {dr.shopifyTheme}
+                  {ui.theme}: {dr.shopifyTheme}
                 </span>
               )}
             </div>
@@ -405,12 +481,12 @@ export default function ShopifySeoAuditClient({ t }: { t: SeoToolTranslation }) 
               <div className="flex items-center justify-center gap-2">
                 <button onClick={() => { setActiveTab("primary"); setExpandedCats(new Set(result.categories.map(c => c.name))); }}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === "primary" ? "bg-accent/10 border border-accent/30 text-accent" : "border border-border text-body hover:text-heading"}`}>
-                  Your Store
+                  {ui.yourStore}
                 </button>
                 <span className="text-white/20 text-sm px-2">vs</span>
                 <button onClick={() => { setActiveTab("comparison"); setExpandedCats(new Set(result.comparisonResult!.categories.map(c => c.name))); }}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === "comparison" ? "bg-accent/10 border border-accent/30 text-accent" : "border border-border text-body hover:text-heading"}`}>
-                  Competitor
+                  {ui.competitor}
                 </button>
               </div>
             )}
@@ -421,13 +497,13 @@ export default function ShopifySeoAuditClient({ t }: { t: SeoToolTranslation }) 
                 <div className="flex items-center justify-center gap-8 md:gap-16">
                   <div className="flex flex-col items-center gap-1">
                     <ScoreRing score={result.score} size={100} />
-                    <span className="text-xs text-white/50 mt-1">Your Store</span>
+                    <span className="text-xs text-white/50 mt-1">{ui.yourStore}</span>
                     <span className={`text-lg font-bold ${gradeColor(result.score)}`}>{result.grade}</span>
                   </div>
                   <div className="text-white/20 text-2xl font-light">vs</div>
                   <div className="flex flex-col items-center gap-1">
                     <ScoreRing score={result.comparisonResult.score} size={100} />
-                    <span className="text-xs text-white/50 mt-1">Competitor</span>
+                    <span className="text-xs text-white/50 mt-1">{ui.competitor}</span>
                     <span className={`text-lg font-bold ${gradeColor(result.comparisonResult.score)}`}>{result.comparisonResult.grade}</span>
                   </div>
                 </div>
@@ -436,18 +512,18 @@ export default function ShopifySeoAuditClient({ t }: { t: SeoToolTranslation }) 
 
             {/* ─── Score Overview ───────────────────────────── */}
             <div className="rounded-2xl border border-border bg-bg-card p-8">
-              <div className="flex items-center justify-between mb-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                 <h2 className="text-[20px] font-medium text-heading">{t.resultsTitle}</h2>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button onClick={handleCopy} className="px-3 py-1.5 rounded-lg border border-border text-xs text-body hover:text-heading hover:border-white/20 transition-colors flex items-center gap-1.5">
-                    {copied ? <><svg className="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5 6.5-8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>Copied</> : <>
-                    <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2"><rect x="5" y="5" width="8" height="8" rx="1" /><path d="M3 11V3h8" strokeLinecap="round" /></svg>Copy</>}
+                    {copied ? <><svg className="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5 6.5-8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg> {ui.copied}</> : <>
+                    <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2"><rect x="5" y="5" width="8" height="8" rx="1" /><path d="M3 11V3h8" strokeLinecap="round" /></svg> {ui.copy}</>}
                   </button>
                   <button onClick={handleCsv} className="px-3 py-1.5 rounded-lg border border-border text-xs text-body hover:text-heading hover:border-white/20 transition-colors flex items-center gap-1.5">
                     <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M8 2v8M5 7l3 3 3-3" strokeLinecap="round" strokeLinejoin="round" /><path d="M2 11v2a1 1 0 001 1h10a1 1 0 001-1v-2" strokeLinecap="round" /></svg>CSV
                   </button>
                   <button onClick={() => exportAuditPDF(dr, dr.url)} className="px-3 py-1.5 rounded-lg border border-accent/30 bg-accent/5 text-xs text-accent hover:bg-accent/10 transition-colors flex items-center gap-1.5">
-                    <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M10 1H4a1 1 0 00-1 1v12a1 1 0 001 1h8a1 1 0 001-1V4z" strokeLinecap="round" strokeLinejoin="round" /><path d="M10 1v3h3M7 8h2M7 10.5h4" strokeLinecap="round" /></svg>PDF Report
+                    <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M10 1H4a1 1 0 00-1 1v12a1 1 0 001 1h8a1 1 0 001-1V4z" strokeLinecap="round" strokeLinejoin="round" /><path d="M10 1v3h3M7 8h2M7 10.5h4" strokeLinecap="round" /></svg> {ui.pdf}
                   </button>
                 </div>
               </div>
@@ -457,7 +533,7 @@ export default function ShopifySeoAuditClient({ t }: { t: SeoToolTranslation }) 
                 <div className="flex-1 w-full">
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                     <div className={`rounded-xl border p-4 text-center ${scoreBg(dr.score)}`}>
-                      <p className="text-[10px] text-white/40 mb-0.5">Grade</p>
+                      <p className="text-[10px] text-white/40 mb-0.5">{ui.grade}</p>
                       <p className={`text-[32px] font-bold ${gradeColor(dr.score)}`}>{dr.grade}</p>
                     </div>
                     <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/5 p-4 text-center">
@@ -474,8 +550,8 @@ export default function ShopifySeoAuditClient({ t }: { t: SeoToolTranslation }) 
                     </div>
                   </div>
                   <p className="text-[11px] text-white/25 mt-3">
-                    {dr.passed + dr.warnings + dr.critical} checks across {dr.categories.length} categories
-                    {dr.responseTimeMs ? ` — analyzed in ${(dr.responseTimeMs / 1000).toFixed(1)}s` : ""}
+                    {ui.summary(dr.passed + dr.warnings + dr.critical, dr.categories.length)}
+                    {dr.responseTimeMs ? ui.analyzedIn((dr.responseTimeMs / 1000).toFixed(1)) : ""}
                   </p>
                 </div>
               </div>
@@ -486,7 +562,7 @@ export default function ShopifySeoAuditClient({ t }: { t: SeoToolTranslation }) 
               <div className="rounded-2xl border border-red-400/20 bg-red-400/[0.03] p-6">
                 <h3 className="text-base font-medium text-heading mb-4 flex items-center gap-2">
                   <svg className="w-5 h-5 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 9v4M12 17h.01" strokeLinecap="round" /><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" /></svg>
-                  Priority Fixes ({priorityFixes.length})
+                  {ui.priorityFixes} ({priorityFixes.length})
                 </h3>
                 <div className="space-y-2">
                   {priorityFixes.slice(0, 10).map((fix, i) => (
@@ -498,7 +574,7 @@ export default function ShopifySeoAuditClient({ t }: { t: SeoToolTranslation }) 
                           <p className="text-sm font-medium text-heading">{fix.label}</p>
                           <p className="text-[11px] text-white/30">{fix.category}</p>
                         </div>
-                        {priorityBadge(fix.priority)}
+                        {priorityBadge(fix.priority, fix.priority && ui.priority[fix.priority])}
                         <svg className={`w-3.5 h-3.5 text-white/20 transition-transform ${expandedFix === i ? "rotate-180" : ""}`} viewBox="0 0 16 16" fill="none">
                           <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                         </svg>
@@ -527,7 +603,7 @@ export default function ShopifySeoAuditClient({ t }: { t: SeoToolTranslation }) 
             {/* ─── Filter Toggle ──────────────────────────── */}
             <div className="flex items-center justify-end">
               <label className="flex items-center gap-2 cursor-pointer select-none">
-                <span className="text-xs text-body">Show issues only</span>
+                <span className="text-xs text-body">{ui.onlyIssues}</span>
                 <button type="button" role="switch" aria-checked={showOnlyIssues} onClick={() => setShowOnlyIssues(v => !v)}
                   className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${showOnlyIssues ? "bg-accent" : "bg-white/10"}`}>
                   <span className={`inline-block h-3.5 w-3.5 rounded-full bg-white transition-transform ${showOnlyIssues ? "translate-x-[18px]" : "translate-x-[3px]"}`} />
@@ -550,8 +626,8 @@ export default function ShopifySeoAuditClient({ t }: { t: SeoToolTranslation }) 
                     <div key={cat.name} className="rounded-xl border border-border bg-bg-card overflow-hidden opacity-50">
                       <div className="w-full flex items-center gap-4 p-5 text-left">
                         <svg className="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={CATEGORY_ICONS[cat.name] || "M12 2v20"} /></svg>
-                        <span className="flex-1 text-sm font-medium text-heading">{CATEGORY_LABELS[cat.name] || cat.name}</span>
-                        <span className="text-xs text-emerald-400/70">All passed</span>
+                        <span className="flex-1 text-sm font-medium text-heading">{ui.categories[cat.name] || cat.name}</span>
+                        <span className="text-xs text-emerald-400/70">{ui.allPassed}</span>
                         <span className={`text-sm font-bold ${scoreColor(catScore)}`}>{catScore}%</span>
                       </div>
                     </div>
@@ -563,11 +639,11 @@ export default function ShopifySeoAuditClient({ t }: { t: SeoToolTranslation }) 
                     <button onClick={() => toggleCategory(cat.name)}
                       className="w-full flex items-center gap-4 p-5 hover:bg-white/[0.02] transition-colors text-left">
                       <svg className="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={CATEGORY_ICONS[cat.name] || "M12 2v20"} /></svg>
-                      <span className="flex-1 text-sm font-medium text-heading">{CATEGORY_LABELS[cat.name] || cat.name}</span>
+                      <span className="flex-1 text-sm font-medium text-heading">{ui.categories[cat.name] || cat.name}</span>
                       <span className="hidden sm:flex items-center gap-2 text-[11px]">
-                        {passCount > 0 && <span className="text-emerald-400/70">{passCount} passed</span>}
-                        {warnCount > 0 && <span className="text-amber-400/70">{warnCount} warn</span>}
-                        {failCount > 0 && <span className="text-red-400/70">{failCount} fail</span>}
+                        {passCount > 0 && <span className="text-emerald-400/70">{passCount} {ui.passCount}</span>}
+                        {warnCount > 0 && <span className="text-amber-400/70">{ui.warnCount(warnCount)}</span>}
+                        {failCount > 0 && <span className="text-red-400/70">{ui.failCount(failCount)}</span>}
                       </span>
                       <div className="hidden md:block w-16">
                         <div className="h-1.5 rounded-full bg-white/5 overflow-hidden">
@@ -590,7 +666,7 @@ export default function ShopifySeoAuditClient({ t }: { t: SeoToolTranslation }) 
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center gap-2">
                                     <p className="text-sm font-medium text-heading">{check.label}</p>
-                                    {priorityBadge(check.priority)}
+                                    {priorityBadge(check.priority, check.priority && ui.priority[check.priority])}
                                   </div>
                                   <p className="text-xs text-body mt-0.5">{check.detail}</p>
                                   {check.howToFix && check.status !== "pass" && (

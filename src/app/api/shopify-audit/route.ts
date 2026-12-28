@@ -20,29 +20,6 @@ interface AuditCategory {
   checks: AuditCheck[];
 }
 
-interface CwvMetric {
-  value: number;
-  rating: string;
-  displayValue: string;
-}
-
-interface FieldMetric {
-  p75: number;
-  rating: string;
-  displayValue: string;
-}
-
-interface ResourceBreakdown {
-  totalBytes: number;
-  totalRequests: number;
-  jsBytes: number;
-  cssBytes: number;
-  imageBytes: number;
-  fontBytes: number;
-  otherBytes: number;
-  thirdPartyBytes: number;
-}
-
 interface AuditResult {
   score: number;
   grade: string;
@@ -55,25 +32,6 @@ interface AuditResult {
   responseTimeMs: number;
   url: string;
   comparisonResult?: AuditResult;
-  performanceScore: number | null;
-  coreWebVitals: {
-    lcp: CwvMetric | null;
-    fcp: CwvMetric | null;
-    cls: CwvMetric | null;
-    tbt: CwvMetric | null;
-    si: CwvMetric | null;
-    ttfb: CwvMetric | null;
-  } | null;
-  fieldData: {
-    lcp: FieldMetric | null;
-    inp: FieldMetric | null;
-    cls: FieldMetric | null;
-    fcp: FieldMetric | null;
-    ttfb: FieldMetric | null;
-  } | null;
-  lcpElement: string | null;
-  opportunities: { title: string; savings: string }[];
-  resourceBreakdown: ResourceBreakdown | null;
 }
 
 /* ------------------------------------------------------------------ */
@@ -133,196 +91,6 @@ async function safeFetch(
 }
 
 /* ------------------------------------------------------------------ */
-/*  PSI fetch & extraction                                             */
-/* ------------------------------------------------------------------ */
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type PsiData = Record<string, any>;
-
-async function fetchPSI(url: string): Promise<PsiData> {
-  const apiUrl = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${encodeURIComponent(url)}&strategy=mobile&category=performance`;
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 45000);
-  try {
-    const res = await fetch(apiUrl, { signal: controller.signal });
-    clearTimeout(timeout);
-    if (!res.ok) throw new Error(`PSI API returned ${res.status}`);
-    return (await res.json()) as PsiData;
-  } catch (e) {
-    clearTimeout(timeout);
-    throw e;
-  }
-}
-
-function rateLcp(ms: number): string { if (ms <= 2500) return "good"; if (ms <= 4000) return "needs-improvement"; return "poor"; }
-function rateFcp(ms: number): string { if (ms <= 1800) return "good"; if (ms <= 3000) return "needs-improvement"; return "poor"; }
-function rateCls(val: number): string { if (val <= 0.1) return "good"; if (val <= 0.25) return "needs-improvement"; return "poor"; }
-function rateTbt(ms: number): string { if (ms <= 200) return "good"; if (ms <= 600) return "needs-improvement"; return "poor"; }
-function rateSi(ms: number): string { if (ms <= 3400) return "good"; if (ms <= 5800) return "needs-improvement"; return "poor"; }
-function rateTtfb(ms: number): string { if (ms <= 800) return "good"; if (ms <= 1800) return "needs-improvement"; return "poor"; }
-function rateInp(ms: number): string { if (ms <= 200) return "good"; if (ms <= 500) return "needs-improvement"; return "poor"; }
-
-function formatMs(ms: number): string {
-  if (ms >= 1000) return `${(ms / 1000).toFixed(1)}s`;
-  return `${Math.round(ms)}ms`;
-}
-
-function formatBytes(bytes: number): string {
-  if (bytes >= 1048576) return `${(bytes / 1048576).toFixed(1)} MB`;
-  if (bytes >= 1024) return `${(bytes / 1024).toFixed(0)} KB`;
-  return `${bytes} B`;
-}
-
-interface PsiExtracted {
-  performanceScore: number | null;
-  coreWebVitals: AuditResult["coreWebVitals"];
-  fieldData: AuditResult["fieldData"];
-  lcpElement: string | null;
-  opportunities: { title: string; savings: string }[];
-  resourceBreakdown: ResourceBreakdown | null;
-}
-
-function extractPsiData(psi: PsiData): PsiExtracted {
-  const lighthouse = psi.lighthouseResult;
-  if (!lighthouse) {
-    return { performanceScore: null, coreWebVitals: null, fieldData: null, lcpElement: null, opportunities: [], resourceBreakdown: null };
-  }
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const audits: Record<string, any> = lighthouse.audits ?? {};
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const categories: Record<string, any> = lighthouse.categories ?? {};
-
-  // Performance score
-  const perfScore = categories.performance?.score;
-  const performanceScore = typeof perfScore === "number" ? Math.round(perfScore * 100) : null;
-
-  // Lab metrics
-  function labMetric(auditId: string, rateFn: (v: number) => string, unit: "ms" | "raw"): CwvMetric | null {
-    const audit = audits[auditId];
-    if (!audit || audit.numericValue == null) return null;
-    const val = audit.numericValue as number;
-    const displayValue = (audit.displayValue as string) ?? (unit === "ms" ? formatMs(val) : val.toFixed(3));
-    return { value: val, rating: rateFn(val), displayValue };
-  }
-
-  const coreWebVitals: AuditResult["coreWebVitals"] = {
-    lcp: labMetric("largest-contentful-paint", rateLcp, "ms"),
-    fcp: labMetric("first-contentful-paint", rateFcp, "ms"),
-    cls: labMetric("cumulative-layout-shift", rateCls, "raw"),
-    tbt: labMetric("total-blocking-time", rateTbt, "ms"),
-    si: labMetric("speed-index", rateSi, "ms"),
-    ttfb: labMetric("server-response-time", rateTtfb, "ms"),
-  };
-
-  // CrUX field data
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const crux = psi.loadingExperience as Record<string, any> | undefined;
-  let fieldData: AuditResult["fieldData"] = null;
-
-  if (crux?.metrics) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const metrics = crux.metrics as Record<string, any>;
-
-    function fieldMetric(key: string, rateFn: (v: number) => string, unit: "ms" | "raw"): FieldMetric | null {
-      const m = metrics[key];
-      if (!m?.percentile) return null;
-      const p75 = m.percentile as number;
-      const displayValue = unit === "ms" ? formatMs(p75) : p75.toFixed(3);
-      return { p75, rating: rateFn(p75), displayValue };
-    }
-
-    const lcp = fieldMetric("LARGEST_CONTENTFUL_PAINT_MS", rateLcp, "ms");
-    const inp = fieldMetric("INTERACTION_TO_NEXT_PAINT", rateInp, "ms");
-    const cls = fieldMetric("CUMULATIVE_LAYOUT_SHIFT_SCORE", (v) => rateCls(v / 100), "raw");
-    const fcp = fieldMetric("FIRST_CONTENTFUL_PAINT_MS", rateFcp, "ms");
-    const ttfb = fieldMetric("EXPERIMENTAL_TIME_TO_FIRST_BYTE", rateTtfb, "ms");
-
-    if (lcp || inp || cls || fcp || ttfb) {
-      // Fix CLS display for field data (CrUX reports as integer, e.g. 10 = 0.10)
-      const clsFixed = cls ? { ...cls, displayValue: (cls.p75 / 100).toFixed(2) } : null;
-      fieldData = { lcp, inp, cls: clsFixed, fcp, ttfb };
-    }
-  }
-
-  // LCP element
-  const lcpAudit = audits["largest-contentful-paint-element"];
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const lcpFirstItem = lcpAudit?.details?.items?.[0] as Record<string, any> | undefined;
-  const lcpElement = lcpFirstItem?.node?.snippet ?? lcpFirstItem?.node?.nodeLabel ?? null;
-
-  // Opportunities
-  const opportunities: { title: string; savings: string }[] = [];
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const oppRefs = (categories.performance?.auditRefs as Array<Record<string, any>>)?.filter(
-    (ref) => ref.group === "load-opportunities"
-  ) ?? [];
-  for (const ref of oppRefs) {
-    const audit = audits[ref.id as string];
-    if (audit && audit.score !== null && (audit.score as number) < 1 && audit.details?.overallSavingsMs) {
-      opportunities.push({
-        title: (audit.title as string) ?? (ref.id as string),
-        savings: formatMs(audit.details.overallSavingsMs as number) + " potential savings",
-      });
-    }
-  }
-
-  // Resource breakdown
-  let resourceBreakdown: ResourceBreakdown | null = null;
-  const resourceSummary = audits["resource-summary"];
-  if (resourceSummary?.details?.items) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const items = resourceSummary.details.items as Array<Record<string, any>>;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const find = (type: string): Record<string, any> | undefined => items.find((i) => i.resourceType === type);
-    const total = find("total");
-    const script = find("script");
-    const stylesheet = find("stylesheet");
-    const image = find("image");
-    const font = find("font");
-    const thirdParty = find("third-party");
-    const jsB = (script?.transferSize as number) ?? 0;
-    const cssB = (stylesheet?.transferSize as number) ?? 0;
-    const imgB = (image?.transferSize as number) ?? 0;
-    const fontB = (font?.transferSize as number) ?? 0;
-    const totalB = (total?.transferSize as number) ?? 0;
-    resourceBreakdown = {
-      totalBytes: totalB,
-      totalRequests: (total?.requestCount as number) ?? 0,
-      jsBytes: jsB,
-      cssBytes: cssB,
-      imageBytes: imgB,
-      fontBytes: fontB,
-      otherBytes: Math.max(0, totalB - jsB - cssB - imgB - fontB),
-      thirdPartyBytes: (thirdParty?.transferSize as number) ?? 0,
-    };
-  }
-
-  return { performanceScore, coreWebVitals, fieldData, lcpElement, opportunities, resourceBreakdown };
-}
-
-/* ------------------------------------------------------------------ */
-/*  PSI meta extraction (for JS-rendered fallback)                     */
-/* ------------------------------------------------------------------ */
-
-interface PsiMeta {
-  titlePresent: boolean;
-  descriptionPresent: boolean;
-}
-
-function extractPsiMeta(psi: PsiData | null): PsiMeta {
-  if (!psi) return { titlePresent: false, descriptionPresent: false };
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const audits: Record<string, any> = psi.lighthouseResult?.audits ?? {};
-  const titleAudit = audits["document-title"];
-  const descAudit = audits["meta-description"];
-  return {
-    titlePresent: titleAudit?.score === 1,
-    descriptionPresent: descAudit?.score === 1,
-  };
-}
-
-/* ------------------------------------------------------------------ */
 /*  JS-rendering detection                                             */
 /* ------------------------------------------------------------------ */
 
@@ -376,14 +144,13 @@ function detectCrossDomainRedirect(requestedUrl: string, finalUrl: string): { re
 /* ------------------------------------------------------------------ */
 
 function detectShopify(html: string, headers: Headers): boolean {
-  if (html.includes("Shopify.theme")) return true;
-  if (html.includes("cdn.shopify.com")) return true;
-  if (/content=["'][^"']*Shopify/i.test(html)) return true;
-  if (headers.get("x-shopify-stage") !== null) return true;
-  if (headers.get("x-sorting-hat-shopid") !== null) return true;
-  if (html.includes("shopify-section")) return true;
-  if (html.includes("myshopify.com")) return true;
-  return false;
+  if (["x-shopify-stage", "x-sorting-hat-shopid", "x-shopid"].some(h => headers.get(h) !== null)) return true;
+  if (/shopify/i.test(headers.get("powered-by") ?? "")) return true;
+  if (/Shopify\.(theme|shop)\s*=/.test(html)) return true;
+  if (/(id|class)=["'][^"']*shopify-section/i.test(html)) return true;
+  if (/<(img|source)[^>]+src(set)?=["'][^"']*cdn\.shopify\.com\/s\/files\//i.test(html)) return true;
+  // Look at loaded files only: a page that just writes about Shopify is not a store
+  return /<(script|link)[^>]+(src|href)=["'][^"']*(cdn\.shopify\.com|\/cdn\/shop\/)/i.test(html);
 }
 
 function detectTheme(html: string): string | null {
@@ -398,35 +165,59 @@ function detectTheme(html: string): string | null {
 /*  JSON-LD extraction                                                 */
 /* ------------------------------------------------------------------ */
 
-function extractJsonLd(html: string): Record<string, unknown>[] {
-  const results: Record<string, unknown>[] = [];
+type JsonLdItem = Record<string, unknown>;
+
+/** Flattens arrays and @graph, so nested items are found too. */
+function flattenJsonLd(node: unknown): JsonLdItem[] {
+  if (Array.isArray(node)) return node.flatMap(flattenJsonLd);
+  if (!node || typeof node !== "object") return [];
+  const item = node as JsonLdItem;
+  const nested = flattenJsonLd(item["@graph"]);
+  return item["@type"] || nested.length === 0 ? [item, ...nested] : nested;
+}
+
+function extractJsonLd(html: string): JsonLdItem[] {
+  const results: JsonLdItem[] = [];
   const re = /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
   let m;
   while ((m = re.exec(html)) !== null) {
     try {
-      const parsed = JSON.parse(m[1]) as unknown;
-      if (Array.isArray(parsed)) results.push(...(parsed as Record<string, unknown>[]));
-      else results.push(parsed as Record<string, unknown>);
+      results.push(...flattenJsonLd(JSON.parse(m[1])));
     } catch { /* skip malformed */ }
   }
   return results;
+}
+
+/** "@type" can be one string or an array of strings. */
+function hasType(item: JsonLdItem, ...types: string[]): boolean {
+  const t = item["@type"];
+  return (Array.isArray(t) ? t : [t]).some(x => types.includes(x as string));
+}
+
+/** Shopify's structured_data filter outputs a ProductGroup for products with
+    variants. Price and stock then sit on the variants, so fill them in from the first. */
+function findProduct(jsonLd: JsonLdItem[]): JsonLdItem | undefined {
+  const product = jsonLd.find(item => hasType(item, "Product"));
+  if (product) return product;
+  const group = jsonLd.find(item => hasType(item, "ProductGroup"));
+  if (!group) return undefined;
+  const variants = group.hasVariant;
+  const first = (Array.isArray(variants) ? variants[0] : variants) as JsonLdItem | undefined;
+  return { ...first, ...group };
 }
 
 /* ================================================================== */
 /*  CATEGORY 1: Meta Tags & On-Page (weight: 14%)                     */
 /* ================================================================== */
 
-function checkMeta(html: string, pageUrl: string, opts?: { isJsRendered?: boolean; psiMeta?: PsiMeta }): AuditCheck[] {
+function checkMeta(html: string, pageUrl: string, opts?: { isJsRendered?: boolean }): AuditCheck[] {
   const checks: AuditCheck[] = [];
   const isJsRendered = opts?.isJsRendered ?? false;
-  const psiMeta = opts?.psiMeta;
 
   // Title tag
   const titleMatch = html.match(/<title[^>]*>([^<]*)<\/title>/i);
   if (!titleMatch || !titleMatch[1].trim()) {
-    if (isJsRendered && psiMeta?.titlePresent) {
-      checks.push({ label: "Title tag", status: "pass", detail: "Title tag rendered via JavaScript (verified by PageSpeed Insights)." });
-    } else if (isJsRendered) {
+    if (isJsRendered) {
       checks.push({ label: "Title tag", status: "warning", detail: "No title tag in server HTML. Content appears to be JavaScript-rendered.", priority: "high", howToFix: "Consider server-side rendering (SSR) for better SEO. Search engines may not execute JavaScript reliably." });
     } else {
       checks.push({ label: "Title tag", status: "fail", detail: "No title tag found.", priority: "critical", howToFix: "Add a <title> tag in the <head> section with your primary keyword and brand name (50-60 chars)." });
@@ -443,9 +234,7 @@ function checkMeta(html: string, pageUrl: string, opts?: { isJsRendered?: boolea
   const descMatch = html.match(/<meta[^>]+name=["']description["'][^>]*content=["']([^"']*)["']/i)
     || html.match(/<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["']/i);
   if (!descMatch || !descMatch[1].trim()) {
-    if (isJsRendered && psiMeta?.descriptionPresent) {
-      checks.push({ label: "Meta description", status: "pass", detail: "Meta description rendered via JavaScript (verified by PageSpeed Insights)." });
-    } else if (isJsRendered) {
+    if (isJsRendered) {
       checks.push({ label: "Meta description", status: "warning", detail: "No meta description in server HTML. Content appears to be JavaScript-rendered.", priority: "high", howToFix: "Consider server-side rendering (SSR) for better SEO. Search engines may not execute JavaScript reliably." });
     } else {
       checks.push({ label: "Meta description", status: "fail", detail: "No meta description found. Search engines will auto-generate a snippet.", priority: "critical", howToFix: "Add a compelling meta description (150-160 chars) with your primary keyword and a call-to-action." });
@@ -640,7 +429,7 @@ function checkShopifyTechnical(
     }
 
     if (!hasSearch) {
-      checks.push({ label: "Search page blocked", status: "warning", detail: "Internal search (/search) is not blocked — can cause thin content indexing.", priority: "high", howToFix: "Add 'Disallow: /search' to robots.txt to prevent indexing of search result pages." });
+      checks.push({ label: "Search page blocked", status: "warning", detail: "Internal search (/search) can be crawled. This is Shopify's default and fine for most stores.", priority: "low", howToFix: "Only for large stores: if Search Console shows many crawled /search URLs, add 'Disallow: /search' in robots.txt.liquid so crawlers skip them." });
     } else {
       checks.push({ label: "Search page blocked", status: "pass", detail: "Internal search pages are blocked." });
     }
@@ -676,9 +465,6 @@ function checkShopifyTechnical(
     } else {
       checks.push({ label: "XML Sitemap", status: "warning", detail: "Sitemap found but appears empty.", priority: "high" });
     }
-
-    const hasLastmod = /<lastmod>/i.test(sitemapText);
-    checks.push({ label: "Sitemap lastmod dates", status: hasLastmod ? "pass" : "warning", detail: hasLastmod ? "Sitemap includes lastmod dates." : "Sitemap missing lastmod dates — add them to help crawl prioritization.", ...(hasLastmod ? {} : { priority: "low" as const }) });
   }
 
   // Collections
@@ -692,15 +478,6 @@ function checkShopifyTechnical(
     checks.push({ label: "/collections/frontpage", status: "warning", detail: "/collections/frontpage is publicly accessible — often thin content.", priority: "medium", howToFix: "Redirect /collections/frontpage or add noindex." });
   } else {
     checks.push({ label: "/collections/frontpage", status: "pass", detail: "/collections/frontpage is not public." });
-  }
-
-  // Pagination
-  const hasRelNext = /<link[^>]+rel=["']next["']/i.test(html);
-  const hasPagination = /\?page=\d/i.test(html) || /class=["'][^"']*pagination/i.test(html);
-  if (hasPagination && !hasRelNext) {
-    checks.push({ label: "Collection pagination", status: "warning", detail: "Pagination detected but no rel=next/prev tags.", priority: "medium", howToFix: "Add rel=next/prev tags in your collection template for paginated pages." });
-  } else {
-    checks.push({ label: "Collection pagination", status: "pass", detail: hasRelNext ? "Pagination rel=next/prev tags found." : "No pagination detected." });
   }
 
   // Variant URLs
@@ -758,167 +535,22 @@ function checkShopifyTechnical(
 }
 
 /* ================================================================== */
-/*  CATEGORY 3: Performance (weight: 15%) — PSI-powered                */
+/*  CATEGORY 3: Performance (weight: 15%)                              */
 /* ================================================================== */
 
-function checkPerformancePsi(
+function checkPerformance(
   html: string,
   storeHost: string,
-  responseTimeMs: number,
-  psiData: PsiExtracted | null
+  responseTimeMs: number
 ): AuditCheck[] {
   const checks: AuditCheck[] = [];
-  const hasPsi = psiData !== null && psiData.performanceScore !== null;
-
-  if (!hasPsi) {
-    checks.push({ label: "PageSpeed Insights", status: "warning", detail: "PSI data unavailable (timeout or rate limit). Performance checks use HTML analysis only.", priority: "medium" });
-  }
-
-  // Lighthouse Performance Score
-  if (hasPsi && psiData!.performanceScore !== null) {
-    const score = psiData!.performanceScore!;
-    if (score >= 90) {
-      checks.push({ label: "Lighthouse Performance Score", status: "pass", detail: `Performance score: ${score}/100 — excellent.` });
-    } else if (score >= 50) {
-      checks.push({ label: "Lighthouse Performance Score", status: "warning", detail: `Performance score: ${score}/100 — needs improvement.`, priority: "high", howToFix: "Improve Core Web Vitals by optimizing images, reducing JS, and fixing render-blocking resources." });
-    } else {
-      checks.push({ label: "Lighthouse Performance Score", status: "fail", detail: `Performance score: ${score}/100 — poor.`, priority: "critical", howToFix: "Your site is significantly slow. Focus on reducing JavaScript, optimizing images, and improving server response time." });
-    }
-  }
-
-  // CWV metrics from PSI
-  if (hasPsi && psiData!.coreWebVitals) {
-    const cwv = psiData!.coreWebVitals!;
-
-    // LCP
-    if (cwv.lcp) {
-      const status = cwv.lcp.rating === "good" ? "pass" : cwv.lcp.rating === "needs-improvement" ? "warning" : "fail";
-      checks.push({
-        label: "Largest Contentful Paint (LCP)",
-        status,
-        detail: `LCP: ${cwv.lcp.displayValue} (${cwv.lcp.rating}). Good ≤2.5s, Poor >4s.`,
-        ...(status !== "pass" ? { priority: status === "fail" ? "critical" as const : "high" as const, howToFix: "Optimize the LCP element: compress hero images, preload critical resources, reduce server response time." } : {}),
-      });
-    }
-
-    // FCP
-    if (cwv.fcp) {
-      const status = cwv.fcp.rating === "good" ? "pass" : cwv.fcp.rating === "needs-improvement" ? "warning" : "fail";
-      checks.push({
-        label: "First Contentful Paint (FCP)",
-        status,
-        detail: `FCP: ${cwv.fcp.displayValue} (${cwv.fcp.rating}). Good ≤1.8s, Poor >3s.`,
-        ...(status !== "pass" ? { priority: status === "fail" ? "critical" as const : "high" as const, howToFix: "Remove render-blocking resources, inline critical CSS, and preconnect to required origins." } : {}),
-      });
-    }
-
-    // CLS
-    if (cwv.cls) {
-      const status = cwv.cls.rating === "good" ? "pass" : cwv.cls.rating === "needs-improvement" ? "warning" : "fail";
-      checks.push({
-        label: "Cumulative Layout Shift (CLS)",
-        status,
-        detail: `CLS: ${cwv.cls.displayValue} (${cwv.cls.rating}). Good ≤0.1, Poor >0.25.`,
-        ...(status !== "pass" ? { priority: status === "fail" ? "critical" as const : "high" as const, howToFix: "Set explicit width/height on images and videos. Avoid inserting content above existing content." } : {}),
-      });
-    }
-
-    // TBT
-    if (cwv.tbt) {
-      const status = cwv.tbt.rating === "good" ? "pass" : cwv.tbt.rating === "needs-improvement" ? "warning" : "fail";
-      checks.push({
-        label: "Total Blocking Time (TBT)",
-        status,
-        detail: `TBT: ${cwv.tbt.displayValue} (${cwv.tbt.rating}). Good ≤200ms, Poor >600ms.`,
-        ...(status !== "pass" ? { priority: status === "fail" ? "critical" as const : "high" as const, howToFix: "Reduce JavaScript execution time. Split long tasks, defer non-critical JS, and remove unused code." } : {}),
-      });
-    }
-
-    // Speed Index
-    if (cwv.si) {
-      const status = cwv.si.rating === "good" ? "pass" : cwv.si.rating === "needs-improvement" ? "warning" : "fail";
-      checks.push({
-        label: "Speed Index",
-        status,
-        detail: `Speed Index: ${cwv.si.displayValue} (${cwv.si.rating}). Good ≤3.4s, Poor >5.8s.`,
-        ...(status !== "pass" ? { priority: status === "fail" ? "high" as const : "medium" as const, howToFix: "Improve how quickly content is visually rendered. Optimize critical rendering path." } : {}),
-      });
-    }
-
-    // TTFB from PSI
-    if (cwv.ttfb) {
-      const status = cwv.ttfb.rating === "good" ? "pass" : cwv.ttfb.rating === "needs-improvement" ? "warning" : "fail";
-      checks.push({
-        label: "Time to First Byte (TTFB)",
-        status,
-        detail: `TTFB: ${cwv.ttfb.displayValue} (${cwv.ttfb.rating}). Good ≤800ms, Poor >1800ms.`,
-        ...(status !== "pass" ? { priority: status === "fail" ? "critical" as const : "high" as const, howToFix: "Reduce server response time. Minimize Liquid template complexity, reduce installed apps, and leverage Shopify CDN." } : {}),
-      });
-    }
+  // Response time of our own request
+  if (responseTimeMs > 3000) {
+    checks.push({ label: "Server response time (TTFB)", status: "fail", detail: `Response time is ${(responseTimeMs / 1000).toFixed(1)}s — very slow.`, priority: "critical", howToFix: "Reduce server response time. Use Shopify's CDN, minimize app redirects, and reduce liquid template complexity." });
+  } else if (responseTimeMs > 1000) {
+    checks.push({ label: "Server response time (TTFB)", status: "warning", detail: `Response time is ${(responseTimeMs / 1000).toFixed(1)}s. Aim for under 1s.`, priority: "high", howToFix: "Optimize Liquid templates and reduce installed apps to lower TTFB." });
   } else {
-    // Fallback TTFB from our own fetch
-    if (responseTimeMs > 3000) {
-      checks.push({ label: "Server response time (TTFB)", status: "fail", detail: `Response time is ${(responseTimeMs / 1000).toFixed(1)}s — very slow.`, priority: "critical", howToFix: "Reduce server response time. Use Shopify's CDN, minimize app redirects, and reduce liquid template complexity." });
-    } else if (responseTimeMs > 1000) {
-      checks.push({ label: "Server response time (TTFB)", status: "warning", detail: `Response time is ${(responseTimeMs / 1000).toFixed(1)}s. Aim for under 1s.`, priority: "high", howToFix: "Optimize Liquid templates and reduce installed apps to lower TTFB." });
-    } else {
-      checks.push({ label: "Server response time (TTFB)", status: "pass", detail: `Response time is ${(responseTimeMs / 1000).toFixed(1)}s — good.` });
-    }
-  }
-
-  // CrUX field data summary
-  if (hasPsi && psiData!.fieldData) {
-    const fd = psiData!.fieldData!;
-    const fieldMetrics: string[] = [];
-    if (fd.lcp) fieldMetrics.push(`LCP ${fd.lcp.displayValue}`);
-    if (fd.inp) fieldMetrics.push(`INP ${fd.inp.displayValue}`);
-    if (fd.cls) fieldMetrics.push(`CLS ${fd.cls.displayValue}`);
-    if (fd.fcp) fieldMetrics.push(`FCP ${fd.fcp.displayValue}`);
-    if (fd.ttfb) fieldMetrics.push(`TTFB ${fd.ttfb.displayValue}`);
-    const poorCount = [fd.lcp, fd.inp, fd.cls, fd.fcp, fd.ttfb].filter(m => m?.rating === "poor").length;
-    if (poorCount > 0) {
-      checks.push({ label: "CrUX field data", status: "warning", detail: `Real-user data: ${fieldMetrics.join(", ")}. ${poorCount} metric(s) rated poor.`, priority: "high", howToFix: "Focus on improving the poor field metrics — these reflect actual user experience." });
-    } else {
-      checks.push({ label: "CrUX field data", status: "pass", detail: `Real-user data available: ${fieldMetrics.join(", ")}.` });
-    }
-  }
-
-  // LCP element identification
-  if (hasPsi && psiData!.lcpElement) {
-    checks.push({ label: "LCP element", status: "pass", detail: `LCP element: ${psiData!.lcpElement.slice(0, 120)}` });
-  }
-
-  // Resource total weight
-  if (hasPsi && psiData!.resourceBreakdown) {
-    const rb = psiData!.resourceBreakdown!;
-    if (rb.totalBytes > 5 * 1048576) {
-      checks.push({ label: "Total page weight", status: "fail", detail: `Total page weight: ${formatBytes(rb.totalBytes)} (${rb.totalRequests} requests) — very heavy.`, priority: "critical", howToFix: "Reduce total page weight below 3MB. Compress images, remove unused CSS/JS, and minimize third-party resources." });
-    } else if (rb.totalBytes > 3 * 1048576) {
-      checks.push({ label: "Total page weight", status: "warning", detail: `Total page weight: ${formatBytes(rb.totalBytes)} (${rb.totalRequests} requests). Aim for under 3MB.`, priority: "high", howToFix: "Optimize images, defer non-critical scripts, and audit third-party resources." });
-    } else {
-      checks.push({ label: "Total page weight", status: "pass", detail: `Total page weight: ${formatBytes(rb.totalBytes)} (${rb.totalRequests} requests) — good.` });
-    }
-
-    // JS transfer size
-    if (rb.jsBytes > 1.5 * 1048576) {
-      checks.push({ label: "JavaScript transfer size", status: "fail", detail: `JavaScript: ${formatBytes(rb.jsBytes)} — excessive JS payload.`, priority: "critical", howToFix: "Remove unused Shopify apps, code-split large bundles, and defer non-critical scripts." });
-    } else if (rb.jsBytes > 800 * 1024) {
-      checks.push({ label: "JavaScript transfer size", status: "warning", detail: `JavaScript: ${formatBytes(rb.jsBytes)}. Aim for under 800KB.`, priority: "high", howToFix: "Audit Shopify apps and remove unused ones. Each app adds significant JavaScript overhead." });
-    } else {
-      checks.push({ label: "JavaScript transfer size", status: "pass", detail: `JavaScript: ${formatBytes(rb.jsBytes)} — acceptable.` });
-    }
-
-    // Third-party size + percentage
-    if (rb.thirdPartyBytes > 0 && rb.totalBytes > 0) {
-      const tpPct = Math.round((rb.thirdPartyBytes / rb.totalBytes) * 100);
-      if (rb.thirdPartyBytes > 1 * 1048576 || tpPct > 60) {
-        checks.push({ label: "Third-party transfer size", status: "fail", detail: `Third-party resources: ${formatBytes(rb.thirdPartyBytes)} (${tpPct}% of total) — dominates page weight.`, priority: "critical", howToFix: "Reduce third-party scripts. Remove unused apps and load remaining ones asynchronously." });
-      } else if (rb.thirdPartyBytes > 500 * 1024 || tpPct > 40) {
-        checks.push({ label: "Third-party transfer size", status: "warning", detail: `Third-party resources: ${formatBytes(rb.thirdPartyBytes)} (${tpPct}% of total).`, priority: "high", howToFix: "Review third-party scripts for necessity. Lazy-load non-critical third-party resources." });
-      } else {
-        checks.push({ label: "Third-party transfer size", status: "pass", detail: `Third-party resources: ${formatBytes(rb.thirdPartyBytes)} (${tpPct}% of total).` });
-      }
-    }
+    checks.push({ label: "Server response time (TTFB)", status: "pass", detail: `Response time is ${(responseTimeMs / 1000).toFixed(1)}s — good.` });
   }
 
   // DOM size estimation (kept from original)
@@ -955,9 +587,9 @@ function checkPerformancePsi(
   for (const src of thirdParty) {
     try { const h = new URL(src, `https://${storeHost}`).hostname; domainCounts[h] = (domainCounts[h] || 0) + 1; } catch { /* skip */ }
   }
-  const topDomains = Object.entries(domainCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const topDomains = Object.entries(domainCounts).sort((a, b) => b[1] - a[1]);
   if (topDomains.length > 0) {
-    checks.push({ label: "App script sources", status: tpCount > 8 ? "warning" : "pass", detail: `Top script domains: ${topDomains.map(([d, c]) => `${d} (${c})`).join(", ")}`, ...(tpCount > 8 ? { priority: "medium" as const } : {}) });
+    checks.push({ label: "App script sources", status: tpCount > 8 ? "warning" : "pass", detail: `Script domains: ${topDomains.map(([d, c]) => `${d} (${c})`).join(", ")}`, ...(tpCount > 8 ? { priority: "medium" as const } : {}) });
   }
 
   // Render-blocking resources (kept)
@@ -989,27 +621,6 @@ function checkPerformancePsi(
     checks.push({ label: "Inline CSS size", status: "pass", detail: `${inlineCssKB}KB inline CSS — acceptable.` });
   }
 
-  // Image format WebP check
-  const allImgs = html.match(/<img[^>]+src=["'][^"']+["']/gi) || [];
-  const webpCount = allImgs.filter(img => /\.webp/i.test(img) || /format=webp/i.test(img) || /format%3Dwebp/i.test(img)).length;
-  const totalImgs = allImgs.length;
-  if (totalImgs > 0) {
-    const pct = Math.round((webpCount / totalImgs) * 100);
-    if (pct < 50) {
-      checks.push({ label: "Image format (WebP)", status: "warning", detail: `Only ${webpCount}/${totalImgs} images use WebP (${pct}%).`, priority: "medium", howToFix: "Shopify CDN supports WebP. Ensure your theme uses .webp format or Shopify's image_url filter with format:'webp'." });
-    } else {
-      checks.push({ label: "Image format (WebP)", status: "pass", detail: `${webpCount}/${totalImgs} images use WebP (${pct}%).` });
-    }
-  }
-
-  // Image lazy loading check
-  const lazyCount = (html.match(/loading=["']lazy["']/gi) || []).length;
-  if (totalImgs > 3 && lazyCount < totalImgs / 2) {
-    checks.push({ label: "Image lazy loading", status: "warning", detail: `Only ${lazyCount}/${totalImgs} images use lazy loading.`, priority: "medium", howToFix: "Add loading='lazy' to below-the-fold images. Don't lazy-load the hero/LCP image." });
-  } else {
-    checks.push({ label: "Image lazy loading", status: "pass", detail: `${lazyCount}/${totalImgs} images use lazy loading.` });
-  }
-
   return checks;
 }
 
@@ -1017,8 +628,12 @@ function checkPerformancePsi(
 /*  CATEGORY 4: Structured Data (weight: 8%)                           */
 /* ================================================================== */
 
-function checkStructuredData(jsonLd: Record<string, unknown>[], html: string): AuditCheck[] {
+function checkStructuredData(jsonLd: JsonLdItem[], html: string, pageUrl: string): AuditCheck[] {
   const checks: AuditCheck[] = [];
+  // Product, review and list schema only belong on certain page types
+  const path = new URL(pageUrl).pathname;
+  const isProductPage = /\/products\//i.test(path);
+  const isCollectionPage = !isProductPage && /\/collections\/./i.test(path);
 
   // JSON-LD syntax validation — check for malformed blocks
   const jsonLdBlocks = [...html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
@@ -1039,10 +654,10 @@ function checkStructuredData(jsonLd: Record<string, unknown>[], html: string): A
   }
 
   // Product schema — rich result eligibility
-  const product = jsonLd.find(item => item["@type"] === "Product");
-  if (!product) {
-    checks.push({ label: "Product schema", status: "warning", detail: "No Product schema found. Expected on product pages for rich results.", priority: "high", howToFix: "Add Product schema with name, image, description, price, availability. Most Shopify themes include this." });
-  } else {
+  const product = findProduct(jsonLd);
+  if (!product && isProductPage) {
+    checks.push({ label: "Product schema", status: "warning", detail: "No Product schema found on this product page.", priority: "high", howToFix: "Add Product schema with name, image, description, price, availability. Most Shopify themes include this." });
+  } else if (product) {
     // Google-required fields for rich results: name, image, offers.price, offers.priceCurrency, offers.availability
     const offers = product.offers as Record<string, unknown> | Record<string, unknown>[] | undefined;
     const singleOffer = Array.isArray(offers) ? undefined : offers;
@@ -1090,20 +705,20 @@ function checkStructuredData(jsonLd: Record<string, unknown>[], html: string): A
   }
 
   // Multiple JSON-LD conflict detection — multiple Product schemas
-  const productSchemas = jsonLd.filter(item => item["@type"] === "Product");
-  if (productSchemas.length > 1) {
+  const productSchemas = jsonLd.filter(item => hasType(item, "Product"));
+  if (isProductPage && productSchemas.length > 1) {
     checks.push({ label: "Multiple Product schemas", status: "warning", detail: `${productSchemas.length} Product JSON-LD blocks found. This may confuse search engines.`, priority: "high", howToFix: "Consolidate to a single Product JSON-LD block per page. Remove duplicates from theme and apps." });
   }
 
   // BreadcrumbList
-  const bc = jsonLd.find(item => item["@type"] === "BreadcrumbList");
+  const bc = jsonLd.find(item => hasType(item, "BreadcrumbList"));
   checks.push(bc
     ? { label: "BreadcrumbList schema", status: "pass", detail: "BreadcrumbList schema found." }
     : { label: "BreadcrumbList schema", status: "warning", detail: "No BreadcrumbList schema. Add it for breadcrumb rich results.", priority: "medium", howToFix: "Add BreadcrumbList JSON-LD with itemListElement for each navigation level." }
   );
 
   // Organization
-  const org = jsonLd.find(item => item["@type"] === "Organization" || item["@type"] === "Store");
+  const org = jsonLd.find(item => hasType(item, "Organization", "OnlineStore", "Store"));
   if (!org) {
     checks.push({ label: "Organization schema", status: "warning", detail: "No Organization schema. Add it for brand Knowledge Panel.", priority: "medium", howToFix: "Add Organization JSON-LD with name, logo, url, sameAs (social profiles), and contactPoint." });
   } else {
@@ -1117,32 +732,16 @@ function checkStructuredData(jsonLd: Record<string, unknown>[], html: string): A
   }
 
   // AggregateRating
-  const hasRating = jsonLd.some(item => item["aggregateRating"] || item["@type"] === "AggregateRating");
-  checks.push(hasRating
-    ? { label: "Review / AggregateRating", status: "pass", detail: "AggregateRating detected — star ratings may appear in SERPs." }
-    : { label: "Review / AggregateRating", status: "warning", detail: "No review markup. Add AggregateRating for star ratings in search results.", priority: "medium", howToFix: "Use a Shopify review app (Judge.me, Loox, etc.) that outputs AggregateRating schema." }
-  );
-
-  // WebSite with SearchAction
-  const website = jsonLd.find(item => item["@type"] === "WebSite");
-  const hasSearchAction = website && JSON.stringify(website).includes("SearchAction");
-  checks.push(hasSearchAction
-    ? { label: "WebSite SearchAction", status: "pass", detail: "WebSite schema with SearchAction — sitelinks search box eligible." }
-    : { label: "WebSite SearchAction", status: "warning", detail: "No WebSite schema with SearchAction. Add it for sitelinks search box.", priority: "low", howToFix: "Add WebSite JSON-LD with potentialAction SearchAction pointing to your /search endpoint." }
-  );
-
-  // FAQ schema
-  const hasFaq = jsonLd.some(item => item["@type"] === "FAQPage");
-  const hasFaqContent = /<(details|summary)/i.test(html) || /faq|frequently asked/i.test(html);
-  if (hasFaqContent && !hasFaq) {
-    checks.push({ label: "FAQ schema", status: "warning", detail: "FAQ content detected but no FAQPage schema. Add it for FAQ rich results.", priority: "medium", howToFix: "Wrap your FAQ questions in FAQPage JSON-LD with Question and acceptedAnswer pairs." });
-  } else if (hasFaq) {
-    checks.push({ label: "FAQ schema", status: "pass", detail: "FAQPage schema found." });
+  const hasRating = jsonLd.some(item => item["aggregateRating"] || hasType(item, "AggregateRating"));
+  if (hasRating || isProductPage) {
+    checks.push(hasRating
+      ? { label: "Review / AggregateRating", status: "pass", detail: "AggregateRating detected — star ratings may appear in SERPs." }
+      : { label: "Review / AggregateRating", status: "warning", detail: "No review markup. Add AggregateRating for star ratings in search results.", priority: "medium", howToFix: "Use a Shopify review app (Judge.me, Loox, etc.) that outputs AggregateRating schema." }
+    );
   }
 
   // ItemList schema for collections
-  const hasItemList = jsonLd.some(item => item["@type"] === "ItemList");
-  const isCollectionPage = /\/collections\//i.test(html) || /class=["'][^"']*collection/i.test(html);
+  const hasItemList = jsonLd.some(item => hasType(item, "ItemList"));
   if (isCollectionPage && !hasItemList) {
     checks.push({ label: "ItemList schema", status: "warning", detail: "Collection page detected but no ItemList schema. Add it for rich carousel results.", priority: "low", howToFix: "Add ItemList JSON-LD with ListItem entries for products in the collection." });
   } else if (hasItemList) {
@@ -1597,20 +1196,6 @@ function checkImages(html: string): AuditCheck[] {
 
   if (totalImgCount === 0) return checks;
 
-  // WebP/AVIF format usage
-  const modernFormatCount = imgs.filter(img =>
-    /\.webp/i.test(img) || /format=webp/i.test(img) || /format%3Dwebp/i.test(img) ||
-    /\.avif/i.test(img) || /format=avif/i.test(img)
-  ).length;
-  const modernPct = Math.round((modernFormatCount / totalImgCount) * 100);
-  if (modernPct < 30) {
-    checks.push({ label: "Modern image formats (WebP/AVIF)", status: "warning", detail: `Only ${modernFormatCount}/${totalImgCount} images (${modernPct}%) use WebP or AVIF.`, priority: "high", howToFix: "Use Shopify's image_url filter with format:'webp' to serve next-gen image formats automatically." });
-  } else if (modernPct < 70) {
-    checks.push({ label: "Modern image formats (WebP/AVIF)", status: "warning", detail: `${modernFormatCount}/${totalImgCount} images (${modernPct}%) use WebP or AVIF. Aim for 70%+.`, priority: "medium", howToFix: "Ensure all theme images use Shopify's image_url filter with format:'webp'." });
-  } else {
-    checks.push({ label: "Modern image formats (WebP/AVIF)", status: "pass", detail: `${modernFormatCount}/${totalImgCount} images (${modernPct}%) use modern formats.` });
-  }
-
   // Lazy loading coverage
   const lazyCount = imgs.filter(img => /loading=["']lazy["']/i.test(img)).length;
   // Hero image should NOT be lazy-loaded, so ideal is (total - 1) or more
@@ -1697,7 +1282,7 @@ function calculateWeightedScore(categories: AuditCategory[]): number {
 /*  Run full Shopify audit                                             */
 /* ================================================================== */
 
-async function runShopifyAudit(rawUrl: string, skipPsi = false): Promise<AuditResult> {
+async function runShopifyAudit(rawUrl: string): Promise<AuditResult> {
   let url = rawUrl.trim();
   if (!/^https?:\/\//i.test(url)) url = `https://${url}`;
   const parsedUrl = new URL(url);
@@ -1706,10 +1291,8 @@ async function runShopifyAudit(rawUrl: string, skipPsi = false): Promise<AuditRe
 
   const auditStart = Date.now();
 
-  // Run all fetches in parallel, including PSI
-  const psiPromise = skipPsi ? Promise.resolve(null) : fetchPSI(url).catch(() => null);
-
-  const [mainRes, robotsRes, collectionsRes, collectionsAllRes, sitemapRes, cartJsRes, psiRaw] =
+  // Run all fetches in parallel
+  const [mainRes, robotsRes, collectionsRes, collectionsAllRes, sitemapRes, cartJsRes] =
     await Promise.all([
       safeFetch(url),
       safeFetch(`${origin}/robots.txt`, 8000),
@@ -1717,7 +1300,6 @@ async function runShopifyAudit(rawUrl: string, skipPsi = false): Promise<AuditRe
       safeFetch(`${origin}/collections/all`, 8000),
       safeFetch(`${origin}/sitemap.xml`, 8000),
       safeFetch(`${origin}/cart.js`, 5000),
-      psiPromise,
     ]);
 
   if (!mainRes.ok) {
@@ -1746,10 +1328,6 @@ async function runShopifyAudit(rawUrl: string, skipPsi = false): Promise<AuditRe
   const isShopify = detectShopify(html, mainRes.headers) || cartJsIsShopify;
   const shopifyTheme = isShopify ? detectTheme(html) : null;
 
-  // Extract PSI data
-  const psiData = psiRaw ? extractPsiData(psiRaw as PsiData) : null;
-  const psiMeta = extractPsiMeta(psiRaw as PsiData | null);
-
   // Detect JS-rendered stores (Hydrogen, Next.js, etc.)
   const isJsRendered = detectJsRendered(html);
 
@@ -1758,8 +1336,6 @@ async function runShopifyAudit(rawUrl: string, skipPsi = false): Promise<AuditRe
       score: 0, grade: "F", passed: 0, warnings: 0, critical: 0,
       isShopify: false, shopifyTheme: null, categories: [],
       responseTimeMs: Date.now() - auditStart, url,
-      performanceScore: null, coreWebVitals: null, fieldData: null,
-      lcpElement: null, opportunities: [], resourceBreakdown: null,
     };
   }
 
@@ -1779,10 +1355,10 @@ async function runShopifyAudit(rawUrl: string, skipPsi = false): Promise<AuditRe
   }
 
   const categories: AuditCategory[] = [
-    { name: "meta", weight: CATEGORY_WEIGHTS.meta, checks: checkMeta(html, effectiveUrl, { isJsRendered, psiMeta }) },
+    { name: "meta", weight: CATEGORY_WEIGHTS.meta, checks: checkMeta(html, effectiveUrl, { isJsRendered }) },
     { name: "shopify-technical", weight: CATEGORY_WEIGHTS["shopify-technical"], checks: [...redirectWarningChecks, ...checkShopifyTechnical(html, robotsRes.ok ? robotsRes.text : "", sitemapRes.ok ? sitemapRes.text : "", collectionsAllRes.ok && collectionsAllRes.status === 200, collectionsRes.ok && collectionsRes.status === 200, host, shopifyTheme)] },
-    { name: "performance", weight: CATEGORY_WEIGHTS.performance, checks: checkPerformancePsi(html, host, responseTimeMs, psiData) },
-    { name: "structured-data", weight: CATEGORY_WEIGHTS["structured-data"], checks: checkStructuredData(jsonLd, html) },
+    { name: "performance", weight: CATEGORY_WEIGHTS.performance, checks: checkPerformance(html, host, responseTimeMs) },
+    { name: "structured-data", weight: CATEGORY_WEIGHTS["structured-data"], checks: checkStructuredData(jsonLd, html, effectiveUrl) },
     { name: "content", weight: CATEGORY_WEIGHTS.content, checks: checkContent(html, { isJsRendered }) },
     { name: "security", weight: CATEGORY_WEIGHTS.security, checks: checkSecurity(mainRes.headers, html, url) },
     { name: "mobile", weight: CATEGORY_WEIGHTS.mobile, checks: checkMobile(html) },
@@ -1810,12 +1386,6 @@ async function runShopifyAudit(rawUrl: string, skipPsi = false): Promise<AuditRe
     categories,
     responseTimeMs: Date.now() - auditStart,
     url,
-    performanceScore: psiData?.performanceScore ?? null,
-    coreWebVitals: psiData?.coreWebVitals ?? null,
-    fieldData: psiData?.fieldData ?? null,
-    lcpElement: psiData?.lcpElement ?? null,
-    opportunities: psiData?.opportunities ?? [],
-    resourceBreakdown: psiData?.resourceBreakdown ?? null,
   };
 }
 
@@ -1846,8 +1416,7 @@ export async function POST(req: Request) {
       if (!/^https?:\/\//i.test(compUrl)) compUrl = `https://${compUrl}`;
       try {
         new URL(compUrl);
-        // Skip PSI for comparison URL (too slow to run twice)
-        const compResult = await runShopifyAudit(compUrl, true);
+        const compResult = await runShopifyAudit(compUrl);
         result.comparisonResult = compResult;
       } catch { /* comparison failed, continue without */ }
     }
