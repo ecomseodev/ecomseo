@@ -29,7 +29,7 @@ const previewStrings: Record<Locale, { badge: string; title: string; subtitle: s
   de: {
     badge: "DAS ERWARTET SIE",
     title: "Ein kompletter SEO-Report in unter 30 Sekunden",
-    subtitle: "Wir prüfen 39+ Checks in 7 Kategorien und zeigen genau, was Ihre Rankings bremst, mit Gesamtscore, Note und priorisierter Fix-Liste.",
+    subtitle: "Wir prüfen 39+ Checks in 7 Kategorien und zeigen die SEO-Probleme auf der Seite, mit Gesamtscore, Note und einer Erklärung zu jedem Check.",
     alt: "Ecommerce SEO Audit Ergebnisse: Gesamtscore, Note, Zähler für Passed/Warning/Critical und Checks pro Kategorie",
     bullets: [
       "Gesamtscore + Note (A–F)",
@@ -41,7 +41,7 @@ const previewStrings: Record<Locale, { badge: string; title: string; subtitle: s
   fr: {
     badge: "CE QUE VOUS VERREZ",
     title: "Un rapport SEO complet en moins de 30 secondes",
-    subtitle: "Nous analysons 39+ points de contrôle dans 7 catégories et identifions ce qui freine votre référencement, avec un score global, une note et une liste de corrections priorisées.",
+    subtitle: "Nous analysons 39+ points de contrôle dans 7 catégories et montrons les problèmes SEO de la page, avec un score global, une note et une explication pour chaque point.",
     alt: "Résultats de l'audit SEO e-commerce : score global, note, compteurs passed/warning/critical et vérifications par catégorie",
     bullets: [
       "Score global + note (A–F)",
@@ -53,7 +53,7 @@ const previewStrings: Record<Locale, { badge: string; title: string; subtitle: s
   es: {
     badge: "LO QUE VERÁS",
     title: "Un informe SEO completo en menos de 30 segundos",
-    subtitle: "Analizamos 39+ comprobaciones en 7 categorías y mostramos exactamente qué está frenando tus rankings, con puntuación global, nota y lista de correcciones priorizadas.",
+    subtitle: "Analizamos 39+ comprobaciones en 7 categorías y mostramos los problemas SEO de la página, con puntuación global, nota y una explicación de cada comprobación.",
     alt: "Resultados de la auditoría SEO e-commerce: puntuación global, nota, contadores passed/warning/critical y comprobaciones por categoría",
     bullets: [
       "Puntuación global + nota (A–F)",
@@ -65,7 +65,7 @@ const previewStrings: Record<Locale, { badge: string; title: string; subtitle: s
   it: {
     badge: "COSA VEDRAI",
     title: "Un report SEO completo in meno di 30 secondi",
-    subtitle: "Analizziamo 39+ controlli in 7 categorie e mostriamo esattamente cosa sta frenando il tuo posizionamento, con punteggio complessivo, voto e lista di fix prioritizzati.",
+    subtitle: "Analizziamo 39+ controlli in 7 categorie e mostriamo i problemi SEO della pagina, con punteggio complessivo, voto e una spiegazione per ogni controllo.",
     alt: "Risultati audit SEO e-commerce: punteggio complessivo, voto, contatori passed/warning/critical e controlli per categoria",
     bullets: [
       "Punteggio complessivo + voto (A–F)",
@@ -76,14 +76,14 @@ const previewStrings: Record<Locale, { badge: string; title: string; subtitle: s
   },
   nl: {
     badge: "DIT GA JE ZIEN",
-    title: "Een compleet SEO-rapport in minder dan 30 seconden",
-    subtitle: "We analyseren 39+ checks in 7 categorieën en laten precies zien wat je rankings tegenhoudt, met totaalscore, cijfer en een duidelijke prioriteitenlijst.",
+    title: "Een SEO-rapport van je pagina in minder dan 30 seconden",
+    subtitle: "We analyseren 39+ checks in 7 categorieën en laten de SEO-problemen op de pagina zien, met een totaalscore, een cijfer (A–F) en uitleg bij elke check.",
     alt: "Ecommerce SEO Audit resultaten: totaalscore, cijfer, passed/warning/critical tellers en checks per categorie",
     bullets: [
       "Totaalscore + cijfer (A–F)",
-      "Passed, Warning en Critical tellers in één oogopslag",
-      "39+ checks: Meta, Content, Technisch, Snelheid, Schema, Mobiel",
-      "Exporteerbaar als CSV, PDF of copy/paste voor je dev-team",
+      "Aantal geslaagde checks, waarschuwingen en fouten in één oogopslag",
+      "39+ checks: metatags, content, techniek, paginagewicht, schema, mobiel en e-commerce",
+      "Te downloaden als CSV of PDF, of te kopiëren voor je developer",
     ],
   },
 };
@@ -120,7 +120,7 @@ export default async function EcommerceSeoAuditPage({
               </p>
             </div>
 
-            <SeoAuditClient t={t} />
+            <SeoAuditClient t={t} locale={locale} />
           </div>
 
           {/* Glow */}
@@ -182,7 +182,7 @@ export default async function EcommerceSeoAuditPage({
           strings={p}
         />
 
-        {locale === "en" && <EcommerceAuditGuide />}
+        <EcommerceAuditGuide locale={locale} />
 
         {/* FAQ */}
         <section className="px-5 md:px-16 py-20 border-t border-border">
@@ -204,7 +204,7 @@ export default async function EcommerceSeoAuditPage({
         {/* Related tools */}
         <section className="px-5 md:px-16 py-16 border-t border-border">
           <div className="max-w-[700px] mx-auto text-center">
-            <p className="text-xs text-white/30 uppercase tracking-widest mb-4">Also try</p>
+            <p className="text-xs text-white/30 uppercase tracking-widest mb-4">{locale === "nl" ? "Probeer ook" : "Also try"}</p>
             <LocaleLink
               href="/tools/shopify-seo-audit"
               className="inline-flex items-center gap-2 text-sm text-accent hover:text-primary-hover transition-colors"

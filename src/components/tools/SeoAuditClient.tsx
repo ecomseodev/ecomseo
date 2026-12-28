@@ -193,9 +193,60 @@ function resultsToText(result: AuditResult): string {
   return lines.join("\n");
 }
 
+/* ── Interface labels ────────────────────────────────────── */
+
+const uiEn = {
+  ecommerce: "Ecommerce SEO",
+  compare: "Compare with a competitor",
+  comparePlaceholder: "e.g. competitor-store.com",
+  compareHint: "Enter a competitor URL for side-by-side SEO comparison",
+  detected: "Detected",
+  yourSite: "Your Site",
+  competitor: "Competitor",
+  scoreComparison: "Score Comparison",
+  passed: "Passed",
+  warnings: "Warnings",
+  critical: "Critical",
+  copy: "Copy",
+  copied: "Copied",
+  grade: "Grade",
+  summary: (checks: number, categories: number) => `${checks} checks across ${categories} categories`,
+  analyzedIn: (seconds: string) => ` (analyzed in ${seconds}s)`,
+  onlyIssues: "Show only issues",
+  allPassed: "All passed",
+  passCount: "passed",
+  warnCount: (n: number) => `${n} warn`,
+  failCount: (n: number) => `${n} fail`,
+};
+
+const uiNl: typeof uiEn = {
+  ecommerce: "E-commerce",
+  compare: "Vergelijk met een concurrent",
+  comparePlaceholder: "bijv. www.concurrent.nl",
+  compareHint: "Vul de URL van een concurrent in om beide pagina's naast elkaar te zien",
+  detected: "herkend",
+  yourSite: "Jouw pagina",
+  competitor: "Concurrent",
+  scoreComparison: "Scores vergeleken",
+  passed: "Geslaagd",
+  warnings: "Waarschuwingen",
+  critical: "Fouten",
+  copy: "Kopiëren",
+  copied: "Gekopieerd",
+  grade: "Cijfer",
+  summary: (checks, categories) => `${checks} checks in ${categories} onderdelen`,
+  analyzedIn: (seconds) => ` (klaar in ${seconds.replace(".", ",")} s)`,
+  onlyIssues: "Toon alleen problemen",
+  allPassed: "Alles geslaagd",
+  passCount: "geslaagd",
+  warnCount: (n) => `${n} ${n === 1 ? "waarschuwing" : "waarschuwingen"}`,
+  failCount: (n) => `${n} ${n === 1 ? "fout" : "fouten"}`,
+};
+
 /* ── Main Component ──────────────────────────────────────── */
 
-export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
+export default function SeoAuditClient({ t, locale = "en" }: { t: SeoToolTranslation; locale?: string }) {
+  const ui = locale === "nl" ? uiNl : uiEn;
   const [url, setUrl] = useState("");
   const [compareUrl, setCompareUrl] = useState("");
   const [showCompare, setShowCompare] = useState(false);
@@ -215,7 +266,7 @@ export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
     performance: t.categoryPerformance,
     "structured-data": t.categoryStructuredData,
     mobile: t.categoryMobile,
-    ecommerce: "Ecommerce SEO",
+    ecommerce: ui.ecommerce,
   };
 
   const categoryIcons: Record<string, React.ReactNode> = {
@@ -345,7 +396,7 @@ export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <label className="block text-body text-sm mb-2">{t.label}</label>
-            <div className="flex gap-3">
+            <div className="flex flex-col sm:flex-row gap-3">
               <input
                 type="text"
                 value={url}
@@ -385,7 +436,7 @@ export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
               <svg className="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2">
                 <path d="M8 1v14M1 8h14" strokeLinecap="round" />
               </svg>
-              Compare with a competitor
+              {ui.compare}
             </button>
 
             <AnimatePresence>
@@ -402,11 +453,11 @@ export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
                       type="text"
                       value={compareUrl}
                       onChange={(e) => setCompareUrl(e.target.value)}
-                      placeholder="e.g. competitor-store.com"
+                      placeholder={ui.comparePlaceholder}
                       className="w-full px-4 py-3 rounded-xl bg-bg border border-border text-heading text-sm placeholder:text-body/50 focus:outline-none focus:border-accent transition-colors"
                     />
                     <p className="text-[11px] text-white/30 mt-1.5">
-                      Enter a competitor URL for side-by-side SEO comparison
+                      {ui.compareHint}
                     </p>
                   </div>
                 </motion.div>
@@ -463,7 +514,7 @@ export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
                   <svg className="w-4 h-4" viewBox="0 0 16 16" fill="none">
                     <path d="M3 8.5l3.5 3.5 6.5-8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                  {result.platform} Detected
+                  {result.platform} {ui.detected}
                 </span>
               </div>
             )}
@@ -479,7 +530,7 @@ export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
                       : "border border-border text-body hover:text-heading"
                   }`}
                 >
-                  Your Site
+                  {ui.yourSite}
                 </button>
                 <span className="text-white/20 text-sm px-2">vs</span>
                 <button
@@ -490,7 +541,7 @@ export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
                       : "border border-border text-body hover:text-heading"
                   }`}
                 >
-                  Competitor
+                  {ui.competitor}
                 </button>
               </div>
             )}
@@ -498,11 +549,11 @@ export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
             {/* Side-by-side score comparison */}
             {result.comparisonResult && (
               <div className="rounded-2xl border border-border bg-bg-card p-8">
-                <h3 className="text-center text-sm font-medium text-white/40 mb-6">Score Comparison</h3>
+                <h3 className="text-center text-sm font-medium text-white/40 mb-6">{ui.scoreComparison}</h3>
                 <div className="flex items-center justify-center gap-8 md:gap-16">
                   <div className="flex flex-col items-center gap-2">
                     <ScoreRing score={result.score} size={100} />
-                    <span className="text-xs text-white/50">Your Site</span>
+                    <span className="text-xs text-white/50">{ui.yourSite}</span>
                     <span className={`text-lg font-bold ${gradeColor(result.score)}`}>
                       {letterGrade(result.score)}
                     </span>
@@ -513,7 +564,7 @@ export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
                   <div className="text-white/20 text-2xl font-light">vs</div>
                   <div className="flex flex-col items-center gap-2">
                     <ScoreRing score={result.comparisonResult.score} size={100} />
-                    <span className="text-xs text-white/50">Competitor</span>
+                    <span className="text-xs text-white/50">{ui.competitor}</span>
                     <span className={`text-lg font-bold ${gradeColor(result.comparisonResult.score)}`}>
                       {letterGrade(result.comparisonResult.score)}
                     </span>
@@ -524,7 +575,7 @@ export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
                 </div>
                 <div className="mt-6 grid grid-cols-3 gap-4 text-center text-xs">
                   <div>
-                    <span className="text-white/30">Passed</span>
+                    <span className="text-white/30">{ui.passed}</span>
                     <div className="flex items-center justify-center gap-3 mt-1">
                       <span className="text-emerald-400 font-bold">{result.passed}</span>
                       <span className="text-white/20">vs</span>
@@ -532,7 +583,7 @@ export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
                     </div>
                   </div>
                   <div>
-                    <span className="text-white/30">Warnings</span>
+                    <span className="text-white/30">{ui.warnings}</span>
                     <div className="flex items-center justify-center gap-3 mt-1">
                       <span className="text-amber-400 font-bold">{result.warnings}</span>
                       <span className="text-white/20">vs</span>
@@ -540,7 +591,7 @@ export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
                     </div>
                   </div>
                   <div>
-                    <span className="text-white/30">Critical</span>
+                    <span className="text-white/30">{ui.critical}</span>
                     <div className="flex items-center justify-center gap-3 mt-1">
                       <span className="text-red-400 font-bold">{result.critical}</span>
                       <span className="text-white/20">vs</span>
@@ -553,7 +604,7 @@ export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
 
             {/* Score Overview */}
             <div className="rounded-2xl border border-border bg-bg-card p-8">
-              <div className="flex items-center justify-between mb-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <h2 className="text-[20px] font-medium text-heading">{t.resultsTitle}</h2>
                 <div className="flex items-center gap-2">
                   <button
@@ -565,7 +616,7 @@ export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
                         <svg className="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 16 16" fill="none">
                           <path d="M3 8.5l3.5 3.5 6.5-8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
-                        Copied
+                        {ui.copied}
                       </>
                     ) : (
                       <>
@@ -573,7 +624,7 @@ export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
                           <rect x="5" y="5" width="8" height="8" rx="1" />
                           <path d="M3 11V3h8" strokeLinecap="round" />
                         </svg>
-                        Copy
+                        {ui.copy}
                       </>
                     )}
                   </button>
@@ -625,7 +676,7 @@ export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
                       <p className="text-xs text-white/30">/100</p>
                     </div>
                     <div className={`rounded-xl border p-5 text-center ${scoreBg(dr.score)}`}>
-                      <p className="text-xs text-white/40 mb-1">Grade</p>
+                      <p className="text-xs text-white/40 mb-1">{ui.grade}</p>
                       <p className={`text-[36px] font-bold ${gradeColor(dr.score)}`}>{letterGrade(dr.score)}</p>
                     </div>
                     <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/5 p-5 text-center">
@@ -648,11 +699,16 @@ export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
             {/* Toolbar: filter toggle */}
             <div className="flex items-center justify-between">
               <p className="text-xs text-body">
-                {(activeTab === "comparison" && result.comparisonResult ? result.comparisonResult : result).passed + (activeTab === "comparison" && result.comparisonResult ? result.comparisonResult : result).warnings + (activeTab === "comparison" && result.comparisonResult ? result.comparisonResult : result).critical} checks across {(activeTab === "comparison" && result.comparisonResult ? result.comparisonResult : result).categories.length} categories
-                {(activeTab === "comparison" && result.comparisonResult ? result.comparisonResult : result).responseTimeMs ? ` (analyzed in ${((activeTab === "comparison" && result.comparisonResult ? result.comparisonResult : result).responseTimeMs / 1000).toFixed(1)}s)` : ""}
+                {(() => {
+                  const dr = activeTab === "comparison" && result.comparisonResult ? result.comparisonResult : result;
+                  return (
+                    ui.summary(dr.passed + dr.warnings + dr.critical, dr.categories.length) +
+                    (dr.responseTimeMs ? ui.analyzedIn((dr.responseTimeMs / 1000).toFixed(1)) : "")
+                  );
+                })()}
               </p>
               <label className="flex items-center gap-2 cursor-pointer select-none">
-                <span className="text-xs text-body">Show only issues</span>
+                <span className="text-xs text-body">{ui.onlyIssues}</span>
                 <button
                   type="button"
                   role="switch"
@@ -690,7 +746,7 @@ export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
                         <span className="flex-1 text-sm font-medium text-heading">
                           {categoryLabels[cat.name] || cat.name}
                         </span>
-                        <span className="text-xs text-emerald-400/70">All passed</span>
+                        <span className="text-xs text-emerald-400/70">{ui.allPassed}</span>
                         <span className={`text-sm font-bold ${scoreColor(catScore)}`}>
                           {catScore}%
                         </span>
@@ -711,9 +767,9 @@ export default function SeoAuditClient({ t }: { t: SeoToolTranslation }) {
                       </span>
                       {/* Mini stats */}
                       <span className="hidden sm:flex items-center gap-2 text-[11px]">
-                        {passCount > 0 && <span className="text-emerald-400/70">{passCount} passed</span>}
-                        {warnCount > 0 && <span className="text-amber-400/70">{warnCount} warn</span>}
-                        {failCount > 0 && <span className="text-red-400/70">{failCount} fail</span>}
+                        {passCount > 0 && <span className="text-emerald-400/70">{passCount} {ui.passCount}</span>}
+                        {warnCount > 0 && <span className="text-amber-400/70">{ui.warnCount(warnCount)}</span>}
+                        {failCount > 0 && <span className="text-red-400/70">{ui.failCount(failCount)}</span>}
                       </span>
                       <span className={`text-sm font-bold ${scoreColor(catScore)}`}>
                         {catScore}%
