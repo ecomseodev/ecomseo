@@ -10,6 +10,7 @@ export const mergedEnglishPosts: Record<string, string> = {
   "international-ecommerce-seo": "/academy/international-ecommerce-seo",
   "fashion-ecommerce-seo": "/academy/fashion-apparel-seo",
   "ecommerce-homepage-seo": "/academy/homepage-seo-for-ecommerce",
+  "ecommerce-category-page-seo": "/academy/category-page-seo",
 };
 
 /** English Academy lessons merged into a blog post (the post ranked better). */

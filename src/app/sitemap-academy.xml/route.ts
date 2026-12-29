@@ -132,6 +132,7 @@ export async function GET() {
     "/academy/international-ecommerce-seo": "2026-12-29T00:00:00.000Z",
     "/academy/fashion-apparel-seo": "2026-12-29T00:00:00.000Z",
     "/academy/homepage-seo-for-ecommerce": "2026-12-29T00:00:00.000Z",
+    "/academy/category-page-seo": "2026-12-29T00:00:00.000Z",
   };
   for (const [path, lastmod] of Object.entries(updatedLessons)) {
     const entry = entries.find((e) => e.loc === publicLocalizedUrl("en", path));
