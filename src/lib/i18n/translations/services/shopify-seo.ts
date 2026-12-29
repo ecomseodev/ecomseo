@@ -149,41 +149,34 @@ export const shopifySeoData: Record<Locale, ServicePageProps> = {
           "Recent examples of what Shopify SEO looks like when it's done properly.",
         caseStudies: [
           {
-            badge: "Health & Wellness · Shopify Plus",
+            badge: "Health & Supplements · Shopify",
             title: "Norwegian Health Store",
-            image: "/images/framer/dsId62uNnnWBWAr5Vi1Z5UqiQ.png",
             metrics: [
-              { value: "+1,900%", label: "Keyword Growth" },
-              { value: "Top 3", label: "Ranking Positions" },
-              { value: "12 mo", label: "Timeframe" },
+              { value: "1,200+", label: "Keywords, up from 19" },
+              { value: "47", label: "Page 1 Rankings" },
+              { value: "8 mo", label: "Timeframe" },
             ],
-            quote:
-              "EcomSEO transformed our organic visibility from near-zero to dominating our category.",
-            quoteAuthor:
-              "Marketing Director, Health & Wellness Brand",
             href: "/cases/norwegian-health-store",
           },
           {
-            badge: "Ecommerce · On-Page",
+            badge: "Shapewear · Shopify",
             title: "7x Traffic in 90 Days",
-            image: "/images/framer/QtPNuhsKVZNt3klckPPtQzUuW0.png",
             metrics: [
-              { value: "7x", label: "Traffic Increase" },
-              { value: "90 days", label: "To Results" },
-              { value: "+632%", label: "Revenue Growth" },
+              { value: "2,160", label: "Monthly Clicks" },
+              { value: "28", label: "Page 1 Keywords" },
+              { value: "$5,100", label: "Organic Revenue/mo" },
             ],
             href: "/cases/ecommerce-brand",
           },
           {
-            badge: "Swedish Market · Link Building",
+            badge: "Swedish Health Store · Shopify",
             title: "From 37 to 1,529 Keywords",
-            image: "/images/framer/fyAPXyjHaJjly5rybkvJY6xZQkQ.png",
             metrics: [
               { value: "1,529", label: "Ranking Keywords" },
-              { value: "446K+", label: "Monthly Impressions" },
+              { value: "446K", label: "Organic Impressions" },
               { value: "6 mo", label: "Timeframe" },
             ],
-            href: "/cases/skyrocket-ecom-site",
+            href: "/cases/swedish-ecom-site",
           },
         ],
         ctaText: "View All Case Studies",

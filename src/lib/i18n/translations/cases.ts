@@ -32,7 +32,7 @@ export const casesPageT: Record<
     cases: [
       {
         title: "Norwegian Health Store Had 19 Keywords",
-        subtitle: "How we achieved +1,900% keyword growth",
+        subtitle: "How we reached 47 page 1 rankings",
         category: "Keyword Expansion",
       },
       {
@@ -97,7 +97,7 @@ export const casesPageT: Record<
       },
       {
         title: "We Skyrocketed a Swedish E-com Site",
-        subtitle: "How we secured 1,529 keywords",
+        subtitle: "How we grew impressions by 275%",
         category: "Backlink Strategy",
       },
     ],
@@ -123,7 +123,7 @@ export const casesPageT: Record<
     cases: [
       {
         title: "Norwegischer Health-Store hatte 19 Keywords",
-        subtitle: "Wie wir +1.900% Keyword-Wachstum erzielten",
+        subtitle: "Wie wir 47 Rankings auf Seite 1 erreichten",
         category: "Keyword-Expansion",
       },
       {
@@ -188,7 +188,7 @@ export const casesPageT: Record<
       },
       {
         title: "Wir haben einen schwedischen E-Commerce-Shop durchgestartet",
-        subtitle: "Wie wir 1.529 Keywords sicherten",
+        subtitle: "Wie wir die Impressionen um 275% steigerten",
         category: "Backlink-Strategie",
       },
     ],
@@ -214,7 +214,7 @@ export const casesPageT: Record<
     cases: [
       {
         title: "Un magasin sante norvegien avait 19 mots-cles",
-        subtitle: "Comment nous avons obtenu +1 900% de croissance",
+        subtitle: "Comment nous avons obtenu 47 positions en page 1",
         category: "Expansion de mots-cles",
       },
       {
@@ -279,7 +279,7 @@ export const casesPageT: Record<
       },
       {
         title: "Nous avons propulse un site e-commerce suedois",
-        subtitle: "Comment nous avons obtenu 1 529 mots-cles",
+        subtitle: "Comment nous avons augmenté les impressions de 275%",
         category: "Strategie de backlinks",
       },
     ],
@@ -305,7 +305,7 @@ export const casesPageT: Record<
     cases: [
       {
         title: "Una tienda de salud noruega tenia 19 palabras clave",
-        subtitle: "Como logramos +1.900% de crecimiento en palabras clave",
+        subtitle: "Cómo logramos 47 posiciones en la página 1",
         category: "Expansion de palabras clave",
       },
       {
@@ -370,7 +370,7 @@ export const casesPageT: Record<
       },
       {
         title: "Catapultamos un sitio e-commerce sueco",
-        subtitle: "Como aseguramos 1.529 palabras clave",
+        subtitle: "Cómo aumentamos las impresiones un 275%",
         category: "Estrategia de backlinks",
       },
     ],
@@ -396,7 +396,7 @@ export const casesPageT: Record<
     cases: [
       {
         title: "Un negozio di salute norvegese aveva 19 parole chiave",
-        subtitle: "Come abbiamo ottenuto +1.900% di crescita nelle keyword",
+        subtitle: "Come abbiamo ottenuto 47 posizioni in pagina 1",
         category: "Espansione keyword",
       },
       {
@@ -461,7 +461,7 @@ export const casesPageT: Record<
       },
       {
         title: "Abbiamo catapultato un sito e-commerce svedese",
-        subtitle: "Come abbiamo ottenuto 1.529 keyword",
+        subtitle: "Come abbiamo aumentato le impressioni del 275%",
         category: "Strategia backlink",
       },
     ],
@@ -487,7 +487,7 @@ export const casesPageT: Record<
     cases: [
       {
         title: "Noorse gezondheidswinkel had 19 zoekwoorden",
-        subtitle: "Hoe we +1.900% zoekwoordgroei behaalden",
+        subtitle: "Hoe we 47 posities op pagina 1 behaalden",
         category: "Zoekwoord-expansie",
       },
       {
@@ -552,7 +552,7 @@ export const casesPageT: Record<
       },
       {
         title: "We lanceerden een Zweedse e-commerce site",
-        subtitle: "Hoe we 1.529 zoekwoorden veiligstelden",
+        subtitle: "Hoe we de vertoningen met 275% verhoogden",
         category: "Backlinkstrategie",
       },
     ],
