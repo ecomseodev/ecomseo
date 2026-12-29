@@ -13,25 +13,13 @@ export const woocommerceSeoData: Record<Locale, ServicePageProps> = {
     trustBarIcon: "woocommerce" as const,
     sections: [
       {
-        type: "stats",
-        badge: "Proof",
-        heading: "Numbers Don\u2019t Lie",
-        subtitle: "Typical results across our WooCommerce clients. No cherry-picking. No asterisks.",
-        stats: [
-          { value: "340%", label: "Organic Traffic Growth" },
-          { value: "2.4\u00D7", label: "More Organic Revenue" },
-          { value: "-45%", label: "Lower Bounce Rate" },
-          { value: "Top 10", label: "For Target Keywords" },
-        ],
-      },
-      {
         type: "benefits",
         badge: "Sound Familiar?",
         heading: "Your WooCommerce Store Is Bleeding Traffic. Here\u2019s Why.",
         subtitle: "We see these on every WooCommerce audit. If you\u2019re nodding along, we should talk.",
         benefits: [
           { title: "Duplicate Content Chaos", description: "Thousands of near-identical URLs fighting each other. Google picks none." },
-          { title: "Speed That Kills Sales", description: "Bloated themes and 40 plugins. Every extra second costs you 7% in conversions." },
+          { title: "Speed That Kills Sales", description: "Bloated themes and 40 plugins. Shoppers leave before the page has loaded." },
           { title: "Missing Rich Results", description: "Competitors show prices and ratings in Google. You show a blue link." },
           { title: "Wasted Crawl Budget", description: "Google crawls your filter pages instead of your money pages." },
           { title: "Ghost Category Pages", description: "Zero unique content on category pages. Google treats them as thin." },
@@ -41,8 +29,8 @@ export const woocommerceSeoData: Record<Locale, ServicePageProps> = {
       {
         type: "benefits",
         badge: "The Fix",
-        heading: "Everything We Do to Your Store",
-        subtitle: "No fluff packages. No vanity metrics. Just the work that moves revenue.",
+        heading: "Our WooCommerce SEO Services",
+        subtitle: "No fluff packages. No vanity metrics. The three parts of every WooCommerce project we run.",
         benefits: [
           { title: "Technical SEO Overhaul", description: "Indexation, canonicals, speed, schema, crawl budget. Everything costing you rankings gets fixed." },
           { title: "Revenue-First Content", description: "Category pages that rank. Buying guides that convert. Every word earns its place." },
@@ -56,7 +44,7 @@ export const woocommerceSeoData: Record<Locale, ServicePageProps> = {
         subtitle: "Most SEO agencies treat WooCommerce like WordPress with a cart. We know it\u2019s a full commerce engine - with its own indexation quirks, performance bottlenecks, and structural advantages.",
         benefits: [
           { title: "The Plugin Problem Nobody Talks About", description: "Yoast, RankMath, AIOSEO - they all promise SEO out of the box. But plugin conflicts break canonical tags, bloat sitemaps, and create contradicting schema. We fix what plugins can\u2019t." },
-          { title: "Performance Is a Ranking Factor", description: "WooCommerce stores average 4-8 second load times. Google expects under 2.5s for LCP. We optimize database queries, image pipelines, and caching - often cutting load times by 60%+." },
+          { title: "Performance Is a Ranking Factor", description: "Google wants your main content on screen within 2.5 seconds. WooCommerce stores often miss that because of heavy themes, plugins, and slow hosting. We optimize database queries, images, and caching." },
           { title: "We Speak REST API and WP-CLI", description: "While other agencies submit tickets and wait, we SSH into staging and fix issues directly. Custom hooks for structured data. Programmatic redirects. Automated feed optimization." },
         ],
       },
@@ -74,40 +62,38 @@ export const woocommerceSeoData: Record<Locale, ServicePageProps> = {
       {
         type: "caseStudies",
         badge: "Case Studies",
-        heading: "Client Results From Our WooCommerce SEO Work",
-        subtitle: "Recent examples from our WooCommerce engagements.",
+        heading: "Results From Our Ecommerce SEO Work",
+        subtitle: "These three stores run on Shopify. The groundwork is the same on WooCommerce: clean indexing, stronger category pages, and content that matches what people search for.",
         caseStudies: [
           {
-            badge: "Health & Wellness \u00B7 WooCommerce",
+            badge: "Health & Supplements \u00b7 Shopify",
             title: "Norwegian Health Store",
             metrics: [
-              { value: "+1,900%", label: "Keyword Growth" },
-              { value: "Top 3", label: "Ranking Positions" },
-              { value: "12 mo", label: "Timeframe" },
+              { value: "1,200+", label: "Keywords, up from 19" },
+              { value: "47", label: "Page 1 Rankings" },
+              { value: "8 mo", label: "Timeframe" },
             ],
-            quote: "EcomSEO transformed our organic visibility from near-zero to dominating our category.",
-            quoteAuthor: "Marketing Director, Health & Wellness Brand",
             href: "/cases/norwegian-health-store",
           },
           {
-            badge: "Ecommerce \u00B7 On-Page",
+            badge: "Shapewear \u00b7 Shopify",
             title: "7x Traffic in 90 Days",
             metrics: [
-              { value: "7x", label: "Traffic Increase" },
-              { value: "90 days", label: "To Results" },
-              { value: "+632%", label: "Revenue Growth" },
+              { value: "2,160", label: "Monthly Clicks" },
+              { value: "28", label: "Page 1 Keywords" },
+              { value: "$5,100", label: "Organic Revenue/mo" },
             ],
             href: "/cases/ecommerce-brand",
           },
           {
-            badge: "European Market \u00B7 Link Building",
+            badge: "Swedish Health Store \u00b7 Shopify",
             title: "From 37 to 1,529 Keywords",
             metrics: [
               { value: "1,529", label: "Ranking Keywords" },
-              { value: "446K+", label: "Monthly Impressions" },
+              { value: "446K", label: "Organic Impressions" },
               { value: "6 mo", label: "Timeframe" },
             ],
-            href: "/cases/skyrocket-ecom-site",
+            href: "/cases/swedish-ecom-site",
           },
         ],
         ctaText: "View All Case Studies",
@@ -116,65 +102,41 @@ export const woocommerceSeoData: Record<Locale, ServicePageProps> = {
       {
         type: "tips",
         badge: "Expert Insights",
-        heading: "7 WooCommerce SEO Tips From Our Team",
-        subtitle: "After optimizing dozens of WooCommerce stores, these are the highest-impact actions we recommend.",
+        heading: "3 WooCommerce SEO Fixes to Check First",
+        subtitle: "You can check these yourself today. Our free WooCommerce SEO guide covers the full how-to.",
         tips: [
           {
             number: "01",
-            title: "Consolidate Your SEO Plugins",
-            body: "Running Yoast, Rank Math, and All-in-One SEO simultaneously is a recipe for canonical conflicts. Pick one SEO plugin and remove the rest. We typically recommend Rank Math for WooCommerce stores because of its built-in schema support and WooCommerce integration.",
-            href: "/academy/product-page-seo",
-            hrefLabel: "On-page SEO guide",
+            title: "Run One SEO Plugin",
+            body: "Two SEO plugins on one store can output different canonical tags and duplicate schema. Pick one, remove the rest, and check the source of a product page afterwards.",
+            href: "/academy/woocommerce-seo-guide",
+            hrefLabel: "WooCommerce SEO guide",
           },
           {
             number: "02",
-            title: "Fix Your Permalink Structure",
-            body: "WooCommerce defaults to /?product=name URLs. Switch to /product/product-name/ in Settings \u2192 Permalinks. If you\u2019re changing existing URLs, set up 301 redirects for every old URL to preserve your link equity.",
-          },
-          {
-            number: "03",
             title: "Add Unique Content to Category Pages",
-            body: "Most WooCommerce category pages show only a product grid. Add 200-500 words of unique, keyword-optimized content above or below the grid. This single change can transform thin pages into ranking powerhouses.",
+            body: "Many WooCommerce category pages show only a product grid. Add a short intro that helps shoppers choose, and a longer buying guide below the products.",
             href: "/academy/category-page-seo",
             hrefLabel: "Category page SEO guide",
           },
           {
-            number: "04",
-            title: "Implement Product Schema Properly",
-            body: "WooCommerce\u2019s default schema is often incomplete - missing reviews, availability, or price currency. Use a dedicated schema plugin or custom JSON-LD to ensure Google displays rich results for your products.",
+            number: "03",
+            title: "Compare Your Schema With the Page",
+            body: "WooCommerce adds basic product schema by itself. Check that the price and stock status in it match what shoppers see, especially on products with variations.",
             href: "/tools/schema-validator",
             hrefLabel: "Validate your schema",
-          },
-          {
-            number: "05",
-            title: "Optimize Your Product Images",
-            body: "WooCommerce stores often have images that are 2-5MB each. Compress to WebP format, add descriptive alt text with natural keyword inclusion, and lazy-load below-the-fold images. This alone can cut your page load time in half.",
-          },
-          {
-            number: "06",
-            title: "Control Crawl Budget With Robots.txt",
-            body: "Block /cart/, /checkout/, /my-account/, and filter parameter URLs in your robots.txt. WooCommerce generates dozens of utility pages that waste Google\u2019s crawl budget on pages that will never rank.",
-            href: "/academy/robots-txt-and-xml-sitemaps",
-            hrefLabel: "Robots.txt guide",
-          },
-          {
-            number: "07",
-            title: "Monitor Core Web Vitals Weekly",
-            body: "WooCommerce plugin updates frequently break page speed. After every update, check your Core Web Vitals. A single plugin update can add 500ms to your LCP if it loads new scripts on every page.",
-            href: "/tools/core-web-vitals",
-            hrefLabel: "Check your Core Web Vitals",
           },
         ],
       },
       {
         type: "richText",
-        badge: "WooCommerce Plus",
+        badge: "Platform Comparison",
         heading: "WooCommerce SEO vs Shopify SEO - Key Differences",
         subtitle: "WooCommerce gives you more control than Shopify, but that control comes with more responsibility.",
         richTextBlocks: [
           {
             heading: "Where WooCommerce Wins",
-            body: "Full URL control without forced prefixes, unlimited content types and custom post types, complete access to .htaccess and server configuration, native blogging with WordPress, plugin flexibility for any SEO requirement, and the ability to customize every aspect of your technical SEO. WooCommerce stores that leverage these advantages correctly consistently outperform their Shopify competitors in organic search.",
+            body: "Full URL control without forced prefixes, unlimited content types and custom post types, complete access to .htaccess and server configuration, native blogging with WordPress, plugin flexibility for any SEO requirement, and the ability to customize every aspect of your technical SEO. Used well, that control lets you fix problems that a hosted platform would not let you touch.",
           },
           {
             heading: "Where WooCommerce Needs Extra Attention",
@@ -201,7 +163,7 @@ export const woocommerceSeoData: Record<Locale, ServicePageProps> = {
         subtitle: "Most agencies treat ecommerce like a blog. We built our entire practice around stores that sell products online.",
         benefits: [
           { title: "Ecommerce-Only Focus", description: "We don\u2019t do SaaS. We don\u2019t do local. Every client is an online store. Every playbook is built for product catalogs and revenue." },
-          { title: "WooCommerce Deep Expertise", description: "We\u2019ve audited hundreds of WooCommerce stores. We know every plugin conflict, every theme bottleneck, every REST API edge case." },
+          { title: "WooCommerce Deep Expertise", description: "We know where WooCommerce stores break: plugin conflicts, heavy themes, filter URLs, and slow databases." },
           { title: "Revenue, Not Rankings", description: "Ranking #1 for a keyword nobody buys from is worthless. We optimize for commercial intent keywords that put products in carts." },
           { title: "Technical-First Approach", description: "Content means nothing if Google can\u2019t crawl your store. We fix the technical foundation first, then layer on content and links." },
           { title: "No Long-Term Lock-ins", description: "We work month-to-month. If we\u2019re not delivering results, you leave. That\u2019s the accountability most agencies avoid." },
@@ -211,7 +173,7 @@ export const woocommerceSeoData: Record<Locale, ServicePageProps> = {
       {
         type: "team",
         badge: "The Team",
-        heading: "Who Does the Work",
+        heading: "The WooCommerce SEO Experts on Your Store",
         teamLead: {
           name: "Fabian van Til",
           role: "Strategy & Innovation",
@@ -255,7 +217,9 @@ export const woocommerceSeoData: Record<Locale, ServicePageProps> = {
     ],
     faqs: {
       items: [
-        { question: "How fast will I see results?", answer: "Technical fixes like [speed optimization](/academy/site-speed-optimization) and schema markup can show impact within weeks. Meaningful ranking improvements typically take 3-6 months. Market dominance takes 6-12 months of consistent work." },
+        { question: "What do your WooCommerce SEO services include?", answer: "A technical audit with a prioritized fix list, schema markup, speed work, keyword research, content for product and category pages, monthly reporting, and a monthly strategy call. We decide the order with you based on what is holding your store back." },
+        { question: "Do I need a WooCommerce SEO expert or can I do it myself?", answer: "You can do a lot yourself with one good SEO plugin and our free [WooCommerce SEO guide](/academy/woocommerce-seo-guide). An expert helps most when you have a large catalog, thousands of filter or variation URLs, conflicting plugins, or a drop in traffic you cannot explain." },
+        { question: "How fast will I see results?", answer: "Technical fixes like [speed optimization](/academy/site-speed-optimization) and schema markup can show impact within weeks. Meaningful ranking improvements typically take 3-6 months. Competitive categories can take longer." },
         { question: "What size WooCommerce stores do you work with?", answer: "We work with stores doing \u20AC500K+ in annual revenue, typically with 200-5,000+ SKUs. Our sweet spot is growth-stage and enterprise WooCommerce stores that need serious technical SEO expertise." },
         { question: "Why is WooCommerce SEO different from Shopify or BigCommerce?", answer: "WooCommerce runs on WordPress, which means more flexibility but also more complexity. Plugin conflicts, server-side performance, database optimization, and custom theme issues all require deep platform knowledge. Our [technical SEO for ecommerce guide](/blog/technical-seo-for-ecommerce) explains the key differences across platforms." },
         { question: "Do you need access to our WordPress admin?", answer: "Yes, we\u2019ll need staging access to implement technical fixes. We work on staging first, then deploy to production after your approval. We never make changes to your live store without sign-off." },
