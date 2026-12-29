@@ -1,3 +1,4 @@
+import IntentForm from "./IntentForm";
 import Navigation from "@/components/sections/Navigation";
 import Footer from "@/components/sections/Footer";
 import Badge from "@/components/ui/Badge";
@@ -43,19 +44,19 @@ export default async function IntentMatchingToolPage({
                 </p>
               </div>
 
-              {/* Stats */}
+              {locale !== "en" && (
               <div className="flex items-center gap-8 text-sm text-body/60">
                 <span>{t.statsUsers}</span>
                 <span className="w-px h-4 bg-border" />
                 <span>{t.statsRating}</span>
                 <span className="w-px h-4 bg-border" />
                 <span>{t.statsTime}</span>
-              </div>
+              </div>)}
             </div>
 
             {/* Tool UI */}
             <div className="max-w-[800px] mx-auto rounded-2xl border border-border bg-bg-card p-8 md:p-12">
-              <div className="space-y-6">
+              {locale === "en" ? <IntentForm /> : <div className="space-y-6">
                 <div>
                   <label className="block text-body text-sm mb-2">
                     {t.label}
@@ -76,7 +77,7 @@ export default async function IntentMatchingToolPage({
                     {t.resultsPlaceholder}
                   </p>
                 </div>
-              </div>
+              </div>}
             </div>
           </div>
 
@@ -131,13 +132,13 @@ export default async function IntentMatchingToolPage({
         </section>
 
         {/* Preview: live-demo screenshot of the tool's results */}
-        <ToolPreviewSection
+        {locale !== "en" && <ToolPreviewSection
           src="/images/tools/intent-matching-tool-preview.png"
           imgWidth={1280}
           imgHeight={3168}
           url="ecomseo.co/tools/intent-matching-tool"
           strings={getToolPreviewStrings(locale as Locale, t.heading)}
-        />
+        />}
 
         {/* FAQ */}
         <section className="px-5 md:px-16 py-20 border-t border-border">
