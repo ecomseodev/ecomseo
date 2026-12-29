@@ -631,6 +631,7 @@ export default function Navigation() {
                 href="https://wa.link/2ls6pk"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={t.chatWithFabian}
                 className="group flex items-center gap-2 px-2.5 py-1.5 rounded-full border border-white/[0.08] hover:border-white/[0.16] bg-white/[0.03] hover:bg-white/[0.06] transition-all duration-200"
               >
                 <div className="relative flex-shrink-0">
@@ -643,7 +644,8 @@ export default function Navigation() {
                   />
                   <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-[#25D366] rounded-full border-[1.5px] border-[rgb(10,10,10)]" />
                 </div>
-                <span className="text-[12px] font-medium text-white/70 group-hover:text-white transition-colors whitespace-nowrap">
+                {/* Below 1152px there is no room for this text in every language */}
+                <span className="hidden min-[1152px]:inline text-[12px] font-medium text-white/70 group-hover:text-white transition-colors whitespace-nowrap">
                   {t.chatWithFabian}
                 </span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366" className="flex-shrink-0 opacity-60 group-hover:opacity-100 transition-opacity">
@@ -655,6 +657,7 @@ export default function Navigation() {
                 href="/demo"
                 variant="primary"
                 size="small"
+                className="whitespace-nowrap"
               >
                 {t.getInTouch}
               </Button>
