@@ -5,6 +5,7 @@ import {
 } from "@/lib/sitemap/helpers";
 import { allArticles } from "@/lib/blog/articles";
 import { blogCanonicalOverrides } from "@/lib/blog/canonicalOverrides";
+import { isMergedPost } from "@/lib/blog/mergedPosts";
 import { locales, publicLocalizedUrl } from "@/lib/i18n/config";
 
 export const revalidate = 3600;
@@ -33,6 +34,7 @@ export async function GET() {
     if (blogCanonicalOverrides[article.slug]) continue;
     const lastmod = `${article.publishDate}T00:00:00.000Z`;
     for (const locale of locales) {
+      if (isMergedPost(article.slug, locale)) continue;
       entries.push({
         loc: publicLocalizedUrl(locale, `/blog/${article.slug}`),
         lastmod,

@@ -87,7 +87,7 @@ export default async function BlogPostPage({
 
   const t = blogTranslations[locale];
   const c = article.content[locale] || article.content.en;
-  const related = getRelatedArticles(slug, 3);
+  const related = getRelatedArticles(slug, locale, 3);
   const categoryLabel =
     t.categories.find((cat) => cat.id === article.category)?.label ||
     article.category;

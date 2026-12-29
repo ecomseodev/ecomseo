@@ -7,6 +7,7 @@ import {
   publicLocalizedUrl,
 } from "./config";
 import { getDictionary } from "./getDictionary";
+import { isMergedPostPath } from "@/lib/blog/mergedPosts";
 import { isNoindexUrl } from "@/lib/seo/localeIndexPolicy";
 
 /**
@@ -27,6 +28,7 @@ export function generateAlternates(path: string, locale?: Locale) {
   const languages: Record<string, string> = {};
 
   for (const { hreflang, locale: loc } of hreflangEntries) {
+    if (isMergedPostPath(path, loc)) continue;
     const url = publicLocalizedUrl(loc, path);
     if (isNoindexUrl(url)) continue;
     languages[hreflang] = url;

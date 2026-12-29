@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { Locale } from "@/lib/i18n/config";
 import { buildPageMetadata } from "@/lib/i18n/metadata";
 import { blogTranslations } from "@/lib/i18n/translations/blog";
-import { allArticles } from "@/lib/blog/articles";
+import { getArticlesForLocale } from "@/lib/blog/articles";
 import { breadcrumbJsonLd } from "@/lib/jsonLd";
 import Navigation from "@/components/sections/Navigation";
 import CTA from "@/components/sections/CTA";
@@ -34,7 +34,7 @@ export default async function BlogPage({
     { name: t.breadcrumbBlog, path: "/blog" },
   ]);
 
-  const articles = allArticles.map((a) => {
+  const articles = getArticlesForLocale(locale).map((a) => {
     const c = a.content[locale] || a.content.en;
     return {
       slug: a.slug,

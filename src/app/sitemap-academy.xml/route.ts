@@ -4,6 +4,7 @@ import {
   wrapUrlset,
   sitemapResponse,
 } from "@/lib/sitemap/helpers";
+import { publicLocalizedUrl } from "@/lib/i18n/config";
 
 export const revalidate = 3600;
 
@@ -123,6 +124,17 @@ export async function GET() {
   addPages(entries, cluster9, { priority: 0.8, changefreq: "monthly", lastmod: "2026-03-10T00:00:00.000Z" });
   addPages(entries, cluster10, { priority: 0.8, changefreq: "monthly", lastmod: "2026-03-15T00:00:00.000Z" });
   addPages(entries, strategy, { priority: 0.8, changefreq: "monthly", lastmod: "2026-03-18T00:00:00.000Z" });
+
+  // English lessons rewritten later than the rest of their cluster
+  const updatedLessons: Record<string, string> = {
+    "/academy/product-page-seo": "2026-12-29T00:00:00.000Z",
+    "/academy/international-ecommerce-seo": "2026-12-29T00:00:00.000Z",
+    "/academy/fashion-apparel-seo": "2026-12-29T00:00:00.000Z",
+  };
+  for (const [path, lastmod] of Object.entries(updatedLessons)) {
+    const entry = entries.find((e) => e.loc === publicLocalizedUrl("en", path));
+    if (entry) entry.lastmod = lastmod;
+  }
 
   return sitemapResponse(wrapUrlset(entries));
 }

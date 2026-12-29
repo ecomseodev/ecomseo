@@ -292,7 +292,7 @@ export const fashionSeoData: Record<Locale, ServicePageProps> = {
         {
           question: "Do you specialize in fashion ecommerce specifically?",
           answer:
-            "Yes. We work exclusively with ecommerce brands, and fashion is one of our core verticals. We understand seasonal inventory cycles, variant management, and the visual nature of fashion search. Read our [fashion ecommerce SEO guide](/blog/fashion-ecommerce-seo) for more on our approach.",
+            "Yes. We work exclusively with ecommerce brands, and fashion is one of our core verticals. We understand seasonal inventory cycles, variant management, and the visual nature of fashion search. Read our [fashion ecommerce SEO guide](/academy/fashion-apparel-seo) for more on our approach.",
         },
         {
           question: "How do you handle seasonal content for fashion brands?",

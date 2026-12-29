@@ -56,7 +56,7 @@ export async function generateMetadata({
   const author = authors[slug];
   if (!author) return {};
 
-  const articles = getArticlesByAuthor(slug);
+  const articles = getArticlesByAuthor(slug, locale);
   const title = `${author.name} - ${author.role} | EcomSEO`;
   const description = `${author.name} has published ${articles.length} articles on ecommerce SEO. ${author.tagline}`;
 
@@ -111,7 +111,7 @@ export default async function AuthorPage({
   if (!author) notFound();
 
   const t = blogTranslations[locale];
-  const articles = getArticlesByAuthor(slug);
+  const articles = getArticlesByAuthor(slug, locale);
 
   return (
     <>

@@ -1,3 +1,4 @@
+import { isMergedPost } from "../mergedPosts";
 import type { BlogArticle } from "../types";
 
 // Article content imports - grouped by priority
@@ -65,6 +66,11 @@ export const allArticles: BlogArticle[] = [
   enterpriseEcommerceSeo,
 ];
 
+/** Posts that exist in this language (merged English posts are left out). */
+export function getArticlesForLocale(locale: string): BlogArticle[] {
+  return allArticles.filter((a) => !isMergedPost(a.slug, locale));
+}
+
 export function getArticleBySlug(slug: string): BlogArticle | undefined {
   return allArticles.find((a) => a.slug === slug);
 }
@@ -74,16 +80,16 @@ export function getArticlesByCategory(category: string): BlogArticle[] {
   return allArticles.filter((a) => a.category === category);
 }
 
-export function getRelatedArticles(slug: string, limit = 3): BlogArticle[] {
+export function getRelatedArticles(slug: string, locale: string, limit = 3): BlogArticle[] {
   const article = getArticleBySlug(slug);
   if (!article) return [];
-  return allArticles
+  return getArticlesForLocale(locale)
     .filter((a) => a.slug !== slug && a.category === article.category)
     .slice(0, limit);
 }
 
-export function getArticlesByAuthor(authorSlug: string): BlogArticle[] {
-  return allArticles.filter((a) => a.authorSlug === authorSlug);
+export function getArticlesByAuthor(authorSlug: string, locale: string): BlogArticle[] {
+  return getArticlesForLocale(locale).filter((a) => a.authorSlug === authorSlug);
 }
 
 export const allAuthorSlugs = [...new Set(allArticles.map((a) => a.authorSlug))];

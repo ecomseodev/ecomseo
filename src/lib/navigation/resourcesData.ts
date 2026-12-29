@@ -1,4 +1,4 @@
-import { allArticles } from "@/lib/blog/articles";
+import { allArticles, getArticlesForLocale } from "@/lib/blog/articles";
 import { allTopics } from "@/lib/academy";
 import { blogTranslations } from "@/lib/i18n/translations/blog";
 import { seoToolsHubT } from "@/lib/i18n/translations/seoTools";
@@ -236,7 +236,7 @@ function buildBlogGroups(locale: Locale): ResourceGroup[] {
 
   // Group articles by category
   const byCat: Record<string, typeof allArticles> = {};
-  for (const article of allArticles) {
+  for (const article of getArticlesForLocale(locale)) {
     if (!byCat[article.category]) byCat[article.category] = [];
     byCat[article.category].push(article);
   }

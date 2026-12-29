@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { mergedEnglishPosts } from "./src/lib/blog/mergedPosts";
 
 const nextConfig: NextConfig = {
   compress: true,
@@ -97,6 +98,11 @@ const nextConfig: NextConfig = {
       { source: "/nl/ons-team/dimitar-georgiev", destination: "/nl/ons-team", permanent: true },
       { source: "/meet-our-team", destination: "/team", permanent: true },
       { source: "/:locale(en|de|fr|es|it|nl)/meet-our-team", destination: "/:locale/team", permanent: true },
+      // English blog posts merged into their Academy lesson
+      ...Object.entries(mergedEnglishPosts).flatMap(([slug, destination]) => [
+        { source: `/blog/${slug}`, destination, permanent: true },
+        { source: `/en/blog/${slug}`, destination, permanent: true },
+      ]),
       // Blog article rename: ecommerce-seo-audit → how-to-make-ecommerce-seo-audit
       { source: "/blog/ecommerce-seo-audit", destination: "/blog/how-to-make-ecommerce-seo-audit", permanent: true },
       { source: "/de/ratgeber/ecommerce-seo-audit-leitfaden", destination: "/de/ratgeber/wie-ecommerce-seo-audit-machen", permanent: true },
