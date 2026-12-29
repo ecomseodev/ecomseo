@@ -172,7 +172,7 @@ export const imageOptimizationForProducts: AcademyTopic = {
       },
     },
     fr: {
-      badge: "[SEO on-page](/blog/on-page-seo-for-ecommerce)",
+      badge: "SEO on-page",
       heading: "Optimisation des Images pour les Produits",
       intro: "Les images de produits sont le pont entre la navigation et l'achat en e-commerce. Elles representent egalement l'une des plus grandes opportunites SEO inexploitees pour la plupart des boutiques en ligne. Google Images genere 10 a 25 % du trafic organique pour les catégories de produits visuellement orientees comme la mode, la decoration interieure et l'electronique. Au-dela du trafic de recherche d'images, les images mal optimisees sont la cause numero un des temps de chargement lents, ce qui nuit directement aux classements et aux taux de conversion. Une stratégie complete d'optimisation des images aborde les formats de fichiers, la compression, le texte alternatif, le nommage des fichiers, le chargement differe et le dimensionnement adaptatif. Traiter les images est un élément clé de l'[optimisation de la vitesse du site](/academy/site-speed-optimization).",
       readTime: "9 min de lecture",
