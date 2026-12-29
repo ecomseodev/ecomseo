@@ -95,7 +95,7 @@ export const keywordResearchData: Record<Locale, ServicePageProps> = {
             number: "01",
             title: "Start With Your Best-Selling Products, Not Search Volume",
             body: "Most keyword research starts with a tool. Ours starts with your P&L. Identify your highest-margin products and categories first, then find the keywords buyers use to find them. A 500-volume keyword that converts at 5% is worth more than a 10,000-volume keyword that converts at 0.1%.",
-            href: "/academy/keyword-research-for-ecommerce",
+            href: "/blog/ecommerce-seo-keywords",
             hrefLabel: "Keyword research guide",
           },
           {
@@ -211,7 +211,7 @@ export const keywordResearchData: Record<Locale, ServicePageProps> = {
         { question: "Do you also implement the keyword strategy?", answer: "Yes. We can handle end-to-end implementation including [on-page optimization](/blog/on-page-seo-for-ecommerce), [professional content writing](/content-writing), and technical SEO. Or we can hand off the strategy to your internal team with detailed implementation guides." },
         { question: "How do you handle keyword cannibalization?", answer: "We audit your existing content for cannibalization issues as part of every engagement. When multiple pages compete for the same keyword, we consolidate, redirect, or differentiate them to maximize ranking potential." },
         { question: "What tools and data sources do you use?", answer: "We use a combination of Ahrefs, SEMrush, Google Search Console, DataForSEO, and proprietary tools. But tools are just inputs - the strategy comes from our ecommerce expertise and revenue-first methodology. Paired with our [link building services](/link-building), keyword research becomes a full growth engine." },
-        { question: "How do you factor in AI Overviews and LLM-powered search?", answer: "We identify keywords where AI Overviews appear, analyze which sources get cited, and optimize your content structure for both traditional rankings and AI-powered search results. Dive deeper in our [keyword research for ecommerce academy module](/academy/keyword-research-for-ecommerce)." },
+        { question: "How do you factor in AI Overviews and LLM-powered search?", answer: "We identify keywords where AI Overviews appear, analyze which sources get cited, and optimize your content structure for both traditional rankings and AI-powered search results." },
       ],
       miniCta: {
         heading: "Ready to Find the Keywords That Actually Drive Revenue?",

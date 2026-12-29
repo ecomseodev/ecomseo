@@ -86,7 +86,7 @@ export const shopifySeoData: Record<Locale, ServicePageProps> = {
             title: "Keyword Research & Strategy",
             description:
               "We identify the keywords your customers actually use at every stage of the buying journey and map them to specific pages on your store. Full keyword universe mapping with [buyer intent classification](/academy/buyer-intent-vs-search-volume).",
-            href: "/academy/keyword-research-for-ecommerce",
+            href: "/blog/ecommerce-seo-keywords",
           },
           {
             title: "On-Page Optimization",
@@ -406,7 +406,7 @@ export const shopifySeoData: Record<Locale, ServicePageProps> = {
           question:
             "What if I'm migrating to Shopify from another platform?",
           answer:
-            "Platform migrations are one of the highest-risk SEO events for any ecommerce store. A poorly planned migration can wipe out years of organic equity overnight. We handle migration SEO as a specialized project: full URL mapping, 301 redirect planning, structured data migration, and post-launch monitoring. We've managed migrations from WooCommerce, Magento, BigCommerce, and custom platforms to Shopify. Learn about [platform migration SEO](/academy/platform-migration-seo).",
+            "Platform migrations are one of the highest-risk SEO events for any ecommerce store. A poorly planned migration can wipe out years of organic equity overnight. We handle migration SEO as a specialized project: full URL mapping, 301 redirect planning, structured data migration, and post-launch monitoring. We've managed migrations from WooCommerce, Magento, BigCommerce, and custom platforms to Shopify. Learn about [platform migration SEO](/blog/ecommerce-seo-migration).",
         },
       ],
       miniCta: {

@@ -62,7 +62,7 @@ export const academyT: Record<Locale, AcademyTranslation> = {
         description: "Most keyword guides tell you to chase high-volume terms. That's backwards for ecommerce. You need keywords with purchase intent, the ones people type when they're ready to buy. We show you how to find them and where to use them.",
         difficulty: "beginner",
         topics: [
-          { label: "Keyword Research for Ecommerce", href: "/academy/keyword-research-for-ecommerce" },
+          { label: "Keyword Research for Ecommerce", href: "/blog/ecommerce-seo-keywords" },
           { label: "Buyer Intent vs. Search Volume", href: "/academy/buyer-intent-vs-search-volume" },
           { label: "Product vs. Category Keywords", href: "/academy/product-vs-category-keywords" },
           { label: "Long-Tail Keywords for Products", href: "/academy/long-tail-keywords-for-products" },
@@ -145,11 +145,11 @@ export const academyT: Record<Locale, AcademyTranslation> = {
         description: "Every ecommerce platform has its quirks. Shopify handles URLs differently than WooCommerce. Magento can do things BigCommerce can't. We break down what each platform does well, what it gets wrong, and the workarounds you need.",
         difficulty: "all",
         topics: [
-          { label: "Shopify SEO Guide", href: "/academy/shopify-seo-guide" },
+          { label: "Shopify SEO Guide", href: "/blog/shopify-ecommerce-seo" },
           { label: "WooCommerce SEO Guide", href: "/academy/woocommerce-seo-guide" },
-          { label: "Magento SEO Guide", href: "/academy/magento-seo-guide" },
+          { label: "Magento SEO Guide", href: "/blog/magento-ecommerce-seo" },
           { label: "BigCommerce SEO Guide", href: "/academy/bigcommerce-seo-guide" },
-          { label: "Platform Migration SEO", href: "/academy/platform-migration-seo" },
+          { label: "Platform Migration SEO", href: "/blog/ecommerce-seo-migration" },
         ],
       },
       {

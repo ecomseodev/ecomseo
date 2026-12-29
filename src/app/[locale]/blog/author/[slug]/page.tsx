@@ -3,7 +3,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { BASE_URL, ogLocaleMap, publicLocalizedUrl } from "@/lib/i18n/config";
 import { generateAlternates } from "@/lib/i18n/metadata";
 import { blogTranslations } from "@/lib/i18n/translations/blog";
-import { allAuthorSlugs, getArticlesByAuthor } from "@/lib/blog/articles";
+import { allAuthorSlugs, getArticlesByAuthor, getReadingTime } from "@/lib/blog/articles";
 import { breadcrumbJsonLd, personJsonLd } from "@/lib/jsonLd";
 import Navigation from "@/components/sections/Navigation";
 import CTA from "@/components/sections/CTA";
@@ -212,7 +212,7 @@ export default async function AuthorPage({
                       {ac.description}
                     </p>
                     <div className="flex items-center justify-between text-xs text-body/60 pt-4 border-t border-border">
-                      <span>{article.readingTime} {t.minRead}</span>
+                      <span>{getReadingTime(article, locale)} {t.minRead}</span>
                       <span className="text-accent group-hover:underline">
                         {t.readMore} &rarr;
                       </span>

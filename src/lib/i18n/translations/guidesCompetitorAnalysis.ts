@@ -196,7 +196,7 @@ export const guidesCompetitorAnalysisT: Record<
     ],
     nav: {
       prev: {
-        href: "/academy/keyword-research-for-ecommerce",
+        href: "/blog/ecommerce-seo-keywords",
         category: "Research & Ideation",
         title: "Keyword Research",
       },

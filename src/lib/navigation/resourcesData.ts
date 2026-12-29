@@ -1,5 +1,6 @@
 import { allArticles, getArticlesForLocale } from "@/lib/blog/articles";
 import { allTopics } from "@/lib/academy";
+import { isMergedLesson, mergedEnglishLessons } from "@/lib/blog/mergedPosts";
 import { blogTranslations } from "@/lib/i18n/translations/blog";
 import { seoToolsHubT } from "@/lib/i18n/translations/seoTools";
 import type { Locale } from "@/lib/i18n/config";
@@ -210,7 +211,8 @@ function buildAcademyGroups(locale: Locale): ResourceGroup[] {
 
     const allItems: ResourceLink[] = topics.map((topic) => ({
       label: topic.content[locale]?.heading || topic.content.en.heading,
-      href: `/academy/${topic.slug}`,
+      // Lessons merged into a blog post stay in the menu and link to the post.
+      href: isMergedLesson(topic.slug, locale) ? mergedEnglishLessons[topic.slug] : `/academy/${topic.slug}`,
     }));
     groups.push({
       label: clusterNames[cluster],

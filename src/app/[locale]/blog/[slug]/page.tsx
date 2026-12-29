@@ -1,10 +1,10 @@
-import { blogCanonicalOverrides } from "@/lib/blog/canonicalOverrides";
+import { getBlogCanonicalOverride } from "@/lib/blog/canonicalOverrides";
 import type { Metadata } from "next";
 import type { Locale } from "@/lib/i18n/config";
 import { BASE_URL, publicLocalizedUrl } from "@/lib/i18n/config";
 import { generateAlternates } from "@/lib/i18n/metadata";
 import { blogTranslations } from "@/lib/i18n/translations/blog";
-import { allArticles, getArticleBySlug, getRelatedArticles } from "@/lib/blog/articles";
+import { allArticles, getArticleBySlug, getModifiedDate, getReadingTime, getRelatedArticles } from "@/lib/blog/articles";
 import { breadcrumbJsonLd, articleJsonLd as articleJsonLdFn } from "@/lib/jsonLd";
 import JsonLd from "@/components/JsonLd";
 import Navigation from "@/components/sections/Navigation";
@@ -36,7 +36,7 @@ export async function generateMetadata({
   const c = article.content[locale] || article.content.en;
 
   // If this blog post cannibalizes an academy page, set canonical to academy
-  const canonicalOverride = blogCanonicalOverrides[slug];
+  const canonicalOverride = getBlogCanonicalOverride(slug, locale);
   const alternates = canonicalOverride
     ? {
         ...generateAlternates(`/blog/${slug}`, locale),
@@ -109,7 +109,7 @@ export default async function BlogPostPage({
     description: c.description,
     path: `/blog/${slug}`,
     datePublished: article.publishDate,
-    dateModified: article.publishDate,
+    dateModified: getModifiedDate(article, locale),
     authorName: article.author,
     authorUrl: publicLocalizedUrl(locale, `/blog/author/${article.authorSlug}`),
     image: `${BASE_URL}/images/brand/og-image.png`,
@@ -152,7 +152,7 @@ export default async function BlogPostPage({
                   </LocaleLink>
                 </span>
                 <span className="w-1 h-1 rounded-full bg-body/30" />
-                <span>{article.readingTime} {t.minRead}</span>
+                <span>{getReadingTime(article, locale)} {t.minRead}</span>
                 <span className="w-1 h-1 rounded-full bg-body/30" />
                 <time dateTime={article.publishDate}>
                   {new Date(article.publishDate).toLocaleDateString(locale, {
@@ -248,7 +248,7 @@ export default async function BlogPostPage({
                         {rc.description}
                       </p>
                       <span className="text-xs text-body/60 mt-3">
-                        {rel.readingTime} {t.minRead}
+                        {getReadingTime(rel, locale)} {t.minRead}
                       </span>
                     </LocaleLink>
                   );

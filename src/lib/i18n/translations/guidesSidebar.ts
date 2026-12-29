@@ -24,7 +24,7 @@ export const guidesSidebarT: Record<Locale, SideNavSection[]> = {
     {
       category: "Research & Ideation",
       items: [
-        { label: "Keyword Research", href: "/academy/keyword-research-for-ecommerce" },
+        { label: "Keyword Research", href: "/blog/ecommerce-seo-keywords" },
         { label: "Competitor Analysis", href: "/guides/competitor-analysis" },
         { label: "Technical Analysis", href: "/guides/technical-analysis" },
         { label: "On-Page Audit", href: "/guides/on-page-audit" },

@@ -116,7 +116,7 @@ export const shopifyAuditGuides: Record<string, ShopifyAuditGuide | undefined> =
       ["Unused apps are gone", "This tool, App script sources", "You recognise every domain"],
       ["Images have alt text and a size", "This tool, Images", "Few or no warnings"],
     ],
-    checklistOutro: "For background on each topic, read our [Shopify SEO guide](/academy/shopify-seo-guide).",
+    checklistOutro: "For background on each topic, read our [Shopify SEO guide](/blog/shopify-ecommerce-seo).",
     limitTitle: "When do you need a manual Shopify audit?",
     limitBody: [
       "This tool looks at one page at a time. It cannot see your rankings, your sales or which collections compete with each other. It also reads the code before scripts run, so content that an app adds later may be missing from the report.",

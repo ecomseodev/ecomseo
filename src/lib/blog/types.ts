@@ -18,6 +18,8 @@ export type BlogArticle = {
   category: string;
   publishDate: string;
   readingTime: number;
+  /** Set when only one language was rewritten later. */
+  revised?: Partial<Record<Locale, { date: string; readingTime: number }>>;
   author: string;
   authorRole: string;
   authorSlug: string;

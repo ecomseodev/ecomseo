@@ -94,11 +94,11 @@ export const navigationTranslations: Record<Locale, {
     ],
     resourceAcademy: [
       { label: "How Google Finds Online Stores", desc: "Crawling and indexing explained", href: "/academy/how-google-finds-online-stores", icon: "fundamentals" },
-      { label: "Keyword Research for Ecommerce", desc: "Buyer intent mapping, long-tail strategy", href: "/academy/keyword-research-for-ecommerce", icon: "keyword" },
+      { label: "Keyword Research for Ecommerce", desc: "Buyer intent mapping, long-tail strategy", href: "/blog/ecommerce-seo-keywords", icon: "keyword" },
       { label: "Crawl Budget Management", desc: "Fix crawl waste on large catalogs", href: "/academy/crawl-budget-management", icon: "technical" },
       { label: "Category Page SEO", desc: "Optimize the pages that drive most revenue", href: "/academy/category-page-seo", icon: "onpage" },
       { label: "Backlink Fundamentals", desc: "How to earn links that move rankings", href: "/academy/backlink-fundamentals-for-ecommerce", icon: "link" },
-      { label: "Shopify SEO Guide", desc: "Complete playbook for Shopify stores", href: "/academy/shopify-seo-guide", icon: "platform" },
+      { label: "Shopify SEO Guide", desc: "Complete playbook for Shopify stores", href: "/blog/shopify-ecommerce-seo", icon: "platform" },
     ],
     resourceBlog: [
       { label: "Ecommerce SEO: Complete Guide", desc: "The full ranking playbook for online stores", href: "/blog/ecommerce-seo", icon: "strategy" },

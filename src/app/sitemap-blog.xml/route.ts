@@ -3,8 +3,8 @@ import {
   wrapUrlset,
   sitemapResponse,
 } from "@/lib/sitemap/helpers";
-import { allArticles } from "@/lib/blog/articles";
-import { blogCanonicalOverrides } from "@/lib/blog/canonicalOverrides";
+import { allArticles, getModifiedDate } from "@/lib/blog/articles";
+import { getBlogCanonicalOverride } from "@/lib/blog/canonicalOverrides";
 import { isMergedPost } from "@/lib/blog/mergedPosts";
 import { locales, publicLocalizedUrl } from "@/lib/i18n/config";
 
@@ -28,16 +28,15 @@ export async function GET() {
     });
   }
 
-  // Individual blog articles — use their real publishDate
+  // Individual blog articles — use their real publish or revision date
   for (const article of allArticles) {
-    // Posts canonicalised to another page are not listed.
-    if (blogCanonicalOverrides[article.slug]) continue;
-    const lastmod = `${article.publishDate}T00:00:00.000Z`;
     for (const locale of locales) {
       if (isMergedPost(article.slug, locale)) continue;
+      // Posts canonicalised to another page are not listed.
+      if (getBlogCanonicalOverride(article.slug, locale)) continue;
       entries.push({
         loc: publicLocalizedUrl(locale, `/blog/${article.slug}`),
-        lastmod,
+        lastmod: `${getModifiedDate(article, locale)}T00:00:00.000Z`,
         changefreq: "monthly",
         priority: "0.7",
       });

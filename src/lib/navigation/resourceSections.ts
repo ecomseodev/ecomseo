@@ -41,7 +41,7 @@ const sectionLabels: Record<Locale, { tools: string; academy: string; blog: stri
     blog: "Blog",
     toolsCount: "23 free SEO tools",
     academyCount: "66 in-depth lessons",
-    blogCount: "27 practical articles",
+    blogCount: "26 practical articles",
     seeAllTools: "Browse all tools",
     seeAllLessons: "Browse all lessons",
     seeAllArticles: "Browse all articles",

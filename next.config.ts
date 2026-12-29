@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { mergedEnglishPosts } from "./src/lib/blog/mergedPosts";
+import { mergedEnglishLessons, mergedEnglishPosts } from "./src/lib/blog/mergedPosts";
 
 const nextConfig: NextConfig = {
   compress: true,
@@ -46,6 +46,16 @@ const nextConfig: NextConfig = {
         destination: "https://ecomseo.co/:path*",
         permanent: true,
       },
+      // English Academy lessons merged into a blog post. Listed before the /guides
+      // rules so old guide links also reach the post in one hop.
+      ...Object.entries(mergedEnglishLessons).flatMap(([slug, destination]) =>
+        [`/academy/${slug}`, `/guides/${slug}`].flatMap((source) => [
+          { source, destination, permanent: true },
+          { source: `/en${source}`, destination, permanent: true },
+        ])
+      ),
+      { source: "/guides/keyword-research", destination: mergedEnglishLessons["keyword-research-for-ecommerce"], permanent: true },
+      { source: "/en/guides/keyword-research", destination: mergedEnglishLessons["keyword-research-for-ecommerce"], permanent: true },
       // Guides → Academy redirects (guides merged into academy)
       { source: "/guides", destination: "/academy", permanent: true },
       { source: "/:locale(en|de|fr|es|it|nl)/guides", destination: "/:locale/academy", permanent: true },
@@ -53,7 +63,6 @@ const nextConfig: NextConfig = {
       { source: "/guides/fundamentals-2", destination: "/academy/ecommerce-ranking-factors", permanent: true },
       { source: "/guides/analytics-tracking", destination: "/academy/seo-analytics-with-ga4", permanent: true },
       { source: "/guides/beginner-to-hero", destination: "/academy/seo-learning-roadmap", permanent: true },
-      { source: "/guides/keyword-research", destination: "/academy/keyword-research-for-ecommerce", permanent: true },
       { source: "/guides/competitor-analysis", destination: "/academy/competitor-keyword-analysis", permanent: true },
       { source: "/guides/technical-analysis", destination: "/academy/site-architecture-for-ecommerce", permanent: true },
       { source: "/guides/on-page-audit", destination: "/academy/product-page-seo", permanent: true },

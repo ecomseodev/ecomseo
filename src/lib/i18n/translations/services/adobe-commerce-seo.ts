@@ -272,7 +272,7 @@ export const adobeCommerceSeoData: Record<Locale, ServicePageProps> = {
           question:
             "Can you help with Magento 1 to Adobe Commerce 2 migration?",
           answer:
-            "Absolutely. We create comprehensive redirect maps, preserve URL equity, and monitor traffic during the migration to minimize organic traffic loss. Our [Magento SEO guide](/academy/magento-seo-guide) covers what to watch for during a migration.",
+            "Absolutely. We create comprehensive redirect maps, preserve URL equity, and monitor traffic during the migration to minimize organic traffic loss. Our [ecommerce SEO migration](/blog/ecommerce-seo-migration) guide covers what to watch for.",
         },
         {
           question: "How long does an Adobe Commerce SEO audit take?",

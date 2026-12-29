@@ -138,7 +138,7 @@ export const contentWritingData: Record<Locale, ServicePageProps> = {
             number: "01",
             title: "Write for Search Intent, Not Just Keywords",
             body: "Every piece of content should match the searcher\u2019s intent. A product page should convert, a buying guide should compare, and a blog post should educate. Matching intent is the single biggest factor in whether Google ranks your content.",
-            href: "/academy/keyword-research-for-ecommerce",
+            href: "/blog/ecommerce-seo-keywords",
             hrefLabel: "Keyword research guide",
           },
           {

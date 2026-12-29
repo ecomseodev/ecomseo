@@ -22,7 +22,7 @@ export const academySidebarT: Record<Locale, SidebarCategory[]> = {
     {
       category: "Finding Keywords That Drive Revenue",
       items: [
-        { label: "Keyword Research for Ecommerce", href: "/academy/keyword-research-for-ecommerce" },
+        { label: "Keyword Research for Ecommerce", href: "/blog/ecommerce-seo-keywords" },
         { label: "Buyer Intent vs. Search Volume", href: "/academy/buyer-intent-vs-search-volume" },
         { label: "Product vs. Category Keywords", href: "/academy/product-vs-category-keywords" },
         { label: "Long-Tail Keywords for Products", href: "/academy/long-tail-keywords-for-products" },
@@ -93,11 +93,11 @@ export const academySidebarT: Record<Locale, SidebarCategory[]> = {
     {
       category: "SEO by Platform",
       items: [
-        { label: "Shopify SEO Guide", href: "/academy/shopify-seo-guide" },
+        { label: "Shopify SEO Guide", href: "/blog/shopify-ecommerce-seo" },
         { label: "WooCommerce SEO Guide", href: "/academy/woocommerce-seo-guide" },
-        { label: "Adobe Commerce (Magento) SEO Guide", href: "/academy/magento-seo-guide" },
+        { label: "Adobe Commerce (Magento) SEO Guide", href: "/blog/magento-ecommerce-seo" },
         { label: "BigCommerce SEO Guide", href: "/academy/bigcommerce-seo-guide" },
-        { label: "Platform Migration SEO", href: "/academy/platform-migration-seo" },
+        { label: "Platform Migration SEO", href: "/blog/ecommerce-seo-migration" },
       ],
     },
     {

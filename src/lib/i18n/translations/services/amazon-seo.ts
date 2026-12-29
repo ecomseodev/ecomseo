@@ -308,7 +308,7 @@ export const amazonSeoData: Record<Locale, ServicePageProps> = {
         {
           question: "How long until we see results on Amazon?",
           answer:
-            "The first 30 days cover the audit, baseline, approved listing edits and tracking. Days 31-60 are about publishing and early data, and by days 61-90 attribution has matured enough to decide which themes deserve more investment. Our [keyword research for ecommerce](/academy/keyword-research-for-ecommerce) guide explains the research behind it.",
+            "The first 30 days cover the audit, baseline, approved listing edits and tracking. Days 31-60 are about publishing and early data, and by days 61-90 attribution has matured enough to decide which themes deserve more investment.",
         },
         {
           question: "How do you prove the campaign made money?",

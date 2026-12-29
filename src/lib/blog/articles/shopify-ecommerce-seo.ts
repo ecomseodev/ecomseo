@@ -5,6 +5,7 @@ export const shopifyEcommerceSeo: BlogArticle = {
   category: "platforms",
   publishDate: "2026-02-25",
   readingTime: 12,
+  revised: { en: { date: "2026-12-29", readingTime: 15 } },
   author: "Fabian van Til",
   authorRole: "CEO at EcomSEO",
   authorSlug: "fabian-van-til",
@@ -26,7 +27,7 @@ export const shopifyEcommerceSeo: BlogArticle = {
             "Shopify makes it easy to launch an online store. The platform handles hosting, SSL certificates, mobile responsiveness, and basic site structure out of the box. For many store owners, that is a huge advantage. You can focus on selling rather than managing infrastructure.",
             "But Shopify also makes SEO decisions for you that you cannot undo. The URL structure is rigid. Product URLs always include '/products/' and collection URLs always include '/collections/.' You cannot change this. Blog URLs include '/blogs/news/' by default. You cannot remove the '/news/' segment without creating a separate blog handle. These constraints frustrate SEO professionals who are used to full URL control on platforms like Magento or WooCommerce.",
             "Despite these limitations, plenty of Shopify stores rank well and drive significant organic traffic. The platform's technical foundation is solid: fast servers, clean HTML output, automatic sitemap generation, and built-in SSL. The stores that struggle with SEO on Shopify usually have fixable problems at the content and optimization level, not fundamental platform issues. For a full breakdown of the technical issues to watch for, see our guide to [technical SEO for ecommerce](/blog/technical-seo-for-ecommerce).",
-            "We work with Shopify stores across many industries and store sizes. If you want professional help, learn about our [Shopify SEO services](/shopify-seo). This guide covers the Shopify-specific SEO problems we encounter, the workarounds that work, and the apps and tactics that make the biggest difference. For a structured learning path, our [Shopify SEO guide](/academy/shopify-seo-guide) walks through the platform step by step.",
+            "We work with Shopify stores across many industries and store sizes. If you want professional help, learn about our [Shopify SEO services](/shopify-seo). This guide covers the Shopify-specific SEO problems we encounter, the workarounds that work, and the apps and tactics that make the biggest difference.",
           ],
         },
         {
@@ -47,10 +48,20 @@ export const shopifyEcommerceSeo: BlogArticle = {
           body: [
             "The Shopify App Store has hundreds of SEO apps. Most promise the world and deliver very little. After testing dozens of them, here are the ones we install on client stores.",
             "JSON-LD for SEO by Ilana Davis generates proper structured data markup for products, collections, blog posts, and organization info. Shopify's default structured data is incomplete, often missing aggregate review ratings, brand information, and proper availability markup. This app fills those gaps and keeps the markup updated as your product data changes. At around 10 dollars per month, it is the highest-ROI SEO app we recommend. If you prefer to generate your own schema markup, our [schema generator tool](/tools/schema-generator) lets you build valid JSON-LD without any coding.",
-            "Yoast SEO for Shopify (formerly Plug in SEO) provides real-time content analysis, handles meta tag templates, and manages redirects. The redirect management alone justifies the cost because Shopify's built-in redirect tool is basic and lacks bulk import or export capabilities. For stores with hundreds of redirects from a migration, this saves hours of manual work.",
+            "Yoast SEO for Shopify provides content analysis while you write and handles meta tag templates. You do not need an app for redirects alone: Shopify imports and exports them as a CSV file under Content > Menus > URL redirects. A standard store can hold up to 100,000 redirects.",
             "TinyIMG or Crush.pics for image optimization. Shopify does not compress images aggressively enough. These apps automatically optimize new uploads and can bulk-process existing images. One client reduced their total image payload by 52% after running TinyIMG on their 3,000-product catalog. The Lighthouse performance score improved by 18 points.",
-            "We avoid apps that claim to do 'automatic SEO' or 'one-click optimization.' SEO requires human decisions about keyword targeting, content structure, and link strategy. No app can automate those decisions intelligently. Apps should handle technical tasks (structured data, image compression, redirect management) while humans handle strategy.",
+            "We avoid apps that claim to do 'automatic SEO' or 'one-click optimization.' SEO requires human decisions about keyword targeting, content structure, and link strategy. No app can automate those decisions intelligently. Apps should handle technical tasks (structured data, image compression) while humans handle strategy.",
           ],
+        },
+        {
+          heading: "Controlling titles, headings, and schema in Liquid",
+          body: [
+            "You can fix many Shopify SEO problems in the theme itself, without another app. Shopify themes are written in Liquid, and the files in the layout, templates, and sections folders decide how titles, headings, and structured data are output. Work on a duplicate of your live theme so you can test before publishing.",
+            "Title tags usually sit in theme.liquid. The page_title object outputs the title you set in the Shopify admin, and many themes add your store name after it. If your titles are being cut off in search results, check whether the theme is adding the store name to titles that already contain it. The page_description object does the same job for meta descriptions.",
+            "Check the headings next. Some themes wrap the store logo in an H1 on every page, which leaves the product or collection name competing with it or pushed down to an H2. Open the header section of your theme and make sure each template has one clear main heading that describes that page.",
+            "For structured data, look at what your theme already outputs before you add anything. View a product page in Google's Rich Results Test and check for price, availability, brand, and review data. If something is missing, a developer can add it to the product template, or you can use one of the apps above. Do not do both, because two sources often produce conflicting product data. Our lesson on [structured data for products](/academy/structured-data-for-products) lists the fields to include.",
+          ],
+          callout: { title: "One Source of Schema", text: "Decide whether your theme or an app outputs product schema, then switch the other one off. Two versions with different prices or stock levels make it harder for Google to trust either." },
         },
         {
           heading: "Theme speed optimization on Shopify",
@@ -75,7 +86,7 @@ export const shopifyEcommerceSeo: BlogArticle = {
             "Collection descriptions are where most Shopify stores fall short. The default behavior is to show a short description above the product grid (or no description at all). For SEO, you need 200-500 words of unique content on each collection page that naturally includes your target keywords and their variations.",
             "Where you place this content matters. Some themes only support a description above the product grid, which pushes products below the fold on mobile. A better approach is to place a short intro paragraph (2-3 sentences) above the grid and longer content below it. This gives users immediate access to products while providing search engines with keyword-rich content.",
             "Internal linking between collections builds topical authority. Link from parent collections to subcollections, from subcollections to related subcollections, and from collection descriptions to relevant blog content. We add a 'Related categories' section to collection page templates that displays links to 4-6 related collections.",
-            "Collection page pagination affects how Google discovers products. Shopify handles pagination with '/collections/handle?page=2' parameters. Make sure paginated pages have proper canonical tags pointing to themselves (not to page 1) and that the XML sitemap includes all paginated URLs. Google needs to crawl paginated pages to discover products that are not on page one of the collection.",
+            "Collection page pagination affects how Google discovers products. Shopify handles pagination with '/collections/handle?page=2' parameters. Make sure paginated pages have canonical tags pointing to themselves, not to page 1. Google advises against using the first page as the canonical for the whole series. Google needs to crawl paginated pages to discover products that are not on page one of the collection.",
           ],
         },
         {
@@ -85,16 +96,40 @@ export const shopifyEcommerceSeo: BlogArticle = {
             "Tag pages are a major source. When you tag products in a collection, Shopify creates URLs like '/collections/shoes/tag-name.' These tag pages show a filtered subset of the collection's products. If you have 20 tags on a collection, that is 20 additional pages with largely duplicate content and no unique meta descriptions or titles.",
             "The fix is to add noindex tags to collection tag pages. You can do this through your theme's Liquid templates by checking for the 'current_tags' variable and injecting a noindex meta tag when tags are active. This prevents Google from indexing thin, duplicate tag pages while keeping them usable for customers.",
             "Product variant URLs can cause duplication if your theme changes the URL when a customer selects a different variant. Some themes append '?variant=12345678' to the URL. If these variant URLs are not canonicalized to the base product URL, Google may index them separately. Check your theme's behavior and ensure canonical tags on variant URLs point to the base product URL.",
-            "Multi-currency and multi-language stores on Shopify Markets create separate URLs for each locale. A product at '/products/shoe' might also exist at '/en-gb/products/shoe' and '/de/products/shoe.' Shopify handles hreflang tags for Markets automatically, but verify they are implemented correctly using Google's hreflang testing tools. Misconfigured hreflang can cause the wrong language version to rank in the wrong country.",
+            "Multi-currency and multi-language stores on Shopify Markets create separate URLs for each locale. A product at '/products/shoe' might also exist at '/en-gb/products/shoe' and '/de/products/shoe.' Shopify adds hreflang tags for these versions automatically. The section on Shopify Markets below covers how to check them.",
             "Pagination combined with sorting can generate infinite URL variations. '/collections/shoes?page=2&sort_by=price-ascending' is technically a different URL from '/collections/shoes?page=2&sort_by=best-selling.' Use the canonical tag to point all sorted variations to the default sort order. Most Shopify themes handle this correctly, but custom theme work sometimes breaks it.",
+          ],
+        },
+        {
+          heading: "Shopify's sitemap and pages you want to hide",
+          body: [
+            "Shopify creates your sitemap at /sitemap.xml and updates it when you publish or remove products, collections, pages, and blog posts. You cannot edit the file by hand. Submit it once in Google Search Console and use the Page indexing report to see which submitted URLs are left out.",
+            "To keep a product out of search while it stays available by direct link, set its status to Unlisted. Shopify then adds a noindex tag and removes the product from the sitemap. For pages and blog posts, Shopify documents a metafield called seo.hidden that takes them out of the sitemap and search. Check the page source after you set it to confirm the noindex tag is there.",
+            "When you delete or rename a product, add a redirect to the closest equivalent. If there is no real equivalent, let the old URL return a 404. Sending every deleted product to the homepage does not help shoppers or Google.",
+          ],
+        },
+        {
+          heading: "Using the Shopify blog for informational searches",
+          body: [
+            "Shopify's built-in blog is basic. It has tags but no real categories, and it does not build a table of contents for you. It still has one big advantage: the posts live on the same domain as your products, so you can link straight from a guide to the collection it supports.",
+            "Use the blog for questions shoppers ask before they buy: sizing, comparisons, care instructions, and how to choose between two types of product. For each post, set a short URL handle, write your own meta description, and use descriptive H2 headings. Then link to the matching collection, and link from the collection back to the guide.",
+            "Some stores run WordPress in a subfolder through a reverse proxy to get a better editor. That works, but it adds a second system to host, secure, and keep fast. Unless you publish a lot, the built-in blog is the simpler choice.",
+          ],
+        },
+        {
+          heading: "International SEO with Shopify Markets",
+          body: [
+            "Shopify Markets lets one store serve several countries and languages. Shopify recommends subfolders such as /en-ca/ or /fr/ for most stores. It adds hreflang tags to each page automatically and creates a separate sitemap for each language.",
+            "Check the result yourself. Google Search Console no longer has a hreflang report, so use a crawler or our [hreflang validator](/tools/hreflang-validator). Each version should list itself and all the others. Also remove any hreflang code left in the theme from an older translation app, because duplicate tags can contradict Shopify's own.",
+            "Automatic translation is a starting point, not a finished page. Have a native speaker review your best-selling products and main collections first, including titles and meta descriptions. Check that the currency in your structured data matches the currency shown on the page. For the wider choice between domains, subdomains, and subfolders, read our lesson on [international ecommerce SEO](/academy/international-ecommerce-seo).",
           ],
         },
         {
           heading: "Shopify Plus advantages for SEO",
           body: [
             "Shopify Plus costs significantly more than standard Shopify plans. For SEO specifically, it offers a few capabilities that standard plans lack.",
-            "Custom checkout domains and checkout.liquid access (now being replaced by Checkout Extensibility) let you customize the checkout experience. From an SEO perspective, this matters less than you might think because checkout pages should not be indexed anyway. But it does matter for conversion optimization, which indirectly affects your SEO ROI.",
-            "Shopify Plus stores can use Shopify Scripts for custom logic that would otherwise require apps. Fewer apps means fewer frontend scripts means better page speed. If an app exists solely to run a pricing rule or discount logic, a Shopify Script can replace it without any frontend performance cost.",
+            "Plus gives you more control over the checkout through Checkout Extensibility. From an SEO perspective, this matters less than you might think because checkout pages should not be indexed anyway. But it does matter for conversion optimization, which indirectly affects your SEO ROI.",
+            "Shopify Scripts, once a common reason to choose Plus, stopped running on June 30, 2026. Shopify Functions replaced them for discount, shipping and payment rules. Functions run on Shopify's servers, so moving a pricing rule out of an app that loads code on your storefront can still remove a frontend script.",
             "Multi-store management through the organization admin lets Plus merchants run multiple stores from one account. For SEO, this is useful when you need separate stores for different countries or brands, each with its own domain, language, and product catalog. Managing hreflang and cross-linking between stores is easier when they share an admin backend.",
             "The Shopify Plus API has higher rate limits and access to additional endpoints. For stores with large catalogs (10,000+ products), this makes it easier to automate SEO tasks like bulk meta tag updates, automated redirect creation, and programmatic content generation for product descriptions.",
             "Is Shopify Plus worth it purely for SEO? Usually not. The SEO benefits are incremental. But if you are already considering Plus for other business reasons (B2B features, automation, multi-store), the SEO advantages are a nice bonus on top.",

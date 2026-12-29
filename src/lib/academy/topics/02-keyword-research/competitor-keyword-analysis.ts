@@ -9,7 +9,7 @@ export const competitorKeywordAnalysis: AcademyTopic = {
       badge: "Keyword Research",
       heading: "Competitor Keyword Analysis",
       intro:
-        "Your competitors have already done keyword research for you, they just don't know it. By analyzing which keywords drive traffic to competing stores, you can identify gaps in your own strategy and find proven opportunities that are already generating revenue in your market. This process builds on the fundamentals covered in [keyword research for ecommerce](/academy/keyword-research-for-ecommerce).",
+        "Your competitors have already done keyword research for you, they just don't know it. By analyzing which keywords drive traffic to competing stores, you can identify gaps in your own strategy and find proven opportunities that are already generating revenue in your market. This process builds on the fundamentals covered in [keyword research for ecommerce](/blog/ecommerce-seo-keywords).",
       readTime: "8 min read",
       sections: [
         {

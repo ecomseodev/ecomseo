@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { Locale } from "@/lib/i18n/config";
 import { buildPageMetadata } from "@/lib/i18n/metadata";
 import { blogTranslations } from "@/lib/i18n/translations/blog";
-import { getArticlesForLocale } from "@/lib/blog/articles";
+import { getArticlesForLocale, getReadingTime } from "@/lib/blog/articles";
 import { breadcrumbJsonLd } from "@/lib/jsonLd";
 import Navigation from "@/components/sections/Navigation";
 import CTA from "@/components/sections/CTA";
@@ -42,7 +42,7 @@ export default async function BlogPage({
       description: c.description,
       category: a.category,
       publishDate: a.publishDate,
-      readingTime: a.readingTime,
+      readingTime: getReadingTime(a, locale),
       author: a.author,
       authorSlug: a.authorSlug,
     };

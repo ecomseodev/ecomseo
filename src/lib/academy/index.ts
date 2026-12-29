@@ -1,3 +1,4 @@
+import { isMergedLesson } from "@/lib/blog/mergedPosts";
 import type { AcademyTopic } from "./types";
 
 // Cluster 1: How Search Actually Works
@@ -262,7 +263,9 @@ export function getAdjacentTopics(
   prev?: { href: string; title: string; category: string };
   next?: { href: string; title: string; category: string };
 } {
-  const idx = allTopics.findIndex((t) => t.slug === slug);
+  // Lessons merged into a blog post are skipped in that language.
+  const topics = allTopics.filter((t) => !isMergedLesson(t.slug, locale));
+  const idx = topics.findIndex((t) => t.slug === slug);
   if (idx === -1) return {};
 
   const clusterNames = clusterNamesByLocale[locale] ?? clusterNamesByLocale.en;
@@ -277,18 +280,18 @@ export function getAdjacentTopics(
   const prev =
     idx > 0
       ? {
-          href: `/academy/${allTopics[idx - 1].slug}`,
-          title: headingFor(allTopics[idx - 1]),
-          category: clusterNames[allTopics[idx - 1].cluster] || "",
+          href: `/academy/${topics[idx - 1].slug}`,
+          title: headingFor(topics[idx - 1]),
+          category: clusterNames[topics[idx - 1].cluster] || "",
         }
       : undefined;
 
   const next =
-    idx < allTopics.length - 1
+    idx < topics.length - 1
       ? {
-          href: `/academy/${allTopics[idx + 1].slug}`,
-          title: headingFor(allTopics[idx + 1]),
-          category: clusterNames[allTopics[idx + 1].cluster] || "",
+          href: `/academy/${topics[idx + 1].slug}`,
+          title: headingFor(topics[idx + 1]),
+          category: clusterNames[topics[idx + 1].cluster] || "",
         }
       : undefined;
 

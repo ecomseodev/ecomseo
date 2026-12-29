@@ -10,7 +10,8 @@ export const revalidate = 3600;
 
 /**
  * sitemap-academy.xml
- * Academy hub + all lesson pages.
+ * Academy hub + all lesson pages. addPages leaves out lessons that were merged
+ * into a blog post, so keep them in the list below: clusters are cut by position.
  */
 
 const academyPages = [
@@ -130,6 +131,7 @@ export async function GET() {
     "/academy/product-page-seo": "2026-12-29T00:00:00.000Z",
     "/academy/international-ecommerce-seo": "2026-12-29T00:00:00.000Z",
     "/academy/fashion-apparel-seo": "2026-12-29T00:00:00.000Z",
+    "/academy/homepage-seo-for-ecommerce": "2026-12-29T00:00:00.000Z",
   };
   for (const [path, lastmod] of Object.entries(updatedLessons)) {
     const entry = entries.find((e) => e.loc === publicLocalizedUrl("en", path));

@@ -7,7 +7,8 @@ import {
   publicLocalizedUrl,
 } from "./config";
 import { getDictionary } from "./getDictionary";
-import { isMergedPostPath } from "@/lib/blog/mergedPosts";
+import { isCanonicalisedPostPath } from "@/lib/blog/canonicalOverrides";
+import { isMergedPath } from "@/lib/blog/mergedPosts";
 import { isNoindexUrl } from "@/lib/seo/localeIndexPolicy";
 
 /**
@@ -27,15 +28,19 @@ export const canonicalOverrides: Record<string, string> = {
 export function generateAlternates(path: string, locale?: Locale) {
   const languages: Record<string, string> = {};
 
-  for (const { hreflang, locale: loc } of hreflangEntries) {
-    if (isMergedPostPath(path, loc)) continue;
+  // A post that defers to another page gets no alternates, and is not listed as one.
+  const entries = isCanonicalisedPostPath(path, locale || "en") ? [] : hreflangEntries;
+  for (const { hreflang, locale: loc } of entries) {
+    if (isMergedPath(path, loc) || isCanonicalisedPostPath(path, loc)) continue;
     const url = publicLocalizedUrl(loc, path);
     if (isNoindexUrl(url)) continue;
     languages[hreflang] = url;
   }
 
   // Check for canonical override (cannibalization fix)
-  const override = canonicalOverrides[path];
+  // An override whose target was merged away in this language no longer applies.
+  const target = canonicalOverrides[path];
+  const override = target && !isMergedPath(target, locale || "en") ? target : undefined;
   const canonical = override
     ? publicLocalizedUrl(locale || "en", override)
     : locale

@@ -205,7 +205,7 @@ export const guidesBeginnerToHeroT: Record<
         title: "Analytics & Tracking",
       },
       next: {
-        href: "/academy/keyword-research-for-ecommerce",
+        href: "/blog/ecommerce-seo-keywords",
         category: "Research & Ideation",
         title: "Keyword Research",
       },

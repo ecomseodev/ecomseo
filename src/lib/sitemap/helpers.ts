@@ -7,7 +7,8 @@ import {
   hreflangEntries,
 } from "@/lib/i18n/config";
 import { getEnglishSlug } from "@/lib/i18n/slugs";
-import { isMergedPostPath } from "@/lib/blog/mergedPosts";
+import { isCanonicalisedPostPath } from "@/lib/blog/canonicalOverrides";
+import { isMergedPath } from "@/lib/blog/mergedPosts";
 import { isNoindexUrl } from "@/lib/seo/localeIndexPolicy";
 
 /* ------------------------------------------------------------------ */
@@ -76,7 +77,7 @@ export function urlBlock(entry: UrlEntry): string {
   const englishPath = entry.noAlternates ? null : extractEnglishPath(entry.loc);
   if (englishPath) {
     for (const { hreflang, locale: loc } of hreflangEntries) {
-      if (isMergedPostPath(englishPath, loc)) continue;
+      if (isMergedPath(englishPath, loc) || isCanonicalisedPostPath(englishPath, loc)) continue;
       const altUrl = publicLocalizedUrl(loc, englishPath);
       if (isNoindexUrl(altUrl)) continue;
       block += `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(altUrl)}"/>\n`;
@@ -104,6 +105,7 @@ export function addPages(
 ) {
   for (const path of paths) {
     for (const locale of locales) {
+      if (isMergedPath(path, locale)) continue;
       entries.push({
         loc: publicLocalizedUrl(locale, path),
         lastmod: opts.lastmod,

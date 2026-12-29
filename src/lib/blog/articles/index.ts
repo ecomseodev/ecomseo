@@ -1,3 +1,4 @@
+import type { Locale } from "@/lib/i18n/config";
 import { isMergedPost } from "../mergedPosts";
 import type { BlogArticle } from "../types";
 
@@ -69,6 +70,14 @@ export const allArticles: BlogArticle[] = [
 /** Posts that exist in this language (merged English posts are left out). */
 export function getArticlesForLocale(locale: string): BlogArticle[] {
   return allArticles.filter((a) => !isMergedPost(a.slug, locale));
+}
+
+export function getReadingTime(article: BlogArticle, locale: string): number {
+  return article.revised?.[locale as Locale]?.readingTime ?? article.readingTime;
+}
+
+export function getModifiedDate(article: BlogArticle, locale: string): string {
+  return article.revised?.[locale as Locale]?.date ?? article.publishDate;
 }
 
 export function getArticleBySlug(slug: string): BlogArticle | undefined {

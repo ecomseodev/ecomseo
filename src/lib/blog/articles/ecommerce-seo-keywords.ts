@@ -5,6 +5,7 @@ export const ecommerceSeoKeywords: BlogArticle = {
   category: "strategy",
   publishDate: "2026-03-14",
   readingTime: 12,
+  revised: { en: { date: "2026-12-29", readingTime: 15 } },
   author: "Fabian van Til",
   authorRole: "CEO at EcomSEO",
   authorSlug: "fabian-van-til",
@@ -39,6 +40,15 @@ export const ecommerceSeoKeywords: BlogArticle = {
           ],
           image: { src: "/images/blog/keyword-intent-funnel.svg", alt: "Ecommerce keyword intent funnel showing informational, navigational, commercial, and transactional layers", caption: "The four intent layers of ecommerce keyword targeting" },
           callout: { title: "Intent Beats Volume", text: "Transactional keywords convert at 3-5x the rate of informational ones. A store shifting focus from informational to commercial and transactional terms saw 340% organic revenue growth in six months." },
+        },
+        {
+          heading: "Start with revenue, not search volume",
+          body: [
+            "A content site earns from attention, so volume matters most. A store earns from orders. Fifty visitors who buy are worth more than five thousand who leave, so begin with what already sells.",
+            "Open your analytics and sort landing pages by organic revenue. In most stores a small share of pages brings in most of the sales. List those pages first, then use Google Search Console to see which queries bring people to each one. Those queries, and close variations of them, are where your research should start.",
+            "Then look for gaps around that core. Which best sellers get almost no organic traffic? Which profitable categories have no page of their own? These questions lead to better targets than a blank keyword tool.",
+            "A new store has no sales data to work from. In that case, pick three to five direct competitors and export the keywords their product and category pages rank for. Leave their blog posts out for now. You want to know what they sell through search, not what they write about.",
+          ],
         },
         {
           heading: "Where to find ecommerce keywords that actually convert",
@@ -109,6 +119,25 @@ export const ecommerceSeoKeywords: BlogArticle = {
             "The method matters more than the tools. Start with your own data (Search Console, site search logs). Then expand with competitor analysis. Then fill gaps with tool-driven discovery. Validate everything against intent and search volume. Map it all to pages. This order prevents you from chasing vanity metrics instead of revenue-driving keywords. Our [intent matching tool](/tools/intent-matching-tool) helps classify keywords by buyer intent automatically. If you want hands-on help finding the right terms, explore our [professional keyword research](/keyword-research) service.",
           ],
           image: { src: "/images/blog/keyword-tool-stack.svg", alt: "Ecommerce keyword research tool stack showing primary and secondary tools with recommended method order", caption: "The method matters more than the tools -- follow this order to avoid chasing vanity metrics" },
+        },
+        {
+          heading: "How to score and prioritize your keywords",
+          body: [
+            "Once you have a list, you need an order. Estimate what each keyword could be worth: monthly searches x expected click-through rate x conversion rate x average order value. The result is a rough guide for ranking keywords against each other, not a sales forecast.",
+            "Here is an example with made-up numbers. Keyword A has 500 searches a month and converts at 5%. Keyword B has 10,000 searches and converts at 0.2%. With the same 10% click-through rate and an $80 order value, A is worth about $200 a month and B about $160. The keyword with one-twentieth of the volume is worth more.",
+            "Adjust that score with two more checks. First, your current position: a keyword where you already rank on page two usually needs less work than one where you do not rank at all. Second, whether you have a page for it. Improving an existing page is faster than building a new one.",
+            "Do not rule out a keyword on its difficulty score alone. Difficulty scores are estimates and each tool calculates them differently. Look at the actual results. If the first page shows small stores with thin category pages, you may have a better chance than the score suggests.",
+          ],
+          callout: { title: "Value Formula", text: "Searches x click-through rate x conversion rate x average order value = estimated monthly value. Use it to compare keywords, not to predict revenue." },
+        },
+        {
+          heading: "A two-week plan for your first keyword map",
+          body: [
+            "Keyword research can grow without end, so give the first round a deadline. Two weeks is enough for most small and mid-sized stores to get a working map.",
+            "Week one is for collecting. Export your Search Console queries, your site search terms, and your landing pages sorted by revenue. Add the keywords your main competitors rank for. Run your best-selling product names through Amazon's autocomplete to collect the sizes, colors, and uses people add.",
+            "Week two is for deciding. Remove duplicates, group keywords that mean the same thing, and give every group one page type: product, category, or guide. Mark the groups that have no page yet. Then score them and pick the 20 to 30 targets you will work on first.",
+            "You should finish with three things: a map of your main categories and products, a short list of pages to create, and a date for the next review. If two pages end up with the same keyword group, fix that before you write anything new. Our lesson on [keyword mapping for stores](/academy/keyword-mapping-for-stores) shows how to set up the sheet.",
+          ],
         },
         {
           heading: "Building your keyword strategy for the long term",

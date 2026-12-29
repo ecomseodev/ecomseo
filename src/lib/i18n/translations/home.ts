@@ -1075,7 +1075,7 @@ export const academyPreviewT: Record<Locale, {
         title: "Keyword Research",
         count: "7 lessons",
         description: "Find keywords that drive revenue, not just traffic. Buyer intent, long-tail targeting, and competitor analysis.",
-        href: "/academy/keyword-research-for-ecommerce",
+        href: "/blog/ecommerce-seo-keywords",
         topics: [
           { title: "Buyer Intent vs Search Volume", href: "/academy/buyer-intent-vs-search-volume" },
           { title: "Competitor Keyword Analysis", href: "/academy/competitor-keyword-analysis" },
@@ -1119,11 +1119,11 @@ export const academyPreviewT: Record<Locale, {
         title: "Platform Guides",
         count: "5 lessons",
         description: "Shopify, WooCommerce, Magento, BigCommerce. Platform-specific SEO tactics that actually matter.",
-        href: "/academy/shopify-seo-guide",
+        href: "/blog/shopify-ecommerce-seo",
         topics: [
-          { title: "Shopify SEO Guide", href: "/academy/shopify-seo-guide" },
+          { title: "Shopify SEO Guide", href: "/blog/shopify-ecommerce-seo" },
           { title: "WooCommerce SEO Guide", href: "/academy/woocommerce-seo-guide" },
-          { title: "Magento SEO Guide", href: "/academy/magento-seo-guide" },
+          { title: "Magento SEO Guide", href: "/blog/magento-ecommerce-seo" },
         ],
       },
     ],

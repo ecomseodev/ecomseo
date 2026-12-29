@@ -21,7 +21,7 @@ export const guidesFullNavT: Record<Locale, GuidesFullNav> = {
       {
         category: "Keyword and content strategy",
         items: [
-          { label: "Ecommerce keyword research", href: "/academy/keyword-research-for-ecommerce" },
+          { label: "Ecommerce keyword research", href: "/blog/ecommerce-seo-keywords" },
           { label: "Category page SEO", href: "/academy/category-page-seo" },
           { label: "Product page SEO", href: "/academy/product-page-seo" },
         ],

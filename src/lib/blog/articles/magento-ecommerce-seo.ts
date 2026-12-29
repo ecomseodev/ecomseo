@@ -5,6 +5,7 @@ export const magentoEcommerceSeo: BlogArticle = {
   category: "platforms",
   publishDate: "2026-03-01",
   readingTime: 11,
+  revised: { en: { date: "2026-12-29", readingTime: 14 } },
   author: "Fabian van Til",
   authorRole: "CEO at EcomSEO",
   authorSlug: "fabian-van-til",
@@ -26,7 +27,7 @@ export const magentoEcommerceSeo: BlogArticle = {
             "Magento (now Adobe Commerce) is one of the most flexible ecommerce platforms available. It powers stores doing millions in annual revenue and handles product catalogs with 100,000+ SKUs. But that flexibility comes with complexity, and from an SEO perspective, Magento out of the box is a mess.",
             "A default Magento 2 installation creates duplicate content, generates bloated URLs from layered navigation, loads slowly due to unoptimized assets, and mishandles canonical tags. We have audited dozens of Magento stores, and every single one had SEO issues that the store owner did not know existed.",
             "The good news is that Magento gives you the control to fix everything. Unlike hosted platforms that restrict what you can modify, Magento lets you change URL structures, edit robots.txt rules, customize canonical tag logic, and control indexation at a granular level. You just need to know what to change.",
-            "This guide covers the Magento-specific SEO problems we see most often and the exact fixes for each one. If you want professional help, explore our [Adobe Commerce SEO services](/adobe-commerce-seo). For a self-paced walkthrough, the [Magento SEO guide](/academy/magento-seo-guide) in our academy covers every step. Whether you are running Magento 2 Open Source or Adobe Commerce (the paid version), these issues and solutions apply to you.",
+            "This guide covers the Magento-specific SEO problems we see most often and the exact fixes for each one. If you want professional help, explore our [Adobe Commerce SEO services](/adobe-commerce-seo). Whether you are running Magento 2 Open Source or Adobe Commerce (the paid version), these issues and solutions apply to you.",
           ],
         },
         {
@@ -62,9 +63,9 @@ export const magentoEcommerceSeo: BlogArticle = {
             "Image optimization is the second priority. Product images on Magento stores are often uploaded as 3000x3000px originals with no compression. We implement WebP conversion, lazy loading, and responsive image sets through Magento extensions or CDN-level transformations. A typical store reduces image payload by 60-75% after optimization.",
             "JavaScript and CSS bundling in Magento 2 is notoriously problematic. The built-in bundling often makes things worse by creating massive bundle files. We disable Magento's native bundling and instead use custom build processes with tools like Webpack or, increasingly, move to a headless frontend (Hyvae or a custom PWA) that handles asset optimization independently.",
             "Hosting infrastructure matters more for Magento than for simpler platforms. A shared hosting plan will not cut it. At minimum, you need a VPS or dedicated server with SSD storage, PHP 8.1+, Redis for session and cache storage, Elasticsearch or OpenSearch for catalog search, and Varnish for full page caching. For stores doing over 10,000 monthly visits, we recommend managed Magento hosting providers who specialize in performance tuning.",
-            "We benchmark every Magento project against Core Web Vitals targets: LCP under 2.5 seconds, FID under 100ms, and CLS under 0.1. Meeting these thresholds on Magento is possible but requires deliberate optimization at every layer of the stack.",
+            "We benchmark every Magento project against Core Web Vitals targets: LCP under 2.5 seconds, INP under 200 milliseconds, and CLS under 0.1. Meeting these thresholds on Magento is possible but requires deliberate optimization at every layer of the stack.",
           ],
-          image: { src: "/images/blog/magento-seo-stack.svg", alt: "Magento performance stack showing hosting, cache, Varnish, CDN, and frontend layers with Core Web Vitals targets", caption: "A properly configured Magento stack with Varnish, Redis, and CDN drops load times from 4-6s to under 1s." },
+          image: { src: "/images/blog/magento-seo-stack-en.svg", alt: "Magento performance stack showing hosting, cache, Varnish, CDN, and frontend layers with Core Web Vitals targets", caption: "A properly configured Magento stack with Varnish, Redis, and CDN drops load times from 4-6s to under 1s." },
         },
         {
           heading: "Magento SEO extensions worth installing",
@@ -74,9 +75,37 @@ export const magentoEcommerceSeo: BlogArticle = {
             "Amasty SEO Toolkit is the main alternative. It covers similar ground with different approaches to canonical handling and duplicate content prevention. Both Mirasvit and Amasty are well-maintained and regularly updated for new Magento versions.",
             "For structured data specifically, we often use a dedicated extension rather than relying on the SEO suite modules. Magefan or Amasty's Product Schema extensions generate proper JSON-LD markup for products, including price, availability, reviews, and aggregate ratings. Getting structured data right drives rich snippets in search results, which noticeably improves click-through rates. You can verify and build your product markup with our [schema generator tool](/tools/schema-generator).",
             "Avoid installing multiple SEO extensions that overlap in functionality. Two extensions both trying to manage canonical tags will conflict and cause unpredictable results. Pick one primary SEO suite and supplement it with specialized extensions only where needed.",
-            "XML sitemap generation in Magento's default implementation is basic. It dumps all URLs into one file with no priority differentiation and no intelligent change frequency settings. An extension like Amasty XML Sitemap or Mirasvit SEO Suite lets you split sitemaps by type (products, categories, CMS pages), exclude specific URLs, and set priorities based on actual page importance.",
+            "XML sitemap generation in Magento's default implementation is basic. You can set priority and update frequency for each page type and limit the size of each file, but you get little control over which individual URLs are included. An extension like Amasty XML Sitemap or Mirasvit SEO Suite lets you split sitemaps by type (products, categories, CMS pages) and exclude specific URLs.",
           ],
           image: { src: "/images/blog/magento-extension-decision.svg", alt: "Magento SEO extension decision guide showing choice between Mirasvit and Amasty suites with supplementary extension options", caption: "Pick one primary SEO suite -- never install two extensions that manage the same feature." },
+        },
+        {
+          heading: "Structured data and rich results on Magento",
+          body: [
+            "Whichever extension you use, check what it actually outputs. Product markup should include the name, image, description, SKU, brand, price, currency, and availability. Add ratings only when real customer reviews are visible on that page. Our [structured data for products](/academy/structured-data-for-products) lesson explains each field.",
+            "Configurable products need extra care. If the page shows a price range or changes price when a shopper picks a size, make sure the markup matches what is on the page. A mismatch between the two can cost you the rich result.",
+            "Add BreadcrumbList markup as well, and make it follow the breadcrumb that visitors see. A Magento product can sit in several categories, so decide on one main path per product and use it in both places.",
+            "Test one product, one configurable product, and one category in Google's Rich Results Test after every extension or Magento update. If you have physical stores, add LocalBusiness markup with the address and opening hours to each store page.",
+          ],
+        },
+        {
+          heading: "Checking your sitemap against what Google indexes",
+          body: [
+            "The sitemap settings are under Stores > Configuration > Catalog > XML Sitemap. Google accepts up to 50,000 URLs or 50MB per sitemap file, so check that Magento's limits stay within that on a large catalog.",
+            "Then compare three lists: the URLs in your sitemap, the URLs a crawler finds by following links, and the URLs Google reports as indexed in Search Console. The differences tell you where to look.",
+            "A URL in the sitemap that the crawler cannot find is an orphan, often a product that is not assigned to any category. A URL the crawler finds that is missing from the sitemap may be disabled there or blocked by an extension. A submitted URL that Google leaves out often has a noindex tag, a canonical pointing somewhere else, or content that is almost the same as another page.",
+            "Repeat this after large catalog imports and after Magento updates. Both can change visibility or canonical settings without anyone noticing.",
+          ],
+        },
+        {
+          heading: "Configurable products, internal search, and out-of-stock pages",
+          body: [
+            "A configurable product in Magento is built from simple products, one per size and color. If those simple products are visible on their own, a t-shirt in three sizes and four colors can add twelve near-identical pages. Set the visibility of these simple products to Not Visible Individually, unless a variant has its own search demand and its own content.",
+            "Magento's internal search creates a URL for every search, starting with /catalogsearch/result/. Google does not need these pages. Choose one method for keeping them out. If they are already indexed, add a noindex tag and leave them crawlable until they drop out, because Google cannot see a noindex tag on a page that robots.txt blocks. If they are not indexed and only waste crawling, block /catalogsearch/ in robots.txt.",
+            "Keep temporarily out-of-stock products live, say clearly that they are unavailable, and show alternatives. When a product is gone for good, redirect it only if there is a close replacement. Otherwise return a 404 or 410.",
+            "Finally, test your theme on real phones. Google uses the mobile version of a page for indexing, and heavy customization can hide content or slow down a layout that worked well in the default theme.",
+          ],
+          callout: { title: "Noindex or Robots.txt", text: "Do not use both on the same URL. If robots.txt blocks a page, Google cannot read its noindex tag, and the page can stay in the index." },
         },
         {
           heading: "Magento vs headless architecture for SEO",
