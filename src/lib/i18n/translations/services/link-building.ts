@@ -280,6 +280,11 @@ export const linkBuildingData: Record<Locale, ServicePageProps> = {
             "Every placement is manually reviewed for relevance, organic traffic, domain authority, and editorial quality. We never use PBNs, link farms, or automated outreach. Your brand reputation is as important to us as your rankings.",
         },
         {
+          question: "How do I check where my link building budget went?",
+          answer:
+            "Ask for one row per placement showing the publisher, target page, agreed cost and status. Before approving a proposal, check whether the destination helps the reader. A bike sizing article, for example, could point to your size guide. Once published, open the article and follow the link to verify it. Track agency fees separately. Say you have $1,200 for placements after fees. If $700 covers verified live links and $300 is committed to pending work, you have $200 left to allocate. Keep unapproved proposals out of both totals.",
+        },
+        {
           question: "Can link building work for ecommerce specifically?",
           answer:
             "Absolutely. Ecommerce link building requires a different approach than SaaS or local business. We build links to category pages, product pages, and supporting content that directly impacts commercial rankings and revenue. Explore our [backlink fundamentals for ecommerce](/academy/backlink-fundamentals-for-ecommerce) to learn how we approach it.",
