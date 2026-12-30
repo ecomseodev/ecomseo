@@ -35,6 +35,14 @@ export function organizationJsonLd() {
       "Profit-focused ecommerce SEO agency. We help ecommerce brands scale organic revenue with data-driven SEO strategies.",
     foundingDate: "2023",
     email: "info@ecomseo.co",
+    /* Same address as the footer and the contact page. */
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Industrieweg 13",
+      postalCode: "7102 DX",
+      addressLocality: "Winterswijk",
+      addressCountry: "NL",
+    },
     sameAs: [
       "https://nl.linkedin.com/company/ecommerceseo",
       "https://x.com/fabianecomseo",
