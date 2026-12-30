@@ -326,7 +326,7 @@
   },
   "/tools/schema-validator": {
     "title": "Gratis Schema Markup Validator | EcomSEO",
-    "description": "Valideer gestructureerde data op elke pagina. Controleer JSON-LD en Microdata op fouten en Schema.org-naleving. Gratis SEO-tool.",
+    "description": "Valideer gestructureerde data op elke pagina. Controleer JSON-LD en Microdata op fouten en ontbrekende velden volgens de regels van Google. Gratis SEO-tool.",
     "ogTitle": "Gratis Schema Markup Validator | EcomSEO"
   },
   "/tools/redirect-checker": {

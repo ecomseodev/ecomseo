@@ -870,7 +870,7 @@ export const freeToolsT: Record<Locale, {
       { title: "SERP Simulator", description: "Preview how your title tags and meta descriptions look in Google search results before publishing.", href: "/tools/serp-simulator" },
       { title: "Schema Generator", description: "Generate JSON-LD structured data for products, organizations, FAQs, and breadcrumbs.", href: "/tools/schema-generator" },
       { title: "Core Web Vitals", description: "Check LCP, CLS, and FID scores for any URL. Compare against Google's thresholds.", href: "/tools/core-web-vitals" },
-      { title: "Internal Link Analyzer", description: "Map your site's internal linking structure. Find orphan pages and link equity bottlenecks.", href: "/tools/internal-link-analyzer" },
+      { title: "Internal Link Checker", description: "Crawl your site's internal links. Find broken links, redirects and orphan pages.", href: "/tools/internal-link-analyzer" },
       { title: "Heading Checker", description: "Validate H1-H6 hierarchy on any page. Catch missing H1s and broken heading structures.", href: "/tools/heading-checker" },
       { title: "Robots.txt Analyzer", description: "Check if your robots.txt is blocking important pages from Google's crawlers.", href: "/tools/robots-txt-analyzer" },
     ],

@@ -335,9 +335,9 @@
     "ogTitle": "Free Core Web Vitals Checker - LCP, CLS & INP Bulk Tool | EcomSEO"
   },
   "/tools/schema-validator": {
-    "title": "Free Schema Markup Validator | EcomSEO",
-    "description": "Validate structured data on any page. Check JSON-LD and Microdata for errors, missing fields, and Schema.org compliance. Free SEO tool.",
-    "ogTitle": "Free Schema Markup Validator | EcomSEO"
+    "title": "Free Schema Markup Validator & Checker | EcomSEO",
+    "description": "Check the JSON-LD and Microdata of any URL, or paste your code. See missing fields for 15 schema types under Google's rules, and how to fix each error.",
+    "ogTitle": "Free Schema Markup Validator & Checker | EcomSEO"
   },
   "/tools/redirect-checker": {
     "title": "Free Redirect Chain & Loop Checker | EcomSEO",
@@ -365,9 +365,9 @@
     "ogTitle": "Free Shopping Feed Validator - Google Merchant Center | EcomSEO"
   },
   "/tools/internal-link-analyzer": {
-    "title": "Free Internal Link Analyzer | EcomSEO",
-    "description": "Map internal links on any page, find orphan pages, and analyze link depth. Identify broken internal links and linking opportunities. Free SEO tool.",
-    "ogTitle": "Free Internal Link Analyzer - Map Links & Find Issues | EcomSEO"
+    "title": "Free Internal Link Checker & Analyzer | EcomSEO",
+    "description": "Check internal links on one page or crawl up to 100 pages. Find broken links, redirects, weak anchor text, click depth and orphan pages. Free, no sign-up.",
+    "ogTitle": "Free Internal Link Checker & Analyzer | EcomSEO"
   },
   "/tools/site-speed-comparison": {
     "title": "Free Site Speed Comparison Tool | EcomSEO",

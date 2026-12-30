@@ -6,13 +6,31 @@ import InternalLinkAnalyzerClient from "@/components/tools/InternalLinkAnalyzerC
 import { buildPageMetadata } from "@/lib/i18n/metadata";
 import type { Locale } from "@/lib/i18n/config";
 import { internalLinkAnalyzerT } from "@/lib/i18n/translations/seoTools";
+import { linkUi } from "@/lib/i18n/translations/linkAndSchemaTools";
 import LocaleLink from "@/components/ui/LocaleLink";
 import { parseInlineLinks } from "@/lib/parseInlineLinks";
 
 
 import ToolPreviewSection from "@/components/tools/ToolPreviewSection";
-import { getToolPreviewStrings } from "@/lib/tools/previewStrings";export const revalidate = 3600;
+import ToolGuide from "@/components/tools/ToolGuide";
+import { linkGuide } from "@/data/linkAndSchemaGuides";
+import { getToolPreviewStrings, type ToolPreviewStrings } from "@/lib/tools/previewStrings";
 
+export const revalidate = 3600;
+
+
+const enPreview: ToolPreviewStrings = {
+  badge: "WHAT YOU'LL SEE",
+  title: "Your internal links on one screen",
+  subtitle: "The crawl report shows how many pages were reached, what is broken and which pages need more links.",
+  alt: "Internal link checker report for ecomseo.co: score, pages crawled, broken links and a table with depth, linking pages and status",
+  bullets: [
+    "Broken links with the page they are on",
+    "Click depth and the number of linking pages",
+    "Anchor text, with generic phrases marked",
+    "Sitemap pages that get no internal link",
+  ],
+};
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -46,7 +64,7 @@ export default async function InternalLinkAnalyzerPage({
               </div>
             </div>
 
-            <InternalLinkAnalyzerClient t={t} />
+            <InternalLinkAnalyzerClient t={t} ui={linkUi[locale as Locale]} />
           </div>
 
           {/* Glow */}
@@ -101,12 +119,14 @@ export default async function InternalLinkAnalyzerPage({
 
         {/* Preview: live-demo screenshot of the tool's results */}
         <ToolPreviewSection
-          src="/images/tools/internal-link-analyzer-preview.png"
+          src="/images/tools/internal-link-checker-report.png"
           imgWidth={1800}
-          imgHeight={174}
+          imgHeight={1040}
           url="ecomseo.co/tools/internal-link-analyzer"
-          strings={getToolPreviewStrings(locale as Locale, t.heading)}
+          strings={locale === "en" ? enPreview : getToolPreviewStrings(locale as Locale, t.heading)}
         />
+
+        <ToolGuide sections={linkGuide[locale]} />
 
         {/* FAQ */}
         <section className="px-5 md:px-16 py-20 border-t border-border">

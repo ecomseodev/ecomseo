@@ -326,7 +326,7 @@
   },
   "/tools/schema-validator": {
     "title": "Validateur Schema Markup - JSON-LD | EcomSEO",
-    "description": "Validez les données structurées sur n'importe quelle page. Vérifiez JSON-LD et Microdata pour les erreurs et la conformité Schema.org. Outil SEO gratuit.",
+    "description": "Validez les données structurées de n'importe quelle page. Vérifiez JSON-LD et Microdata : erreurs et champs manquants selon les règles de Google. Outil gratuit.",
     "ogTitle": "Validateur Schema Markup - JSON-LD | EcomSEO"
   },
   "/tools/redirect-checker": {

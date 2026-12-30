@@ -3,8 +3,10 @@
 import { useState, useMemo, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ExportButtons from "./ExportButtons";
-import { exportToPDF } from "@/lib/export-utils";
+import { exportToCSV, exportToPDF } from "@/lib/export-utils";
 import type { InternalLinkAnalyzerTranslation } from "@/lib/i18n/translations/seoTools";
+import type { FetchProblem, LinkUi } from "@/lib/i18n/translations/linkAndSchemaTools";
+import type { LinkState, PageLink } from "@/lib/tools/linkChecker";
 import LocaleLink from "@/components/ui/LocaleLink";
 
 /* ── Types ────────────────────────────────────────────────────────────── */
@@ -38,11 +40,15 @@ interface BrokenLink {
   status: number;
   foundOn: string;
   anchor: string;
+  /** How many crawled pages link to it. */
+  pages: number;
 }
 
 interface AnchorItem {
   text: string;
   count: number;
+  /** How many different pages this anchor text points to. */
+  targets: number;
   isGeneric: boolean;
 }
 
@@ -58,29 +64,41 @@ interface CrawlResult {
   genericAnchorCount: number;
   depthDistribution: Record<string, number>;
   ecommerceRecs: string[];
+  /** False when the page limit or the time limit stopped the crawl. */
+  crawlComplete: boolean;
+  /** True when the site kept refusing our requests and we stopped. */
+  siteRefused: boolean;
+  /** The start page has no internal links in its HTML. */
+  noLinks: boolean;
   stats: {
     totalPages: number;
     totalEdges: number;
     maxDepth: number;
     brokenCount: number;
     orphanCount: number;
+    sitemapCount: number;
+    checkedLinks: number;
+    uncheckedCount: number;
   };
-  score: number;
+  score: number | null;
 }
 
 interface SingleResult {
   url: string;
   mode: "single";
-  internalLinks: { href: string; anchorText: string; isGeneric: boolean; position: string }[];
-  externalLinks: { href: string; anchorText: string }[];
+  internalLinks: (PageLink & { state?: LinkState; status?: number; location?: string })[];
+  externalLinks: PageLink[];
   stats: {
     totalLinks: number;
     uniqueInternal: number;
     external: number;
     genericAnchors: number;
+    broken: number;
+    redirects: number;
+    nofollow: number;
+    statusChecked: number;
   };
   issues: string[];
-  score: number;
 }
 
 type AnalysisResult = CrawlResult | SingleResult;
@@ -244,7 +262,14 @@ function LinkGraph({ nodes, edges }: { nodes: GraphNode[]; edges: GraphEdge[] })
 
 /* ── Component ────────────────────────────────────────────────────────── */
 
-export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnalyzerTranslation }) {
+const STATE_STYLE: Record<LinkState, string> = {
+  ok: "bg-green-500/15 text-green-400 border-green-500/20",
+  redirect: "bg-yellow-500/15 text-yellow-400 border-yellow-500/20",
+  broken: "bg-red-500/15 text-red-400 border-red-500/20",
+  unchecked: "bg-white/10 text-body border-white/10",
+};
+
+export default function InternalLinkAnalyzerClient({ t, ui }: { t: InternalLinkAnalyzerTranslation; ui: LinkUi }) {
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -285,27 +310,60 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
           maxPages,
         }),
       });
-      if (!res.ok) throw new Error();
       const data = await res.json();
+      if (!res.ok) {
+        const problem = data.error as FetchProblem;
+        setError(problem === "input" || !ui.problems[problem]
+          ? t.errorInvalid
+          : ui.problems[problem].replace("{s}", String(data.httpStatus ?? "")));
+        return;
+      }
       setResult(data);
     } catch {
       setError(t.errorFetch);
     } finally {
       setLoading(false);
     }
-  }, [url, crawlMode, maxPages, t]);
+  }, [url, crawlMode, maxPages, t, ui]);
 
   const isCrawl = result?.mode === "crawl";
   const crawlData = isCrawl ? (result as CrawlResult) : null;
   const singleData = !isCrawl && result ? (result as SingleResult) : null;
 
+  const exportRows = (): Record<string, string | number>[] => {
+    if (crawlData) {
+      return crawlData.pages.map((p) => ({
+        URL: p.url,
+        Title: p.title,
+        Depth: p.depth,
+        "Linking Pages": p.internalLinksIn,
+        "Links Out": p.internalLinksOut,
+        Status: p.status,
+      }));
+    }
+    if (!singleData) return [];
+    return [
+      ...singleData.internalLinks.map((l) => ({ ...l, type: "Internal" })),
+      ...singleData.externalLinks.map((l) => ({ ...l, type: "External", state: undefined, status: undefined })),
+    ].map((l) => ({
+      URL: l.href,
+      Type: l.type,
+      Anchor: l.anchorText,
+      Position: l.position,
+      Nofollow: l.nofollow ? "Yes" : "No",
+      Status: l.state ? `${l.state} ${l.status || ""}`.trim() : "not checked",
+    }));
+  };
+
   return (
     <div className="w-full max-w-[900px] mx-auto space-y-6">
       {/* Input */}
       <div className="rounded-2xl border border-border bg-bg-card p-6 space-y-4">
-        <label className="block text-sm font-medium text-heading">{t.urlLabel}</label>
+        <label htmlFor="link-input" className="block text-sm font-medium text-heading">{t.urlLabel}</label>
         <input
+          id="link-input"
           type="text"
+          inputMode="url"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           placeholder={t.urlPlaceholder}
@@ -341,7 +399,7 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
           )}
         </div>
 
-        {error && <p className="text-red-400 text-sm">{error}</p>}
+        {error && <p role="alert" className="text-red-400 text-sm">{error}</p>}
         <button
           onClick={handleCheck}
           disabled={loading}
@@ -362,39 +420,18 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
             {/* Export */}
             <div className="flex justify-end">
               <ExportButtons
-                onExportPDF={() => {
-                  if (!result) return;
-                  if (isCrawl && crawlData) {
-                    exportToPDF({
-                      title: "Internal Link Analysis Report",
-                      data: crawlData.pages.map((p) => ({
-                        URL: p.url,
-                        Title: p.title,
-                        Depth: p.depth,
-                        "Links In": p.internalLinksIn,
-                        "Links Out": p.internalLinksOut,
-                        Status: p.status,
-                      })),
-                      url: result.url,
-                    });
-                  } else if (singleData) {
-                    exportToPDF({
-                      title: "Internal Link Analysis Report",
-                      data: singleData.internalLinks.map((l) => ({
-                        URL: l.href,
-                        Anchor: l.anchorText,
-                        Position: l.position,
-                        Generic: l.isGeneric ? "Yes" : "No",
-                      })),
-                      url: result.url,
-                    });
-                  }
-                }}
+                onExportCSV={() => exportToCSV(exportRows(), "internal-links")}
+                onExportPDF={() => exportToPDF({ title: "Internal Link Report", data: exportRows(), url: result.url })}
               />
             </div>
 
             {/* ── Crawl mode results ──────────────────────────────── */}
-            {isCrawl && crawlData && (
+            {crawlData?.noLinks && (
+              <div role="status" className="rounded-2xl border border-border bg-bg-card p-6 text-sm text-body">
+                We found no internal links in the HTML of {crawlData.url}, so there is nothing to crawl. The links are probably added by JavaScript, which this tool does not run. Try another page of the site.
+              </div>
+            )}
+            {crawlData && !crawlData.noLinks && (
               <>
                 {/* Score + Summary */}
                 <div className="rounded-2xl border border-border bg-bg-card p-6">
@@ -405,14 +442,14 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
                         <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="6" />
                         <circle
                           cx="40" cy="40" r="34" fill="none"
-                          stroke={getScoreColor(crawlData.score)}
+                          stroke={getScoreColor((crawlData.score ?? 0))}
                           strokeWidth="6" strokeLinecap="round"
-                          strokeDasharray={`${(crawlData.score / 100) * 213.6} 213.6`}
+                          strokeDasharray={`${((crawlData.score ?? 0) / 100) * 213.6} 213.6`}
                         />
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center">
-                        <span className="text-lg font-bold" style={{ color: getScoreColor(crawlData.score) }}>
-                          {crawlData.score}
+                        <span className="text-lg font-bold" style={{ color: getScoreColor((crawlData.score ?? 0)) }}>
+                          {(crawlData.score ?? 0)}
                         </span>
                       </div>
                     </div>
@@ -438,21 +475,29 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
                         <div className="text-xs text-body">Broken</div>
                       </div>
                       <div>
-                        <div className={`text-2xl font-bold ${crawlData.stats.orphanCount > 0 ? "text-yellow-400" : "text-green-400"}`}>
-                          {crawlData.stats.orphanCount}
+                        <div className={`text-2xl font-bold ${!crawlData.crawlComplete ? "text-heading" : crawlData.stats.orphanCount > 0 ? "text-yellow-400" : "text-green-400"}`}>
+                          {crawlData.stats.sitemapCount ? crawlData.stats.orphanCount : "–"}
                         </div>
-                        <div className="text-xs text-body">Orphans</div>
+                        <div className="text-xs text-body">{crawlData.crawlComplete ? "Orphan candidates" : "No link seen yet"}</div>
                       </div>
                     </div>
                   </div>
                 </div>
+
+                <p className="text-xs text-body text-center">
+                  {crawlData.crawlComplete
+                    ? `We followed every link we found and checked the status of ${crawlData.stats.checkedLinks} pages.`
+                    : `We read ${crawlData.stats.totalPages} pages, but not the whole site, so this is a sample. We checked the status of ${crawlData.stats.checkedLinks} linked pages.`}
+                  {crawlData.stats.uncheckedCount > 0 && ` ${crawlData.stats.uncheckedCount} did not give us an answer and are not counted as broken.`}
+                  {crawlData.siteRefused && " The site started to refuse our requests, so we stopped early."}
+                </p>
 
                 {/* Tab Navigation */}
                 <div className="flex gap-1 p-1 rounded-xl bg-white/[0.03] border border-border max-w-fit mx-auto flex-wrap">
                   {(["overview", "graph", "pages", "anchors", "broken", "orphans", "ecommerce"] as const).map((tab) => {
                     let label = tab.charAt(0).toUpperCase() + tab.slice(1);
                     if (tab === "broken") label = `Broken (${crawlData.stats.brokenCount})`;
-                    if (tab === "orphans") label = `Orphans (${crawlData.stats.orphanCount})`;
+                    if (tab === "orphans") label = `${crawlData.crawlComplete ? "Orphan candidates" : "No link seen yet"} (${crawlData.stats.orphanCount})`;
                     return (
                       <button
                         key={tab}
@@ -473,7 +518,7 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
                     {/* Depth distribution */}
                     <div className="rounded-xl border border-border bg-bg-card p-5">
                       <h3 className="text-sm font-medium text-heading mb-3">Link Depth Distribution</h3>
-                      <p className="text-xs text-body mb-4">Number of clicks from homepage to reach each page.</p>
+                      <p className="text-xs text-body mb-4">Number of clicks from the page you entered to each page.</p>
                       <div className="space-y-2">
                         {Object.entries(crawlData.depthDistribution)
                           .sort(([a], [b]) => parseInt(a) - parseInt(b))
@@ -491,7 +536,7 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
                                     }`}
                                     style={{ width: `${Math.max(pct, 8)}%` }}
                                   >
-                                    <span className="text-[10px] font-medium text-heading">{count} pages</span>
+                                    <span className="text-[10px] font-medium text-heading">{count} {count === 1 ? "page" : "pages"}</span>
                                   </div>
                                 </div>
                                 {isDeep && (
@@ -504,7 +549,7 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
                     </div>
 
                     {/* Quick issues summary */}
-                    {(crawlData.stats.brokenCount > 0 || crawlData.stats.orphanCount > 0 || crawlData.genericAnchorCount > 5) && (
+                    {(crawlData.stats.brokenCount > 0 || (crawlData.crawlComplete && crawlData.stats.orphanCount > 0) || crawlData.genericAnchorCount > 5) && (
                       <div className="rounded-xl border border-border bg-bg-card p-5 space-y-3">
                         <h3 className="text-sm font-medium text-heading">Key Issues</h3>
                         {crawlData.stats.brokenCount > 0 && (
@@ -516,13 +561,13 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
                             {crawlData.stats.brokenCount} broken internal link(s) found
                           </div>
                         )}
-                        {crawlData.stats.orphanCount > 0 && (
+                        {crawlData.crawlComplete && crawlData.stats.orphanCount > 0 && (
                           <div className="flex items-center gap-2 text-xs text-yellow-400">
                             <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="none">
                               <path d="M10 6v4M10 14h.01" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                               <path d="M3.5 16.5L10 4l6.5 12.5H3.5z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
                             </svg>
-                            {crawlData.stats.orphanCount} orphan page(s) with no incoming internal links
+                            {crawlData.stats.orphanCount} sitemap page(s) with no link from the crawled pages
                           </div>
                         )}
                         {crawlData.genericAnchorCount > 5 && (
@@ -531,7 +576,7 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
                               <path d="M10 6v4M10 14h.01" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                               <path d="M3.5 16.5L10 4l6.5 12.5H3.5z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
                             </svg>
-                            {crawlData.genericAnchorCount} links use generic anchor text (e.g. &quot;click here&quot;, &quot;read more&quot;)
+                            {crawlData.genericAnchorCount} linked page(s) get generic anchor text (e.g. &quot;click here&quot;, &quot;read more&quot;)
                           </div>
                         )}
                       </div>
@@ -547,12 +592,12 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
                 {/* ── Pages tab ─────────────────────────────────────── */}
                 {activeTab === "pages" && (
                   <div className="rounded-2xl border border-border bg-bg-card overflow-x-auto">
-                    <table className="w-full text-sm">
+                    <table className="w-full min-w-[640px] text-sm">
                       <thead>
                         <tr className="border-b border-border text-left">
                           <th className="px-4 py-3 text-xs font-medium text-body">Page</th>
                           <th className="px-4 py-3 text-xs font-medium text-body text-center">Depth</th>
-                          <th className="px-4 py-3 text-xs font-medium text-body text-center">Links In</th>
+                          <th className="px-4 py-3 text-xs font-medium text-body text-center">Linking pages</th>
                           <th className="px-4 py-3 text-xs font-medium text-body text-center">Links Out</th>
                           <th className="px-4 py-3 text-xs font-medium text-body text-center">Status</th>
                         </tr>
@@ -610,7 +655,7 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
                             <span className="text-xs font-mono text-heading flex-1 break-all">
                               &quot;{a.text}&quot;
                             </span>
-                            <span className="text-xs text-body shrink-0">{a.count}x</span>
+                            <span className="text-xs text-body shrink-0">{a.count}x, to {a.targets} {a.targets === 1 ? "page" : "pages"}</span>
                             {a.isGeneric && (
                               <span className="text-[10px] px-1.5 py-0.5 rounded bg-yellow-400/10 text-yellow-400 border border-yellow-400/20 shrink-0">
                                 generic
@@ -630,7 +675,7 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
                           <div className="text-xs text-body mt-1">Generic Anchors</div>
                         </div>
                         <div className="flex-1 text-xs text-body">
-                          Use descriptive, keyword-rich anchor text for internal links instead of generic phrases like &quot;click here&quot; or &quot;read more&quot;. This helps search engines understand the context of linked pages.
+                          Use short, descriptive anchor text instead of phrases like &quot;click here&quot; or &quot;read more&quot;. It tells people and Google what the linked page is about.
                         </div>
                       </div>
                     </div>
@@ -657,7 +702,8 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
                             <div className="min-w-0 flex-1">
                               <div className="text-xs font-mono text-heading break-all">{bl.url}</div>
                               <div className="text-[10px] text-body/60 mt-1">
-                                Found on: <span className="text-body">{bl.foundOn.replace(/^https?:\/\//, "").slice(0, 50)}</span>
+                                Found on: <span className="text-body break-all">{bl.foundOn.replace(/^https?:\/\//, "")}</span>
+                                {bl.pages > 1 && ` and ${bl.pages - 1} more crawled page(s)`}
                               </div>
                               {bl.anchor && (
                                 <div className="text-[10px] text-body/60">
@@ -675,41 +721,22 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
                 {/* ── Orphans tab ───────────────────────────────────── */}
                 {activeTab === "orphans" && (
                   <div className="space-y-3">
-                    {crawlData.orphanPages.length === 0 ? (
-                      <div className="text-center py-12">
-                        <svg className="w-12 h-12 text-green-400/40 mx-auto mb-3" viewBox="0 0 20 20" fill="none">
-                          <path d="M4 10l4.5 4.5L16 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                        <p className="text-sm text-body">No orphan pages found. All crawled pages have incoming links.</p>
+                    <div className="rounded-xl border border-border bg-bg-card p-4">
+                      <p className="text-xs text-body">
+                        {crawlData.stats.sitemapCount === 0
+                          ? "We found no sitemap for this site, so we can't look for orphan pages."
+                          : crawlData.orphanPages.length === 0
+                            ? `All ${crawlData.stats.sitemapCount} sitemap pages we compared are linked from at least one crawled page.`
+                            : `These sitemap pages had no link from the ${crawlData.stats.totalPages} pages we crawled. ${crawlData.crawlComplete ? "Links added by JavaScript are not visible to us, so check a few by hand." : "The crawl did not reach the whole site, so some of them may be linked from pages we did not visit."}`}
+                      </p>
+                    </div>
+                    {crawlData.orphanPages.map((orphan) => (
+                      <div key={orphan} className="rounded-xl border border-yellow-500/20 bg-bg-card p-4 text-xs font-mono text-heading break-all">
+                        {orphan.replace(/^https?:\/\//, "")}
                       </div>
-                    ) : (
-                      <>
-                        <div className="rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-4">
-                          <p className="text-xs text-body">
-                            Orphan pages have no incoming internal links. Search engines may not discover these pages efficiently. Add internal links from your navigation, related content, or sitemap.
-                          </p>
-                        </div>
-                        {crawlData.orphanPages.map((orphan, i) => {
-                          const page = crawlData.pages.find((p) => p.url === orphan);
-                          return (
-                            <div key={i} className="rounded-xl border border-yellow-500/20 bg-bg-card p-4 flex items-center gap-3">
-                              <svg className="w-4 h-4 text-yellow-400 shrink-0" viewBox="0 0 20 20" fill="none">
-                                <path d="M10 6v4M10 14h.01" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                                <path d="M3.5 16.5L10 4l6.5 12.5H3.5z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-                              </svg>
-                              <div className="min-w-0 flex-1">
-                                <div className="text-xs font-mono text-heading break-all">{orphan.replace(/^https?:\/\//, "")}</div>
-                                {page && (
-                                  <div className="text-[10px] text-body/60 mt-0.5">{page.title} - Depth: {page.depth}</div>
-                                )}
-                              </div>
-                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-yellow-400/10 text-yellow-400 border border-yellow-400/20 shrink-0">
-                                0 incoming links
-                              </span>
-                            </div>
-                          );
-                        })}
-                      </>
+                    ))}
+                    {crawlData.stats.orphanCount > crawlData.orphanPages.length && (
+                      <p className="text-xs text-body">Showing the first {crawlData.orphanPages.length} of {crawlData.stats.orphanCount}.</p>
                     )}
                   </div>
                 )}
@@ -720,7 +747,7 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
                     <div className="rounded-xl border border-border bg-bg-card p-5">
                       <h3 className="text-sm font-medium text-heading mb-3">Ecommerce Recommendations</h3>
                       {crawlData.ecommerceRecs.length === 0 ? (
-                        <p className="text-xs text-body">No specific ecommerce link recommendations. Your internal linking looks solid.</p>
+                        <p className="text-xs text-body">No recommendations for the pages we crawled.</p>
                       ) : (
                         <div className="space-y-3">
                           {crawlData.ecommerceRecs.map((rec, i) => (
@@ -743,7 +770,7 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
             {/* ── Single page mode results ────────────────────────── */}
             {!isCrawl && singleData && (
               <>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
                   <div className="rounded-xl border border-border bg-bg-card p-4 text-center">
                     <div className="text-2xl font-medium text-heading">{singleData.stats.totalLinks}</div>
                     <div className="text-xs text-body mt-1">{t.totalLinks}</div>
@@ -757,10 +784,16 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
                     <div className="text-xs text-body mt-1">{t.externalLinks}</div>
                   </div>
                   <div className="rounded-xl border border-border bg-bg-card p-4 text-center">
-                    <div className={`text-2xl font-medium ${singleData.stats.genericAnchors > 0 ? "text-yellow-400" : "text-green-400"}`}>
-                      {singleData.stats.genericAnchors}
+                    <div className={`text-2xl font-medium ${singleData.stats.broken > 0 ? "text-red-400" : "text-green-400"}`}>
+                      {singleData.stats.broken}
                     </div>
-                    <div className="text-xs text-body mt-1">Generic Anchors</div>
+                    <div className="text-xs text-body mt-1">{t.brokenLinks}</div>
+                  </div>
+                  <div className="rounded-xl border border-border bg-bg-card p-4 text-center">
+                    <div className={`text-2xl font-medium ${singleData.stats.redirects > 0 ? "text-yellow-400" : "text-green-400"}`}>
+                      {singleData.stats.redirects}
+                    </div>
+                    <div className="text-xs text-body mt-1">{ui.redirects}</div>
                   </div>
                 </div>
 
@@ -789,33 +822,30 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
                       <p className="text-xs text-body/60 italic">{t.noLinks}</p>
                     </div>
                   ) : (
-                    <table className="w-full text-sm">
+                    <table className="w-full min-w-[640px] text-sm">
                       <thead>
                         <tr className="border-b border-border text-left">
                           <th className="px-4 py-3 text-xs font-medium text-body">URL</th>
                           <th className="px-4 py-3 text-xs font-medium text-body">{t.anchor}</th>
                           <th className="px-4 py-3 text-xs font-medium text-body">Position</th>
+                          <th className="px-4 py-3 text-xs font-medium text-body">{t.status}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-border">
-                        {singleData.internalLinks.map((link, i) => (
-                          <tr key={i} className={link.isGeneric ? "bg-yellow-500/5" : ""}>
-                            <td className="px-4 py-3 max-w-[250px]">
-                              <span className="text-xs font-mono text-body break-all">
-                                {link.href.replace(/^https?:\/\//, "").slice(0, 60)}
-                              </span>
-                            </td>
-                            <td className="px-4 py-3 max-w-[180px]">
-                              <span className={`text-xs truncate block ${link.isGeneric ? "text-yellow-400" : "text-body"}`}>
-                                {link.anchorText}
-                              </span>
-                            </td>
-                            <td className="px-4 py-3">
-                              <span className="inline-block px-2 py-0.5 rounded-lg text-[10px] border font-medium bg-accent/15 text-accent border-accent/20">
-                                {link.position}
-                              </span>
-                            </td>
-                          </tr>
+                        {singleData.internalLinks.map((link) => (
+                          <LinkRow key={link.href} link={link}>
+                            <span
+                              title={link.location}
+                              className={`inline-block px-2 py-0.5 rounded-lg text-[10px] border font-medium whitespace-nowrap ${STATE_STYLE[link.state ?? "unchecked"]}`}
+                            >
+                              {link.state ? `${ui.states[link.state]} ${link.status || ""}` : ui.notChecked}
+                            </span>
+                          </LinkRow>
+                        ))}
+                        {singleData.externalLinks.map((link) => (
+                          <LinkRow key={link.href} link={link}>
+                            <span className="text-[10px] text-body">{t.external}</span>
+                          </LinkRow>
                         ))}
                       </tbody>
                     </table>
@@ -839,5 +869,28 @@ export default function InternalLinkAnalyzerClient({ t }: { t: InternalLinkAnaly
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+function LinkRow({ link, children }: { link: PageLink; children: React.ReactNode }) {
+  return (
+    <tr className={link.isGeneric || !link.anchorText ? "bg-yellow-500/5" : ""}>
+      <td className="px-4 py-3 max-w-[280px]">
+        <span className="text-xs font-mono text-body break-all">{link.href.replace(/^https?:\/\//, "")}</span>
+      </td>
+      <td className="px-4 py-3 max-w-[180px]">
+        <span className={`text-xs truncate block ${link.isGeneric || !link.anchorText ? "text-yellow-400" : "text-body"}`}>
+          {link.anchorText || "(empty)"}
+          {link.isImage && " (image alt)"}
+        </span>
+      </td>
+      <td className="px-4 py-3 whitespace-nowrap">
+        <span className="inline-block px-2 py-0.5 rounded-lg text-[10px] border font-medium bg-accent/15 text-accent border-accent/20">{link.position}</span>
+        {link.nofollow && (
+          <span className="inline-block ml-1 px-2 py-0.5 rounded-lg text-[10px] border font-medium bg-yellow-500/15 text-yellow-400 border-yellow-500/20">nofollow</span>
+        )}
+      </td>
+      <td className="px-4 py-3">{children}</td>
+    </tr>
   );
 }

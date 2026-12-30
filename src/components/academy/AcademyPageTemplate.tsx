@@ -398,7 +398,7 @@ const featuredTools: { href: string; label: Record<Locale, string> }[] = [
   {
     href: "/tools/internal-link-analyzer",
     label: {
-      en: "Internal link analyzer",
+      en: "Internal link checker",
       de: "Interne Link-Analyse",
       fr: "Analyseur de liens internes",
       es: "Analizador de enlaces internos",

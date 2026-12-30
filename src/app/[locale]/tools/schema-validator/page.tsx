@@ -6,12 +6,30 @@ import SchemaValidatorClient from "@/components/tools/SchemaValidatorClient";
 import { buildPageMetadata } from "@/lib/i18n/metadata";
 import type { Locale } from "@/lib/i18n/config";
 import { schemaValidatorT } from "@/lib/i18n/translations/seoTools";
+import { schemaUi } from "@/lib/i18n/translations/linkAndSchemaTools";
 import LocaleLink from "@/components/ui/LocaleLink";
 
 
 import ToolPreviewSection from "@/components/tools/ToolPreviewSection";
-import { getToolPreviewStrings } from "@/lib/tools/previewStrings";export const revalidate = 3600;
+import ToolGuide from "@/components/tools/ToolGuide";
+import { schemaGuide } from "@/data/linkAndSchemaGuides";
+import { getToolPreviewStrings, type ToolPreviewStrings } from "@/lib/tools/previewStrings";
 
+export const revalidate = 3600;
+
+
+const enPreview: ToolPreviewStrings = {
+  badge: "WHAT YOU'LL SEE",
+  title: "Every schema item, with the errors explained",
+  subtitle: "The report lists each item on the page, shows what Google requires and tells you what to add.",
+  alt: "Schema validator report for a sample product: 3 items, 2 errors and 4 warnings, with the Offer and AggregateRating errors explained",
+  bullets: [
+    "Errors and warnings counted at the top",
+    "One card for each item, including nested offers and reviews",
+    "A plain explanation for each missing field",
+    "A link to Google's rules for that schema type",
+  ],
+};
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -45,7 +63,7 @@ export default async function SchemaValidatorPage({
               </div>
             </div>
 
-            <SchemaValidatorClient t={t} />
+            <SchemaValidatorClient t={t} ui={schemaUi[locale as Locale]} />
           </div>
 
           {/* Glow */}
@@ -100,12 +118,14 @@ export default async function SchemaValidatorPage({
 
         {/* Preview: live-demo screenshot of the tool's results */}
         <ToolPreviewSection
-          src="/images/tools/schema-validator-preview.png"
+          src="/images/tools/schema-validator-report.png"
           imgWidth={1800}
-          imgHeight={1212}
+          imgHeight={1818}
           url="ecomseo.co/tools/schema-validator"
-          strings={getToolPreviewStrings(locale as Locale, t.heading)}
+          strings={locale === "en" ? enPreview : getToolPreviewStrings(locale as Locale, t.heading)}
         />
+
+        <ToolGuide sections={schemaGuide[locale]} />
 
         {/* FAQ */}
         <section className="px-5 md:px-16 py-20 border-t border-border">
