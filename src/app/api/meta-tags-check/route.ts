@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fetchPublicUrl } from "@/lib/tools/safeFetch";
 
 interface MetaTagResult {
   url: string;
@@ -324,7 +325,7 @@ export async function POST(req: Request) {
           const controller = new AbortController();
           const timeout = setTimeout(() => controller.abort(), 10000);
 
-          const res = await fetch(url, {
+          const res = await fetchPublicUrl(url, {
             headers: { "User-Agent": "Mozilla/5.0 (compatible; EcomSEO MetaTags Checker/1.0)" },
             signal: controller.signal,
             redirect: "follow",

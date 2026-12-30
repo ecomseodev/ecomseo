@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fetchPublicUrl } from "@/lib/tools/safeFetch";
 
 /* ───────────────────────── Types ───────────────────────── */
 
@@ -199,7 +200,7 @@ async function fetchSitemapUrls(domain: string): Promise<string[]> {
     try {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 8000);
-      const res = await fetch(smUrl, { headers: { "User-Agent": UA }, signal: controller.signal, redirect: "follow" });
+      const res = await fetchPublicUrl(smUrl, { headers: { "User-Agent": UA }, signal: controller.signal, redirect: "follow" });
       clearTimeout(timeout);
       if (!res.ok) continue;
       const xml = await res.text();
@@ -212,7 +213,7 @@ async function fetchSitemapUrls(domain: string): Promise<string[]> {
           try {
             const c2 = new AbortController();
             const t2 = setTimeout(() => c2.abort(), 8000);
-            const r2 = await fetch(subUrl, { headers: { "User-Agent": UA }, signal: c2.signal, redirect: "follow" });
+            const r2 = await fetchPublicUrl(subUrl, { headers: { "User-Agent": UA }, signal: c2.signal, redirect: "follow" });
             clearTimeout(t2);
             if (r2.ok) {
               const subXml = await r2.text();
@@ -243,7 +244,7 @@ async function discoverLinksFromHomepage(domain: string): Promise<string[]> {
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 10000);
-    const res = await fetch(`https://${domain}`, { headers: { "User-Agent": UA, Accept: "text/html" }, signal: controller.signal, redirect: "follow" });
+    const res = await fetchPublicUrl(`https://${domain}`, { headers: { "User-Agent": UA, Accept: "text/html" }, signal: controller.signal, redirect: "follow" });
     clearTimeout(timeout);
     if (!res.ok) return [];
     const html = await res.text();
@@ -287,7 +288,7 @@ async function fetchPage(url: string, domain: string): Promise<PageData> {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
 
-    const res = await fetch(url, {
+    const res = await fetchPublicUrl(url, {
       headers: { "User-Agent": UA, Accept: "text/html" },
       signal: controller.signal,
       redirect: "manual",

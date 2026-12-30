@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fetchPublicUrl } from "@/lib/tools/safeFetch";
 
 // =============================================================================
 // Universal URL fetcher — POST /api/fetch-url
@@ -51,7 +52,7 @@ async function fetchOne(rawUrl: string): Promise<FetchResult> {
       const timeoutId = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
       try {
-        response = await fetch(currentUrl, {
+        response = await fetchPublicUrl(currentUrl, {
           method: "GET",
           headers: {
             "User-Agent": USER_AGENT,

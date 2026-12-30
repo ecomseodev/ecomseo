@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fetchPublicUrl } from "@/lib/tools/safeFetch";
 
 interface ProductValidation {
   id: string;
@@ -208,7 +209,7 @@ export async function POST(req: Request) {
     } else if (url && typeof url === "string") {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 15000);
-      const res = await fetch(url, {
+      const res = await fetchPublicUrl(url, {
         headers: {
           "User-Agent": "Mozilla/5.0 (compatible; EcomSEO Feed Validator/1.0)",
           Accept: "application/xml,application/rss+xml,text/xml,application/atom+xml,text/csv",

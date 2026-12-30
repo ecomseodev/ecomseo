@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fetchPublicUrl } from "@/lib/tools/safeFetch";
 
 interface SitemapEntry {
   loc: string;
@@ -49,7 +50,7 @@ async function fetchXml(url: string): Promise<string> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
   try {
-    const res = await fetch(url, {
+    const res = await fetchPublicUrl(url, {
       headers: { "User-Agent": "Mozilla/5.0 (compatible; EcomSEO/1.0)" },
       signal: controller.signal,
     });

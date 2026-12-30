@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fetchPublicUrl } from "@/lib/tools/safeFetch";
 
 interface ChainHop {
   url: string;
@@ -42,7 +43,7 @@ async function followRedirects(startUrl: string): Promise<RedirectResult> {
 
       let res: Response;
       try {
-        res = await fetch(currentUrl, {
+        res = await fetchPublicUrl(currentUrl, {
           method: "GET",
           headers: {
             "User-Agent": "Mozilla/5.0 (compatible; EcomSEO Redirect Checker/2.0)",

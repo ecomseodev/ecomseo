@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fetchPublicUrl } from "@/lib/tools/safeFetch";
 import { validateSchema } from "@/lib/tools/schemaValidator";
 
 export const maxDuration = 30;
@@ -31,7 +32,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    const res = await fetch(url, {
+    const res = await fetchPublicUrl(url, {
       headers: {
         "User-Agent": "Mozilla/5.0 (compatible; EcomSEO Schema Validator/2.0)",
         Accept: "text/html,application/xhtml+xml",

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fetchPublicUrl } from "@/lib/tools/safeFetch";
 
 type PageType =
   | "product"
@@ -288,7 +289,7 @@ function classifyByHtml(html: string, urlClassification: { type: PageType; confi
 async function fetchSitemapUrls(sitemapUrl: string): Promise<string[]> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
-  const res = await fetch(sitemapUrl, {
+  const res = await fetchPublicUrl(sitemapUrl, {
     headers: { "User-Agent": "Mozilla/5.0 (compatible; EcomSEO/1.0)" },
     signal: controller.signal,
   });
@@ -349,7 +350,7 @@ export async function POST(req: Request) {
         try {
           const controller = new AbortController();
           const timeout = setTimeout(() => controller.abort(), 8000);
-          const res = await fetch(url, {
+          const res = await fetchPublicUrl(url, {
             headers: { "User-Agent": "Mozilla/5.0 (compatible; EcomSEO/1.0)" },
             signal: controller.signal,
           });

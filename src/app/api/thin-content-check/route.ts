@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fetchPublicUrl } from "@/lib/tools/safeFetch";
 
 type ThinContentStatus = "ok" | "thin" | "empty" | "fetch_error";
 type DetectedPageType = "product" | "category" | "blog" | "homepage" | "other";
@@ -167,7 +168,7 @@ export async function POST(req: Request) {
           const controller = new AbortController();
           const timeout = setTimeout(() => controller.abort(), 10000);
 
-          const res = await fetch(url, {
+          const res = await fetchPublicUrl(url, {
             headers: {
               "User-Agent": "Mozilla/5.0 (compatible; EcomSEO/1.0; +https://ecomseo.com)",
               Accept: "text/html",

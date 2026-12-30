@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fetchPublicUrl } from "@/lib/tools/safeFetch";
 
 interface HreflangTag {
   hreflang: string;
@@ -160,7 +161,7 @@ async function checkReturnTags(pageUrl: string, tags: HreflangTag[]): Promise<{ 
       try {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 8000);
-        const res = await fetch(tag.href, {
+        const res = await fetchPublicUrl(tag.href, {
           signal: controller.signal,
           headers: { "User-Agent": "Mozilla/5.0 (compatible; EcomSEO Hreflang Validator/1.0)" },
         });
@@ -191,7 +192,7 @@ async function checkPage(pageUrl: string): Promise<PageResult> {
   let html: string;
   let headers: Headers;
   try {
-    const res = await fetch(pageUrl, {
+    const res = await fetchPublicUrl(pageUrl, {
       signal: controller.signal,
       headers: {
         "User-Agent": "Mozilla/5.0 (compatible; EcomSEO Hreflang Validator/1.0)",

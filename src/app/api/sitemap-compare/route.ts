@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fetchPublicUrl } from "@/lib/tools/safeFetch";
 
 interface SitemapUrlMeta {
   loc: string;
@@ -30,7 +31,7 @@ function parseUrlEntries(xml: string): SitemapUrlMeta[] {
 async function fetchSitemapEntries(sitemapUrl: string): Promise<SitemapUrlMeta[]> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
-  const res = await fetch(sitemapUrl, {
+  const res = await fetchPublicUrl(sitemapUrl, {
     headers: { "User-Agent": "Mozilla/5.0 (compatible; EcomSEO/1.0)" },
     signal: controller.signal,
   });
@@ -45,7 +46,7 @@ async function fetchSitemapEntries(sitemapUrl: string): Promise<SitemapUrlMeta[]
     const allEntries: SitemapUrlMeta[] = [];
     for (const childUrl of childUrls.slice(0, 5)) {
       try {
-        const childRes = await fetch(childUrl, {
+        const childRes = await fetchPublicUrl(childUrl, {
           headers: { "User-Agent": "Mozilla/5.0 (compatible; EcomSEO/1.0)" },
           signal: AbortSignal.timeout(15000),
         });

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fetchPublicUrl } from "@/lib/tools/safeFetch";
 
 interface OgResult {
   url: string;
@@ -33,7 +34,7 @@ async function checkImageSize(imageUrl: string): Promise<number | null> {
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 5000);
-    const res = await fetch(imageUrl, {
+    const res = await fetchPublicUrl(imageUrl, {
       method: "HEAD",
       signal: controller.signal,
       redirect: "follow",
@@ -50,7 +51,7 @@ async function checkSingleUrl(url: string): Promise<OgResult> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12000);
 
-  const res = await fetch(url, {
+  const res = await fetchPublicUrl(url, {
     headers: {
       "User-Agent": "Mozilla/5.0 (compatible; EcomSEO OG Checker/2.0)",
       Accept: "text/html,application/xhtml+xml",

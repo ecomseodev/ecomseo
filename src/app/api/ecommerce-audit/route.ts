@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fetchPublicUrl } from "@/lib/tools/safeFetch";
 
 /* ────────────────────────────────────────────────────────────
    Ecommerce SEO Audit API – real HTML-based analysis
@@ -902,7 +903,7 @@ async function runEcommerceAudit(targetUrl: string): Promise<AuditResult> {
 
   let res: Response;
   try {
-    res = await fetch(targetUrl, {
+    res = await fetchPublicUrl(targetUrl, {
       headers: {
         "User-Agent": "Mozilla/5.0 (compatible; EcomSEO Audit/1.0; +https://ecomseo.ai)",
         Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",

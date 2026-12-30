@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fetchPublicUrl } from "@/lib/tools/safeFetch";
 
 /* ── Types ────────────────────────────────────────────────────────────── */
 
@@ -469,7 +470,7 @@ export async function POST(req: Request) {
     for (const protocol of ["https", "http"]) {
       const url = `${protocol}://${domain}/robots.txt`;
       try {
-        res = await fetch(url, {
+        res = await fetchPublicUrl(url, {
           headers: {
             "User-Agent":
               "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",

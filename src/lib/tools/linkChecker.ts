@@ -1,4 +1,5 @@
 import { decodeEntities, scanHtml } from "./htmlScan";
+import { fetchPublicUrl } from "./safeFetch";
 
 /** Link checks behind /tools/internal-link-analyzer. */
 
@@ -143,7 +144,7 @@ export function extractLinks(html: string, pageUrl: string) {
 
 export async function fetchPage(url: string, ms = 8000) {
   try {
-    const res = await fetch(url, {
+    const res = await fetchPublicUrl(url, {
       headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml" },
       signal: AbortSignal.timeout(ms),
       redirect: "follow",
@@ -167,7 +168,7 @@ const classify = (status: number): LinkState => {
 /** Asks for one link without following redirects, so they show up as redirects. */
 export async function checkLink(url: string, ms = 6000): Promise<LinkStatus> {
   const ask = async (method: "HEAD" | "GET") => {
-    const res = await fetch(url, {
+    const res = await fetchPublicUrl(url, {
       method, headers: { "User-Agent": UA }, redirect: "manual", signal: AbortSignal.timeout(ms),
     });
     await res.body?.cancel().catch(() => {});
@@ -203,7 +204,7 @@ export async function sitemapUrls(origin: string, until: number, max = 2000): Pr
   const get = async (u: string) => {
     if (Date.now() > until) return "";
     try {
-      const r = await fetch(u, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(6000) });
+      const r = await fetchPublicUrl(u, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(6000) });
       return r.ok ? (await r.text()).slice(0, 5_000_000) : "";
     } catch {
       return "";

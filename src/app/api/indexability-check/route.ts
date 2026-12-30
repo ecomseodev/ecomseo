@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fetchPublicUrl } from "@/lib/tools/safeFetch";
 
 type IndexabilityVerdict = "indexable" | "mixed_signals" | "not_indexable";
 
@@ -35,7 +36,7 @@ async function checkRobotsTxt(pageUrl: string): Promise<boolean> {
     const robotsUrl = `${parsed.protocol}//${parsed.host}/robots.txt`;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 5000);
-    const res = await fetch(robotsUrl, {
+    const res = await fetchPublicUrl(robotsUrl, {
       headers: { "User-Agent": "Mozilla/5.0 (compatible; EcomSEO/2.0)" },
       signal: controller.signal,
     });
@@ -74,7 +75,7 @@ async function checkUrl(url: string): Promise<IndexabilityResult> {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 10000);
 
-    const res = await fetch(url, {
+    const res = await fetchPublicUrl(url, {
       headers: {
         "User-Agent": "Mozilla/5.0 (compatible; EcomSEO Indexability Checker/2.0; +https://ecomseo.com)",
       },

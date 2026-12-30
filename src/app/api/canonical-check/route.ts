@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fetchPublicUrl } from "@/lib/tools/safeFetch";
 
 type CanonicalStatus =
   | "ok"
@@ -34,7 +35,7 @@ async function fetchCanonicalFromUrl(url: string): Promise<string | null> {
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
-    const res = await fetch(url, {
+    const res = await fetchPublicUrl(url, {
       headers: { "User-Agent": "Mozilla/5.0 (compatible; EcomSEO Canonical Checker/2.0)" },
       signal: controller.signal,
       redirect: "follow",
@@ -74,7 +75,7 @@ async function analyzeCanonical(url: string): Promise<CanonicalResult> {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 10000);
 
-    const res = await fetch(url, {
+    const res = await fetchPublicUrl(url, {
       headers: { "User-Agent": "Mozilla/5.0 (compatible; EcomSEO Canonical Checker/2.0)" },
       signal: controller.signal,
       redirect: "follow",

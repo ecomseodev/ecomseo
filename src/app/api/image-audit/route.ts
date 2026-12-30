@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fetchPublicUrl } from "@/lib/tools/safeFetch";
 
 /* ── Types ────────────────────────────────────────────────────────────── */
 
@@ -208,7 +209,7 @@ async function getFileSize(url: string): Promise<number | null> {
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 5000);
-    const res = await fetch(url, {
+    const res = await fetchPublicUrl(url, {
       method: "HEAD",
       signal: controller.signal,
       headers: {
@@ -326,7 +327,7 @@ async function auditPage(pageUrl: string): Promise<ImageAuditResult> {
 
   let html: string;
   try {
-    const res = await fetch(pageUrl, {
+    const res = await fetchPublicUrl(pageUrl, {
       signal: controller.signal,
       headers: {
         "User-Agent": "Mozilla/5.0 (compatible; EcomSEO Image Auditor/2.0)",

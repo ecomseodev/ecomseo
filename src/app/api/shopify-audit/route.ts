@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { fetchPublicUrl } from "@/lib/tools/safeFetch";
 
 export const maxDuration = 60;
 
@@ -76,7 +77,7 @@ async function safeFetch(
   const timer = setTimeout(() => controller.abort(), timeout);
   const start = Date.now();
   try {
-    const res = await fetch(url, {
+    const res = await fetchPublicUrl(url, {
       headers: { "User-Agent": UA },
       signal: controller.signal,
       redirect: "follow",
