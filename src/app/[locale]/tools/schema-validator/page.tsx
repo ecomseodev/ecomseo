@@ -6,7 +6,7 @@ import SchemaValidatorClient from "@/components/tools/SchemaValidatorClient";
 import { buildPageMetadata } from "@/lib/i18n/metadata";
 import type { Locale } from "@/lib/i18n/config";
 import { schemaValidatorT } from "@/lib/i18n/translations/seoTools";
-import { schemaUi } from "@/lib/i18n/translations/linkAndSchemaTools";
+import { schemaPdf, schemaUi } from "@/lib/i18n/translations/linkAndSchemaTools";
 import LocaleLink from "@/components/ui/LocaleLink";
 
 
@@ -28,6 +28,19 @@ const enPreview: ToolPreviewStrings = {
     "One card for each item, including nested offers and reviews",
     "A plain explanation for each missing field",
     "A link to Google's rules for that schema type",
+  ],
+};
+
+const nlPreview: ToolPreviewStrings = {
+  badge: "DIT KRIJG JE TE ZIEN",
+  title: "Elk schema-item, met uitleg bij de fouten",
+  subtitle: "Het rapport toont elk item op de pagina, laat zien wat Google verplicht en vertelt je wat je moet toevoegen.",
+  alt: "Rapport van de schema validator voor een voorbeeldproduct: 3 items, 2 fouten en 4 waarschuwingen, met uitleg bij de fouten in Offer en AggregateRating",
+  bullets: [
+    "Fouten en waarschuwingen geteld, bovenaan",
+    "Eén kaart per item, ook voor geneste aanbiedingen en reviews",
+    "Duidelijke uitleg bij elk ontbrekend veld",
+    "Een link naar de regels van Google voor dat schematype",
   ],
 };
 
@@ -63,7 +76,7 @@ export default async function SchemaValidatorPage({
               </div>
             </div>
 
-            <SchemaValidatorClient t={t} ui={schemaUi[locale as Locale]} />
+            <SchemaValidatorClient t={t} ui={schemaUi[locale as Locale]} pdf={schemaPdf[locale as Locale] ?? schemaPdf.en} />
           </div>
 
           {/* Glow */}
@@ -118,11 +131,11 @@ export default async function SchemaValidatorPage({
 
         {/* Preview: live-demo screenshot of the tool's results */}
         <ToolPreviewSection
-          src="/images/tools/schema-validator-report.png"
+          src={locale === "nl" ? "/images/tools/schema-validator-rapport-nl.png" : "/images/tools/schema-validator-report.png"}
           imgWidth={1800}
           imgHeight={1818}
-          url="ecomseo.co/tools/schema-validator"
-          strings={locale === "en" ? enPreview : getToolPreviewStrings(locale as Locale, t.heading)}
+          url={locale === "nl" ? "ecomseo.co/nl/seo-tools/schema-validator" : "ecomseo.co/tools/schema-validator"}
+          strings={locale === "en" ? enPreview : locale === "nl" ? nlPreview : getToolPreviewStrings(locale as Locale, t.heading)}
         />
 
         <ToolGuide sections={schemaGuide[locale]} />
@@ -147,7 +160,7 @@ export default async function SchemaValidatorPage({
         {/* Related tools */}
         <section className="px-5 md:px-16 py-16 border-t border-border">
           <div className="max-w-[700px] mx-auto text-center">
-            <p className="text-xs text-white/30 uppercase tracking-widest mb-4">Also try</p>
+            <p className="text-xs text-white/30 uppercase tracking-widest mb-4">{locale === "nl" ? "Probeer ook" : "Also try"}</p>
             <div className="flex items-center justify-center gap-6">
               <LocaleLink
                 href="/tools/schema-generator"

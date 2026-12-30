@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { checkLink, crawlSite, extractLinks, fetchPage, pool, type LinkStatus } from "@/lib/tools/linkChecker";
+import type { LinkNote } from "@/lib/i18n/translations/linkAndSchemaTools";
 
 export const maxDuration = 60;
 
@@ -50,13 +51,13 @@ async function pageReport(url: string) {
   const empty = count((l) => !l.anchorText);
   const nofollow = count((l) => l.nofollow);
 
-  const issues: string[] = [];
-  if (!internal.length) issues.push("No internal links found in the page's HTML. Links added by JavaScript are not visible to this tool.");
-  if (broken) issues.push(`${broken} internal link(s) are broken`);
-  if (redirects) issues.push(`${redirects} internal link(s) point to a redirect`);
-  if (nofollow) issues.push(`${nofollow} internal link(s) are nofollow`);
-  if (empty) issues.push(`${empty} internal link(s) have no anchor text or image alt text`);
-  if (generic) issues.push(`${generic} internal link(s) use generic anchor text`);
+  const issues: LinkNote[] = [];
+  if (!internal.length) issues.push({ code: "noLinks", n: 0 });
+  if (broken) issues.push({ code: "broken", n: broken });
+  if (redirects) issues.push({ code: "redirects", n: redirects });
+  if (nofollow) issues.push({ code: "nofollow", n: nofollow });
+  if (empty) issues.push({ code: "empty", n: empty });
+  if (generic) issues.push({ code: "generic", n: generic });
 
   return NextResponse.json({
     url: page.finalUrl,
@@ -92,7 +93,7 @@ async function crawlReport(startUrl: string, maxPages: number) {
   for (const e of r.edges) {
     const text = e.link.anchorText;
     const key = text.toLowerCase();
-    if (!anchors.has(key)) anchors.set(key, { text: text || "(empty)", targets: new Set(), count: 0, isGeneric: e.link.isGeneric });
+    if (!anchors.has(key)) anchors.set(key, { text, targets: new Set(), count: 0, isGeneric: e.link.isGeneric });
     const a = anchors.get(key)!;
     a.count++;
     if (!a.targets.has(e.target)) {
@@ -104,7 +105,7 @@ async function crawlReport(startUrl: string, maxPages: number) {
   const topAnchors = [...anchors.values()]
     .sort((a, b) => b.count - a.count)
     .slice(0, 20)
-    .map((a) => ({ text: a.text, count: a.count, targets: a.targets.size, isGeneric: a.isGeneric || a.text === "(empty)" }));
+    .map((a) => ({ text: a.text, count: a.count, targets: a.targets.size, isGeneric: a.isGeneric || !a.text }));
 
   const depthDistribution: Record<number, number> = {};
   for (const p of pages) depthDistribution[p.depth] = (depthDistribution[p.depth] || 0) + 1;
@@ -112,10 +113,10 @@ async function crawlReport(startUrl: string, maxPages: number) {
   const deep = pages.filter((p) => p.depth > 3).length;
   const products = pages.filter((p) => /\/(products?|p)\//i.test(p.url));
   const weakProducts = products.filter((p) => p.internalLinksIn < 2).length;
-  const recs: string[] = [];
-  if (weakProducts) recs.push(`${weakProducts} of ${products.length} crawled product pages are linked from only one page. Link them from related products, guides, or more than one collection.`);
-  if (r.complete && r.unlinked.length) recs.push(`${r.unlinked.length} sitemap page(s) had no link from the ${pages.length} pages we crawled. Link to the ones that matter, or remove them from the sitemap.`);
-  if (deep) recs.push(`${deep} page(s) are more than 3 clicks from the start page. Link to the important ones from a category or the menu.`);
+  const recs: LinkNote[] = [];
+  if (weakProducts) recs.push({ code: "weakProducts", n: weakProducts, t: products.length });
+  if (r.complete && r.unlinked.length) recs.push({ code: "unlinked", n: r.unlinked.length, t: pages.length });
+  if (deep) recs.push({ code: "deep", n: deep });
 
   /* Our own score. Unlinked pages only count when the whole site was crawled. */
   const lose = (n: number, each: number, max: number) => Math.min(max, Math.floor(n * each));

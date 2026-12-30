@@ -950,7 +950,7 @@ export const freeToolsT: Record<Locale, {
       { title: "SERP-simulator", description: "Bekijk een preview van je title tags en meta descriptions in Google-zoekresultaten.", href: "/tools/serp-simulator" },
       { title: "Schema-generator", description: "Genereer JSON-LD structured data voor producten, organisaties, FAQ's en breadcrumbs.", href: "/tools/schema-generator" },
       { title: "Core Web Vitals", description: "Controleer LCP-, CLS- en FID-scores voor elke URL.", href: "/tools/core-web-vitals" },
-      { title: "Interne link-analyse", description: "Breng de interne linkstructuur van je site in kaart. Vind weespagina's en link-equity knelpunten.", href: "/tools/internal-link-analyzer" },
+      { title: "Interne link checker", description: "Crawl de interne links van je site. Vind kapotte links, redirects en weespagina's.", href: "/tools/internal-link-analyzer" },
       { title: "Heading-checker", description: "Valideer de H1-H6-hiërarchie op elke pagina.", href: "/tools/heading-checker" },
       { title: "Robots.txt-analyse", description: "Controleer of je robots.txt belangrijke pagina's blokkeert voor Google.", href: "/tools/robots-txt-analyzer" },
     ],

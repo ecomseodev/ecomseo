@@ -6,7 +6,7 @@ import InternalLinkAnalyzerClient from "@/components/tools/InternalLinkAnalyzerC
 import { buildPageMetadata } from "@/lib/i18n/metadata";
 import type { Locale } from "@/lib/i18n/config";
 import { internalLinkAnalyzerT } from "@/lib/i18n/translations/seoTools";
-import { linkUi } from "@/lib/i18n/translations/linkAndSchemaTools";
+import { linkLabels, linkUi } from "@/lib/i18n/translations/linkAndSchemaTools";
 import LocaleLink from "@/components/ui/LocaleLink";
 import { parseInlineLinks } from "@/lib/parseInlineLinks";
 
@@ -29,6 +29,19 @@ const enPreview: ToolPreviewStrings = {
     "Click depth and the number of linking pages",
     "Anchor text, with generic phrases marked",
     "Sitemap pages that get no internal link",
+  ],
+};
+
+const nlPreview: ToolPreviewStrings = {
+  badge: "DIT KRIJG JE TE ZIEN",
+  title: "Je interne links op één scherm",
+  subtitle: "Het crawlrapport toont hoeveel pagina's zijn bezocht, wat er kapot is en welke pagina's meer links nodig hebben.",
+  alt: "Rapport van de interne link checker voor ecomseo.co: score, bezochte pagina's, kapotte links en een tabel met diepte, linkende pagina's en status",
+  bullets: [
+    "Kapotte links, met de pagina waar ze op staan",
+    "Klikdiepte en het aantal linkende pagina's",
+    "Ankerteksten, met algemene teksten gemarkeerd",
+    "Pagina's uit de sitemap zonder interne link",
   ],
 };
 
@@ -64,7 +77,7 @@ export default async function InternalLinkAnalyzerPage({
               </div>
             </div>
 
-            <InternalLinkAnalyzerClient t={t} ui={linkUi[locale as Locale]} />
+            <InternalLinkAnalyzerClient t={t} ui={linkUi[locale as Locale]} l={linkLabels[locale as Locale] ?? linkLabels.en} />
           </div>
 
           {/* Glow */}
@@ -119,11 +132,11 @@ export default async function InternalLinkAnalyzerPage({
 
         {/* Preview: live-demo screenshot of the tool's results */}
         <ToolPreviewSection
-          src="/images/tools/internal-link-checker-report.png"
+          src={locale === "nl" ? "/images/tools/interne-link-checker-rapport-nl.png" : "/images/tools/internal-link-checker-report.png"}
           imgWidth={1800}
           imgHeight={1040}
-          url="ecomseo.co/tools/internal-link-analyzer"
-          strings={locale === "en" ? enPreview : getToolPreviewStrings(locale as Locale, t.heading)}
+          url={locale === "nl" ? "ecomseo.co/nl/seo-tools/interne-links-analyse" : "ecomseo.co/tools/internal-link-analyzer"}
+          strings={locale === "en" ? enPreview : locale === "nl" ? nlPreview : getToolPreviewStrings(locale as Locale, t.heading)}
         />
 
         <ToolGuide sections={linkGuide[locale]} />
@@ -149,7 +162,7 @@ export default async function InternalLinkAnalyzerPage({
         <section className="px-5 md:px-16 py-20 border-t border-border">
           <div className="max-w-[900px] mx-auto text-center space-y-8">
             <h2 className="text-[26px] md:text-[32px] font-medium text-heading">
-              Related Tools
+              {locale === "nl" ? "Verwante tools" : "Related Tools"}
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
               <LocaleLink
@@ -163,7 +176,7 @@ export default async function InternalLinkAnalyzerPage({
                 </div>
                 <div>
                   <div className="text-sm font-medium text-heading">Heading Checker</div>
-                  <div className="text-xs text-body mt-0.5">Analyze heading hierarchy and structure</div>
+                  <div className="text-xs text-body mt-0.5">{locale === "nl" ? "Controleer de volgorde en opbouw van je koppen" : "Analyze heading hierarchy and structure"}</div>
                 </div>
               </LocaleLink>
               <LocaleLink
@@ -177,7 +190,7 @@ export default async function InternalLinkAnalyzerPage({
                 </div>
                 <div>
                   <div className="text-sm font-medium text-heading">Canonical Checker</div>
-                  <div className="text-xs text-body mt-0.5">Verify canonical tags across your pages</div>
+                  <div className="text-xs text-body mt-0.5">{locale === "nl" ? "Controleer de canonical tags van je pagina's" : "Verify canonical tags across your pages"}</div>
                 </div>
               </LocaleLink>
             </div>

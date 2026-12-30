@@ -227,10 +227,10 @@ function escapeHtml(str: string): string {
 
 function formatHeader(key: string): string {
   return key
-    .replace(/([A-Z])/g, " $1")
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
     .replace(/[_-]/g, " ")
     .replace(/^\s/, "")
-    .replace(/\b\w/g, (c) => c.toUpperCase());
+    .replace(/(^|\s)\w/g, (c) => c.toUpperCase());
 }
 
 function escapeCSV(value: string): string {

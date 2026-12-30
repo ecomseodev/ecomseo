@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import ExportButtons from "./ExportButtons";
 import { exportToPDF } from "@/lib/export-utils";
 import type { SchemaValidatorTranslation } from "@/lib/i18n/translations/seoTools";
-import type { FetchProblem, SchemaUi } from "@/lib/i18n/translations/linkAndSchemaTools";
+import type { FetchProblem, SchemaPdf, SchemaUi } from "@/lib/i18n/translations/linkAndSchemaTools";
 import type { ItemStatus, SchemaIssue, SchemaItem, SchemaReport } from "@/lib/tools/schemaValidator";
 
 const STATUS_STYLE: Record<ItemStatus, string> = {
@@ -18,7 +18,7 @@ const STATUS_STYLE: Record<ItemStatus, string> = {
 
 const FIELD = "w-full rounded-xl border border-border bg-bg px-4 py-3 text-sm text-body placeholder:text-white/20 focus:outline-none focus:border-accent/50 font-mono";
 
-export default function SchemaValidatorClient({ t, ui }: { t: SchemaValidatorTranslation; ui: SchemaUi }) {
+export default function SchemaValidatorClient({ t, ui, pdf }: { t: SchemaValidatorTranslation; ui: SchemaUi; pdf: SchemaPdf }) {
   const [mode, setMode] = useState<"url" | "code">("url");
   const [url, setUrl] = useState("");
   const [code, setCode] = useState("");
@@ -128,14 +128,14 @@ export default function SchemaValidatorClient({ t, ui }: { t: SchemaValidatorTra
               <div className="flex justify-end">
                 <ExportButtons
                   onExportPDF={() => exportToPDF({
-                    title: "Schema Validation Report",
+                    title: pdf.title,
                     data: data.items.map((item) => ({
-                      Source: item.source,
-                      Item: item.path,
-                      Type: item.count > 1 ? `${item.type} x ${item.count}` : item.type,
-                      Fields: item.fields.join(", "),
-                      Errors: item.errors.map(text).join(" ") || "None",
-                      Warnings: item.warnings.map(text).join(" ") || "None",
+                      [pdf.source]: item.source,
+                      [pdf.item]: item.path,
+                      [pdf.type]: item.count > 1 ? `${item.type} x ${item.count}` : item.type,
+                      [pdf.fields]: item.fields.join(", "),
+                      [pdf.errors]: item.errors.map(text).join(" ") || pdf.none,
+                      [pdf.warnings]: item.warnings.map(text).join(" ") || pdf.none,
                     })),
                     url: data.checked,
                   })}

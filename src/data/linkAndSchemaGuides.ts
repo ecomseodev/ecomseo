@@ -32,6 +32,15 @@ export const EXAMPLE_PRODUCT = `<script type="application/ld+json">
 }
 </script>`;
 
+export const EXAMPLE_PRODUCT_NL = EXAMPLE_PRODUCT
+  .replace("Oak dining table 180 cm", "Eiken eettafel 180 cm")
+  .replace("Solid oak dining table for six people.", "Massief eiken eettafel voor zes personen.")
+  .replace("Example Living", "Voorbeeld Wonen")
+  .replaceAll("www.example.com", "www.voorbeeld.nl")
+  .replace("/images/oak-table.jpg", "/images/eettafel.jpg")
+  .replace("/products/oak-table", "/producten/eettafel")
+  .replaceAll("OAK-180", "EIK-180");
+
 export const schemaGuide: Record<string, GuideSection[] | undefined> = {
   en: [
     {
@@ -116,6 +125,89 @@ export const schemaGuide: Record<string, GuideSection[] | undefined> = {
       ],
     },
   ],
+  nl: [
+    {
+      title: "Wat is een schema markup validator?",
+      body: [
+        "Een schema markup validator is een tool die de gestructureerde data (structured data) in de code van een pagina leest en fouten en ontbrekende velden toont. Gestructureerde data vertelt zoekmachines waar een pagina over gaat, bijvoorbeeld een product met een prijs en reviews.",
+        "Deze schema checker vergelijkt je markup met de regels die Google publiceert. Dat is belangrijk voor een webshop, want één ontbrekend veld in de producttemplate geeft dezelfde fout op elke productpagina.",
+      ],
+    },
+    {
+      title: "Wat controleert deze schema checker?",
+      body: ["De tool kent de verplichte en aanbevolen velden van Google voor 15 schematypen. Deze typen gebruiken webshops het meest."],
+      table: {
+        head: ["Schematype", "Verplicht volgens Google", "Goed om toe te voegen"],
+        rows: [
+          ["Product", "name, plus offers, review of aggregateRating", "image, description, brand, sku, gtin of mpn"],
+          ["Offer", "price (voor verkopersvermeldingen ook priceCurrency)", "availability, itemCondition, shippingDetails, hasMerchantReturnPolicy"],
+          ["ProductGroup (varianten)", "name", "hasVariant, variesBy, productGroupID"],
+          ["AggregateRating", "ratingValue, plus ratingCount of reviewCount", "bestRating als je schaal niet van 1 tot 5 loopt"],
+          ["Review", "author, reviewRating", "datePublished"],
+          ["BreadcrumbList", "Minstens twee stappen, elk met een positie en een naam", "Een URL voor elke stap, behalve de laatste. Die mag van Google zonder"],
+          ["Organization", "Niets", "name, url, logo, address, contactPoint, sameAs"],
+          ["Article", "Niets", "headline, image, author, datePublished, dateModified"],
+        ],
+      },
+      after: [
+        "De regels komen uit de [documentatie van Google over gestructureerde data](https://developers.google.com/search/docs/appearance/structured-data/search-gallery), gelezen in december 2026. De tool controleert ook LocalBusiness, WebSite, Event, Recipe, VideoObject, SoftwareApplication en AggregateOffer.",
+      ],
+    },
+    {
+      title: "Welk schema heeft elke pagina van je webshop nodig?",
+      body: ["Controleer van elk paginatype één pagina. Pagina's met dezelfde template hebben meestal dezelfde fouten."],
+      table: {
+        head: ["Pagina", "Schema om op te letten"],
+        rows: [
+          ["Homepage", "Organization of OnlineStore, en WebSite met de naam van je site"],
+          ["Categoriepagina", "BreadcrumbList. Gebruik Product-markup alleen op de productpagina's"],
+          ["Productpagina", "Product met Offer, BreadcrumbList, en AggregateRating als er reviews op de pagina staan"],
+          ["Product met maten of kleuren", "ProductGroup met een Product voor elke variant"],
+          ["Blog of gids", "Article of BlogPosting, en BreadcrumbList"],
+        ],
+      },
+      after: ["In onze les over [gestructureerde data voor producten](/academy/structured-data-for-products) leggen we elk productveld uit."],
+    },
+    {
+      title: "Hoe los je de meest voorkomende schemafouten op?",
+      body: ["Begin met de rode meldingen. Daar ontbreekt iets wat Google verplicht stelt."],
+      table: {
+        head: ["Melding", "Meestal de oorzaak", "Oplossing"],
+        rows: [
+          ["De JSON klopt niet", "Een komma te veel, of een aanhalingsteken in een productomschrijving", "Pas de template aan die dit teken plaatst, niet alleen deze ene pagina"],
+          ["Voeg offers, review, aggregateRating toe", "Het product heeft een naam, maar geen prijs of reviews", "Voeg een Offer toe met de prijs die op de pagina staat"],
+          ["Schrijf price als gewoon getal", "De template zet er een euroteken of komma bij, zoals €19,99", "Gebruik 19.99 en zet de valuta in priceCurrency"],
+          ["Voeg ratingCount / reviewCount toe", "De review-app stuurt een score zonder aantal", "Werk de app bij, of haal de beoordeling weg bij producten zonder reviews"],
+          ["Hetzelfde Product staat er twee keer", "Het thema en een app voegen allebei Product-schema toe", "Houd de meest complete versie en zet de andere uit"],
+        ],
+      },
+    },
+    {
+      title: "Voorbeeld van geldig Product-schema",
+      body: ["Dit blok bevat alle velden die Google voor een product verplicht. Vervang de waarden door die van jouw product en plak de code daarna in de tool."],
+      code: EXAMPLE_PRODUCT_NL,
+      after: ["Wil je zelf een blok maken met een formulier? Gebruik dan onze [schema generator](/tools/schema-generator)."],
+    },
+    {
+      title: "Deze validator, de Rich Results Test of Schema.org?",
+      body: ["Elke tool beantwoordt een andere vraag. Google raadt aan om met de Rich Results Test te beginnen."],
+      table: {
+        head: ["Tool", "Gebruik je om", "Doet dit niet"],
+        rows: [
+          ["Deze validator", "De ontbrekende velden van alle items tegelijk te zien, op een live pagina of in geplakte code", "JavaScript uitvoeren of de hele woordenlijst van Schema.org controleren"],
+          ["Rich Results Test van Google", "Te zien welke rich results van Google de pagina kan krijgen", "Typen controleren waarvoor Google geen rich result heeft"],
+          ["Schema Markup Validator (validator.schema.org)", "Elk type en elke eigenschap van Schema.org te controleren", "De eigen regels van Google toepassen"],
+        ],
+      },
+    },
+    {
+      title: "Wat ziet deze tool niet?",
+      body: [
+        "De tool leest de HTML die je server verstuurt en voert geen JavaScript uit. Markup die een script of tagmanager later toevoegt, ontbreekt dus bij een controle via de URL. Kopieer in dat geval de uiteindelijke code uit je browser en gebruik \"Code plakken\".",
+        "De tool ziet ook niet of de markup klopt met de pagina. Google vraagt je om geen inhoud te markeren die bezoekers niet kunnen zien. Vergelijk de prijs, voorraad en reviews daarom zelf met de pagina.",
+      ],
+    },
+  ],
 };
 
 export const linkGuide: Record<string, GuideSection[] | undefined> = {
@@ -187,6 +279,77 @@ export const linkGuide: Record<string, GuideSection[] | undefined> = {
       body: [
         "The tool reads the HTML your server sends and does not run JavaScript. Links that appear only after a script runs are missing from the report. It also skips cart and checkout pages.",
         "\"Orphan candidate\" means that none of the crawled pages link to the page. When a crawl stops at the page limit, some of these pages may still have links elsewhere. To see what Google itself found, use the Links report in Google Search Console.",
+      ],
+    },
+  ],
+  nl: [
+    {
+      title: "Wat is een interne link checker?",
+      body: [
+        "Een interne link checker is een tool die de links tussen de pagina's van één website toont en laat zien welke kapot, doorgestuurd of onduidelijk zijn. Je ziet ook welke pagina's weinig of geen links krijgen.",
+        "Interne links helpen Google om je pagina's te vinden. Google adviseert dat elke pagina die je belangrijk vindt een link krijgt van minstens één andere pagina op je site ([Google Search Central](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)).",
+      ],
+    },
+    {
+      title: "Wat laat de analyse van je interne links zien?",
+      body: ["Het rapport leest links zoals een crawler dat doet: uit de HTML, pagina voor pagina."],
+      table: {
+        head: ["Resultaat", "Wat het betekent", "Waarom het belangrijk is"],
+        rows: [
+          ["Kapot", "De gelinkte pagina geeft een fout, zoals 404", "Bezoekers en Google komen op een foutpagina"],
+          ["Redirect", "De link gaat naar een oud adres dat doorstuurt naar een nieuw adres", "Link liever direct naar het nieuwe adres"],
+          ["Geen antwoord", "De pagina blokkeerde onze controle of was te traag", "Telt niet als kapot. Open de pagina zelf"],
+          ["Ankertekst", "De zichtbare woorden van de link, of de alt-tekst van een gelinkte afbeelding", "Vertelt mensen en Google waar de volgende pagina over gaat"],
+          ["Nofollow", "De link vraagt zoekmachines om hem niet te volgen", "Meestal niet wat je wilt tussen je eigen pagina's"],
+          ["Diepte", "Het aantal klikken vanaf de ingevoerde pagina", "Belangrijke pagina's horen maar een paar klikken weg te zijn"],
+          ["Linkende pagina's", "Hoeveel bezochte pagina's naar deze pagina linken", "Laat zien welke pagina's je site als belangrijk behandelt"],
+          ["Mogelijke weespagina's", "Pagina's uit je sitemap waar geen bezochte pagina naar linkt. Bij een gedeeltelijke crawl heet dit \"Nog geen link gezien\"", "Google kan moeite hebben om ze te vinden"],
+        ],
+      },
+    },
+    {
+      title: "Eén pagina controleren of de site crawlen?",
+      body: ["Gebruik de crawl voor een overzicht en de controle van één pagina voor de details."],
+      table: {
+        head: ["", "Meerdere pagina's", "Eén pagina"],
+        rows: [
+          ["Geschikt voor", "Je hele site, of een steekproef van een grotere webshop", "Eén belangrijke categoriepagina, productpagina of gids"],
+          ["Omvang", "Tot 100 pagina's, in maximaal ongeveer 45 seconden", "Elke link in de HTML van de pagina"],
+          ["Status van links", "Alle bezochte pagina's en tot 100 andere gelinkte pagina's", "De eerste 30 interne links"],
+          ["Alleen hier", "Diepte, linkende pagina's, mogelijke weespagina's en linkgrafiek", "Nofollow, redirects en de plek van elke link"],
+        ],
+      },
+    },
+    {
+      title: "Hoe controleer je de interne links van een webshop?",
+      body: ["Met deze vijf stappen controleer je de pagina's die omzet opleveren."],
+      steps: [
+        { title: "Crawl vanaf de homepage", body: "Vul je homepage in en kies 100 pagina's. Bekijk eerst de kapotte links en daarna de diepte van je belangrijkste categorieën." },
+        { title: "Controleer je beste categoriepagina", body: "Zet de crawl uit en vul de URL van de categorie in. Ontbreken de producten of de volgende pagina's in de lijst? Dan worden ze misschien alleen met JavaScript geladen. Google raadt voor navigatie gewone links met een href aan." },
+        { title: "Controleer een goed verkopend product", body: "Een productpagina hoort via broodkruimels terug te linken naar de categorie, en naar een paar verwante producten." },
+        { title: "Bekijk de mogelijke weespagina's", body: "Open de pagina's uit je sitemap die geen link kregen. Link naar de pagina's die verkopen en haal oude pagina's uit de sitemap. In onze les over [crawling en indexering van productpagina's](/academy/crawling-and-indexing-product-pages) lees je hier meer over." },
+        { title: "Verbeter de ankerteksten", body: "Vervang \"lees meer\" en \"klik hier\" door de naam van de pagina. De volledige aanpak staat in onze les over [interne links voor webshops](/academy/internal-linking-for-stores)." },
+      ],
+    },
+    {
+      title: "Wat los je het eerst op?",
+      body: ["Een fout in een menu, footer of template komt op elke pagina terug. Eén aanpassing daar herstelt dus veel links."],
+      table: {
+        head: ["Volgorde", "Oplossen", "Voorbeeld"],
+        rows: [
+          ["1", "Kapotte links in het menu, de footer of een template", "Een verwijderde salecategorie die nog in het hoofdmenu staat"],
+          ["2", "Belangrijke pagina's zonder links", "Een nieuwe categorie die alleen in de sitemap staat"],
+          ["3", "Links zonder tekst", "Een gelinkte productfoto zonder alt-tekst"],
+          ["4", "Links naar redirects", "Oude adressen na een nieuwe categoriestructuur"],
+          ["5", "Algemene ankerteksten", "\"Shop nu\" op elke banner"],
+        ],
+      },
+    },
+    {
+      title: "Wat ziet deze tool niet?",
+      body: [
+        "De tool leest de HTML die je server verstuurt en voert geen JavaScript uit. Links die pas na een script verschijnen, ontbreken in het rapport. De winkelwagen en de checkout slaat de tool over.",
+        "\"Mogelijke weespagina\" betekent dat geen van de bezochte pagina's naar die pagina linkt. Stopt de crawl bij het maximum, dan kunnen sommige van deze pagina's elders nog links hebben. Wat Google zelf heeft gevonden, zie je in het rapport Links in Google Search Console.",
       ],
     },
   ],

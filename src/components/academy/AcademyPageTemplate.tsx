@@ -403,7 +403,7 @@ const featuredTools: { href: string; label: Record<Locale, string> }[] = [
       fr: "Analyseur de liens internes",
       es: "Analizador de enlaces internos",
       it: "Analizzatore link interni",
-      nl: "Interne links-analyse",
+      nl: "Interne link checker",
     },
   },
   {

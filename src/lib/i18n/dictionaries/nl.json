@@ -325,9 +325,9 @@
     "ogTitle": "Gratis Core Web Vitals Checker | EcomSEO"
   },
   "/tools/schema-validator": {
-    "title": "Gratis Schema Markup Validator | EcomSEO",
-    "description": "Valideer gestructureerde data op elke pagina. Controleer JSON-LD en Microdata op fouten en ontbrekende velden volgens de regels van Google. Gratis SEO-tool.",
-    "ogTitle": "Gratis Schema Markup Validator | EcomSEO"
+    "title": "Gratis Schema Markup Validator & Checker | EcomSEO",
+    "description": "Controleer de schema markup van een URL of geplakte code. Zie fouten en ontbrekende velden volgens de regels van Google, met uitleg per item. Gratis.",
+    "ogTitle": "Gratis Schema Markup Validator & Checker | EcomSEO"
   },
   "/tools/redirect-checker": {
     "title": "Gratis Redirect Keten & Lus Checker | EcomSEO",
@@ -355,9 +355,9 @@
     "ogTitle": "Gratis Shopping Feed Validator | EcomSEO"
   },
   "/tools/internal-link-analyzer": {
-    "title": "Gratis Interne Link Analyse | EcomSEO",
-    "description": "Breng interne links in kaart, vind weespagina's en analyseer linkdiepte. Gratis SEO-tool.",
-    "ogTitle": "Gratis Interne Link Analyse | EcomSEO"
+    "title": "Gratis Interne Link Checker & Analyse | EcomSEO",
+    "description": "Controleer de interne links van één pagina of crawl tot 100 pagina's. Vind kapotte links, redirects, zwakke ankerteksten en weespagina's. Gratis.",
+    "ogTitle": "Gratis Interne Link Checker & Analyse | EcomSEO"
   },
   "/tools/site-speed-comparison": {
     "title": "Gratis Sitesnelheid Vergelijking | EcomSEO",
