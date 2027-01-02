@@ -21,13 +21,12 @@ export const offPageSeoForEcommerce: BlogArticle = {
         "Practical off-page SEO strategies for ecommerce stores. Link building tactics that work for online shops, from product reviews to digital PR campaigns.",
       sections: [
         {
-          heading: "Why off-page SEO still moves the needle for ecommerce",
-          callout: { title: "Authority Impact", text: "One client improved their domain rating from 28 to 47 over eight months through focused link building. Organic revenue increased 215% during the same period with minimal on-page changes." },
+          heading: "Should backlinks point to your homepage, a category or a product?",
           body: [
-            "On-page optimization gets your store indexed and understood by search engines. Off-page SEO is what makes Google trust your store enough to rank it above competitors. For ecommerce specifically, that trust signal is hard to earn because product and category pages rarely attract links naturally. Before investing in link building, make sure your technical foundation is solid — read our guide to [technical SEO for ecommerce](/blog/technical-seo-for-ecommerce).",
-            "Think about it. Nobody bookmarks a product page to share with friends the way they might share a blog post or news article. Nobody writes a blog linking to your category page for 'men's leather wallets.' That is the core challenge of ecommerce link building: the pages you need to rank are the pages that are hardest to get links to.",
-            "We have built link profiles for over 80 ecommerce stores. The data consistently shows that stores with strong off-page SEO outperform stores with better on-page optimization but weak backlink profiles. One client improved their domain rating from 28 to 47 over eight months through focused link building. Organic revenue increased 215% during that same period, even though we made minimal on-page changes.",
-            "This guide covers the link building strategies that actually work for ecommerce, along with how to measure link quality and avoid the tactics that will get you penalized.",
+            "Read the sentence around the link. A profile of your store can point to the homepage. A review of one item should take readers straight to that model. When the writer promises a choice, link to the narrowest collection that delivers it.",
+            "Imagine a cycling magazine links to a bike shop in two articles. Its review of the fictional Ridge 12 pannier needs the product page so readers can check rack compatibility. Its guide to waterproof panniers for commuting needs a collection where readers can compare sizes. A general bags page makes them sift through backpacks first.",
+            "If most of your backlinks go to the homepage, check the context before asking for changes. Leave accurate brand mentions alone. For a review that sends readers to the homepage, suggest the exact product URL and explain which specification it helps readers find.",
+            "Test each destination on a phone. Can you find the promised detail without using the store search? If the link points to a fitting guide, add an [internal link to the matching products](/academy/internal-linking-for-stores) beside the sizing advice. Check for broken links and redirects as part of your [technical SEO review](/blog/technical-seo-for-ecommerce).",
           ],
         },
         {
